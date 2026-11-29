@@ -43,3 +43,38 @@ describe("AquaReply prices", () => {
     );
   });
 });
+
+describe("AquaReply reading highlights", () => {
+  const facts = (text: string) =>
+    [
+      ...render(<AquaReply text={text} />).container.querySelectorAll(
+        ".aq-fact-hl",
+      ),
+    ].map((el) => el.textContent);
+
+  it("underlines figures with units, not bare numbers or prices", () => {
+    expect(
+      facts(
+        "Kent Softener 25 suits 4-5 people at 480 ppm, holds 8 L, 3 years warranty for ₹31,500 and 20% off.",
+      ),
+    ).toEqual(["4-5 people", "480 ppm", "8 L", "3 years", "20%"]);
+  });
+
+  it("marks bold phrases in replies only", () => {
+    const { container } = render(<AquaReply text="Pick **Kent Grand**" />);
+    expect(container.querySelector(".aq-mark")?.textContent).toBe("Kent Grand");
+    const plain = render(<p>{inline("**Step one**", "k")}</p>);
+    expect(plain.container.querySelector(".aq-mark")).toBeNull();
+  });
+
+  it("stages a fresh answer only when asked", () => {
+    expect(
+      render(<AquaReply text="Hi" />).container.querySelector(".aq-reply-in"),
+    ).toBeNull();
+    expect(
+      render(<AquaReply text="Hi" animate />).container.querySelector(
+        ".aq-reply-in",
+      ),
+    ).not.toBeNull();
+  });
+});

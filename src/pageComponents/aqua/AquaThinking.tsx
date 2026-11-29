@@ -1,19 +1,21 @@
 "use client";
 
-import { useId, useState } from "react";
-import { Brain, ChevronRight } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import { Brain, Check, ChevronRight } from "lucide-react";
 import { thoughtSubsteps } from "@/services/ai";
 import { inline } from "./AquaReply";
 
 type Thought = { title: string | null; text: string };
 const VISIBLE_SUBSTEPS = 2;
 
-const clamp = {
-  display: "-webkit-box",
-  WebkitLineClamp: 2,
-  WebkitBoxOrient: "vertical" as const,
-  overflow: "hidden",
-};
+// What Aqua is doing before its first step arrives, cycled while it waits.
+const PHASES = [
+  "Reading your question",
+  "Checking the catalogue",
+  "Weighing the options",
+  "Putting the answer together",
+];
+const PHASE_MS = 1800;
 
 function Step({
   step,
@@ -31,90 +33,19 @@ function Step({
   const shown = open ? subs : subs.slice(0, VISIBLE_SUBSTEPS);
   const hidden = subs.length - shown.length;
   return (
-    <li style={{ position: "relative", paddingLeft: 34, listStyle: "none" }}>
-      {!isLast && (
-        <span
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            left: 11,
-            top: 26,
-            bottom: -14,
-            width: 1.5,
-            background: "var(--aq-mintbd)",
-          }}
-        />
-      )}
-      <span
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: 24,
-          height: 24,
-          borderRadius: "50%",
-          display: "grid",
-          placeItems: "center",
-          fontSize: 11,
-          fontWeight: 800,
-          background: active ? "#10BFA4" : "var(--aq-mint)",
-          color: active ? "#fff" : "var(--aq-mintink)",
-          boxShadow: active ? "0 0 0 4px rgba(16,191,164,.18)" : "none",
-          animation: active ? "aqPulse 1.4s ease-in-out infinite" : "none",
-        }}
-      >
-        {index + 1}
+    <li className="aq-think-step" data-active={active}>
+      {!isLast && <span className="aq-think-line" aria-hidden="true" />}
+      <span className="aq-think-dot" aria-hidden="true">
+        {active ? index + 1 : <Check size={12} strokeWidth={3} />}
       </span>
-      <p
-        style={{
-          margin: 0,
-          paddingTop: 2,
-          fontSize: 13.5,
-          fontWeight: 700,
-          lineHeight: 1.4,
-          color: "var(--aq-ink)",
-        }}
-      >
+      <p className="aq-think-title">
         {inline(step.title || `Step ${index + 1}`, `t${index}`)}
       </p>
       {shown.length > 0 && (
-        <ul
-          style={{
-            margin: "6px 0 0",
-            padding: "0 0 0 12px",
-            borderLeft: "1.5px dashed var(--aq-bd)",
-            display: "flex",
-            flexDirection: "column",
-            gap: 6,
-          }}
-        >
+        <ul className="aq-think-subs">
           {shown.map((sub, j) => (
-            <li
-              key={j}
-              style={{
-                position: "relative",
-                listStyle: "none",
-                fontSize: 12.5,
-                lineHeight: 1.5,
-                color: "var(--aq-mut)",
-              }}
-            >
-              <span
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  left: -16,
-                  top: 7,
-                  width: 6,
-                  height: 6,
-                  borderRadius: "50%",
-                  background: "var(--aq-mut2)",
-                }}
-              />
-              <span style={open ? undefined : clamp}>
-                {inline(sub, `s${index}-${j}`)}
-              </span>
+            <li key={j} data-clamp={!open}>
+              {inline(sub, `s${index}-${j}`)}
             </li>
           ))}
         </ul>
@@ -122,18 +53,9 @@ function Step({
       {(hidden > 0 || (open && subs.length > VISIBLE_SUBSTEPS)) && (
         <button
           type="button"
+          className="aq-think-more"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          style={{
-            border: 0,
-            background: "transparent",
-            padding: "4px 0 0 12px",
-            minHeight: 28,
-            cursor: "pointer",
-            fontSize: 12,
-            fontWeight: 700,
-            color: "var(--aq-mintink)",
-          }}
         >
           {open ? "Show less" : `Show ${hidden} more`}
         </button>
@@ -142,8 +64,37 @@ function Step({
   );
 }
 
-// Thinking steps for one Aqua answer: live (expanded, last step pulsing) while
-// the steps arrive, then a "Thought for N steps" toggle, collapsed by default.
+// Before any step: a glowing orb and a status line that moves through what
+// Aqua is doing.
+function Warmup() {
+  const [phase, setPhase] = useState(0);
+  useEffect(() => {
+    const t = setInterval(
+      () => setPhase((p) => Math.min(p + 1, PHASES.length - 1)),
+      PHASE_MS,
+    );
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div role="status" className="aq-think-warm">
+      <span className="aq-think-orb" aria-hidden="true">
+        <Brain size={14} />
+      </span>
+      <span key={phase} className="aq-think-shimmer aq-think-phase">
+        {PHASES[phase]}
+      </span>
+      <span className="aq-think-dots" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+    </div>
+  );
+}
+
+// Thinking steps for one Aqua answer: live (a timeline, done steps ticked and
+// the current one spinning) while the steps arrive, then a "Thought for N
+// steps" toggle, collapsed by default.
 export default function AquaThinking({
   steps = [],
   live = false,
@@ -155,83 +106,28 @@ export default function AquaThinking({
   const id = useId();
   const list = steps.filter(Boolean);
 
-  if (live && !list.length) {
-    return (
-      <div
-        role="status"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          fontSize: 13,
-          fontWeight: 700,
-          color: "var(--aq-mut)",
-        }}
-      >
-        <Brain
-          size={16}
-          color="#10BFA4"
-          aria-hidden="true"
-          style={{ animation: "aqPulse 1.4s ease-in-out infinite" }}
-        />
-        Thinking
-        <span aria-hidden="true" style={{ display: "flex", gap: 3 }}>
-          {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              style={{
-                width: 5,
-                height: 5,
-                borderRadius: "50%",
-                background: "#10BFA4",
-                animation: `aqDropHop 1.1s ease-in-out ${i * 0.15}s infinite`,
-              }}
-            />
-          ))}
-        </span>
-      </div>
-    );
-  }
+  if (live && !list.length) return <Warmup />;
   if (!list.length) return null;
 
   const open = live || expanded;
   return (
     <div style={{ width: "100%" }}>
       {live ? (
-        <p
-          role="status"
-          style={{
-            margin: "0 0 12px",
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            fontSize: 13,
-            fontWeight: 700,
-            color: "var(--aq-mut)",
-          }}
-        >
-          <Brain
-            size={16}
-            color="#10BFA4"
-            aria-hidden="true"
-            style={{ animation: "aqPulse 1.4s ease-in-out infinite" }}
-          />
-          Thinking…
+        <p role="status" className="aq-think-warm aq-think-head">
+          <span className="aq-think-orb" aria-hidden="true">
+            <Brain size={14} />
+          </span>
+          <span className="aq-think-shimmer">
+            Thinking · step {list.length}
+          </span>
         </p>
       ) : (
         <button
           type="button"
-          className="aq-chip aq-chip-soft"
+          className="aq-chip aq-chip-soft aq-think-chip"
           onClick={() => setExpanded((e) => !e)}
           aria-expanded={open}
           aria-controls={id}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            marginBottom: 10,
-            fontSize: 12.5,
-          }}
         >
           <Brain size={14} aria-hidden="true" />
           Thought for {list.length} {list.length === 1 ? "step" : "steps"}
@@ -246,20 +142,7 @@ export default function AquaThinking({
         </button>
       )}
       {open && (
-        <ol
-          id={id}
-          style={{
-            margin: "0 0 12px",
-            padding: 14,
-            borderRadius: 16,
-            border: "1px solid var(--aq-mintbd)",
-            background: "rgba(var(--aq-mintrgb),.35)",
-            display: "flex",
-            flexDirection: "column",
-            gap: 14,
-            animation: "aqCardIn .3s ease both",
-          }}
-        >
+        <ol id={id} className="aq-think-list" data-live={live}>
           {list.map((step, i) => (
             <Step
               key={i}

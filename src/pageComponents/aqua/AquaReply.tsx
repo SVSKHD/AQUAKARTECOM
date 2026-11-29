@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { parseReply } from "@/components/assistant/AssistantReply";
 import type { ReplyBlock as Block } from "./replyProducts";
 
@@ -13,7 +13,28 @@ export const PRICE_RE =
 // "(₹31,500)" reads as just the highlighted amount: the pill is the frame.
 const BRACKETED = new RegExp(`\\(\\s*${PRICE_RE.source}\\s*\\)`, "gi");
 
-// Chat replies mark every price: highlighted, with a sparkling border.
+// Figures worth catching at a glance: "480 ppm", "8 L", "3 years", "4-5
+// people", "20%". Plain numbers (model names like "Softener 25") stay plain.
+const FACT_RE =
+  /(\b\d+(?:\.\d+)?(?:\s?(?:-|–|to)\s?\d+(?:\.\d+)?)?\s?(?:%|(?:ppm|mg\/l|litres?|liters?|ltrs?|L|LPH|LPD|years?|yrs?|months?|days?|hours?|hrs?|minutes?|mins?|kg|stages?|people|persons?|members|bathrooms?|BHK|sq\.?\s?ft|ft|watts?)\b))/i;
+const FACT_ONLY = new RegExp(`^${FACT_RE.source}$`, "i");
+
+const withFacts = (text: string, key: string) =>
+  text
+    .split(new RegExp(FACT_RE.source, "gi"))
+    .filter(Boolean)
+    .map((part, i) =>
+      FACT_ONLY.test(part) ? (
+        <span key={`${key}-f${i}`} className="aq-fact-hl">
+          {part}
+        </span>
+      ) : (
+        <Fragment key={`${key}-f${i}`}>{part}</Fragment>
+      ),
+    );
+
+// Chat replies mark every price: highlighted, with a sparkling border; the
+// figures between them get a lighter underline.
 const withPrices = (text: string, key: string) =>
   text
     .replace(BRACKETED, "$1")
@@ -25,13 +46,16 @@ const withPrices = (text: string, key: string) =>
           {part}
         </span>
       ) : (
-        <Fragment key={`${key}-p${i}`}>{part}</Fragment>
+        <Fragment key={`${key}-p${i}`}>
+          {withFacts(part, `${key}-p${i}`)}
+        </Fragment>
       ),
     );
 
 // Same markdown subset and parser as the storefront assistant, styled for Aqua
 // (the App Router layout doesn't load Tailwind). Reply text only ever reaches
-// React as string children, so HTML in a reply is shown as text.
+// React as string children, so HTML in a reply is shown as text. With
+// `prices` (chat replies), bold phrases also get a highlighter-pen mark.
 export const inline = (
   text: string,
   key: string,
@@ -45,6 +69,7 @@ export const inline = (
       part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
         <strong
           key={`${key}-${i}`}
+          className={opts.prices ? "aq-mark" : undefined}
           style={{ fontWeight: 700, color: "var(--aq-ink)" }}
         >
           {plain(part.slice(2, -2), `${key}-${i}`)}
@@ -55,20 +80,41 @@ export const inline = (
     );
 };
 
-export default function AquaReply({ text }: { text: string }) {
-  return <ReplyBlocks blocks={parseReply(text) as Block[]} />;
+// `animate`: a fresh answer; its paragraphs rise in one after another.
+export default function AquaReply({
+  text,
+  animate = false,
+}: {
+  text: string;
+  animate?: boolean;
+}) {
+  return <ReplyBlocks blocks={parseReply(text) as Block[]} animate={animate} />;
 }
 
 // Replies (not thinking steps or product notes) highlight their prices.
 const PRICES = { prices: true };
 
-export function ReplyBlocks({ blocks }: { blocks: Block[] }) {
+export function ReplyBlocks({
+  blocks,
+  animate = false,
+}: {
+  blocks: Block[];
+  animate?: boolean;
+}) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+    <div
+      className={animate ? "aq-reply aq-reply-in" : "aq-reply"}
+      style={{ display: "flex", flexDirection: "column", gap: 10 }}
+    >
       {blocks.map((b, i) => {
+        const stagger = { "--i": Math.min(i, 8) } as CSSProperties;
         if (b.kind === "h")
           return (
-            <p key={i} style={{ margin: 0, fontWeight: 700 }}>
+            <p
+              key={i}
+              className="aq-reply-h"
+              style={{ ...stagger, margin: 0, fontWeight: 700 }}
+            >
               {inline(b.lines[0], `h${i}`, PRICES)}
             </p>
           );
@@ -78,6 +124,7 @@ export function ReplyBlocks({ blocks }: { blocks: Block[] }) {
             <List
               key={i}
               style={{
+                ...stagger,
                 margin: 0,
                 paddingLeft: 20,
                 display: "flex",
@@ -92,7 +139,7 @@ export function ReplyBlocks({ blocks }: { blocks: Block[] }) {
           );
         }
         return (
-          <p key={i} style={{ margin: 0 }}>
+          <p key={i} style={{ ...stagger, margin: 0 }}>
             {b.lines.map((line, j) => (
               <Fragment key={j}>
                 {j > 0 && <br />}

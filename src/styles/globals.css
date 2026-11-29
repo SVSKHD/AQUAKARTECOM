@@ -649,6 +649,54 @@ body {
 .aqua-eq span:nth-child(4) {
   animation-delay: -0.6s;
 }
+/* Product swipe deck: the overlay fades in, the sheet rises. */
+.aqua-deck-overlay {
+  animation: aqua-deck-fade 0.25s ease-out both;
+}
+.aqua-deck-sheet {
+  animation: aqua-deck-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes aqua-deck-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes aqua-deck-rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aqua-deck-overlay,
+  .aqua-deck-sheet {
+    animation: none;
+  }
+}
+/* Phones: above the bottom nav (about 64px); larger screens have none. */
+.aqua-dock-pos {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+}
+@media (min-width: 640px) {
+  .aqua-dock-pos {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  }
+}
+/* The blog's docked audio player rises in from the bottom. */
+.aqua-dock-in {
+  animation: aqua-dock-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes aqua-dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aqua-dock-in {
+    animation: none;
+  }
+}
 .aqua-eq[data-paused="true"] span {
   animation-play-state: paused;
 }

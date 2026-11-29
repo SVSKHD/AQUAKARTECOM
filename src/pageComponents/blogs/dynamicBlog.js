@@ -25,6 +25,9 @@ import {
   XMarkIcon,
   ShoppingBagIcon,
   BookOpenIcon,
+  BackwardIcon,
+  ForwardIcon,
+  EyeIcon,
 } from "@heroicons/react/24/outline";
 import {
   ChevronLeftIcon as ArrowPrevIcon,
@@ -32,6 +35,7 @@ import {
 } from "@heroicons/react/20/solid";
 import useEmblaCarousel from "embla-carousel-react";
 import ReusableProductCard from "@/components/cards/ProductCardTwo";
+import ProductSwipeDeck from "@/components/cards/ProductSwipeDeck.jsx";
 import Link from "next/link";
 import AquaImage from "@/components/images/AquaImage";
 import KnowledgeFallback from "@/components/images/KnowledgeFallback";
@@ -420,6 +424,112 @@ const buildSpeechQueue = (sectionElement) => {
 // Stable default so the prop-change check below never sees a "new" list.
 const NO_RELATED = [];
 
+// The one player while an article is read aloud: docked to the bottom of the
+// screen so the reader can scroll anywhere and still pause, skip or stop.
+// Every other Listen control just starts or toggles this same playback.
+const ListenDock = ({
+  speech,
+  total,
+  title,
+  meta,
+  onToggle,
+  onStop,
+  onPart,
+  onShowPart,
+}) => {
+  const playing = speech.status === "playing";
+  const iconButton =
+    "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition hover:bg-white/15 disabled:pointer-events-none disabled:opacity-35";
+  return (
+    <div className="aqua-dock-pos pointer-events-none fixed inset-x-0 z-[75] flex justify-center px-3">
+      <div
+        role="region"
+        aria-label="Article audio player"
+        className="aqua-dock-in pointer-events-auto flex w-full max-w-xl items-center gap-3 rounded-2xl bg-emerald-700/95 p-2.5 pl-3 text-white shadow-2xl shadow-emerald-900/30 ring-1 ring-white/10 backdrop-blur-md"
+      >
+        <button
+          type="button"
+          onClick={onShowPart}
+          title="Go to the part being read"
+          aria-label={`Go to part ${speech.section + 1}`}
+          className="group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-600"
+        >
+          <span
+            className="aqua-eq group-hover:opacity-0"
+            data-paused={!playing}
+          >
+            <span />
+            <span />
+            <span />
+            <span />
+          </span>
+          <EyeIcon className="absolute h-5 w-5 opacity-0 transition group-hover:opacity-100" />
+        </button>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-emerald-100">
+            {playing ? "Now playing" : "Paused"} · Part {speech.section + 1} of{" "}
+            {total}
+            {meta ? ` · ${meta}` : ""}
+          </p>
+          <p className="truncate text-sm font-bold leading-tight">{title}</p>
+          {total > 1 && (
+            <div className="mt-1.5 flex gap-0.5" aria-hidden="true">
+              {Array.from({ length: total }, (_, index) => (
+                <span
+                  key={index}
+                  className={`h-1 flex-1 rounded-full transition-colors ${
+                    index <= speech.section ? "bg-white" : "bg-white/25"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="flex shrink-0 items-center gap-0.5">
+          <button
+            type="button"
+            onClick={() => onPart(speech.section - 1)}
+            disabled={speech.section <= 0}
+            aria-label="Previous part"
+            className={`${iconButton} hidden sm:inline-flex`}
+          >
+            <BackwardIcon className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-label={playing ? "Pause" : "Resume"}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-emerald-700 shadow-md transition hover:scale-105"
+          >
+            {playing ? (
+              <PauseIcon className="h-5 w-5" />
+            ) : (
+              <PlayIcon className="h-5 w-5" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => onPart(speech.section + 1)}
+            disabled={speech.section >= total - 1}
+            aria-label="Next part"
+            className={iconButton}
+          >
+            <ForwardIcon className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={onStop}
+            aria-label="Stop listening"
+            className={iconButton}
+          >
+            <StopIcon className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const AquaDynamicBlogComponent = ({
   initialBlog = null,
   initialRelated = NO_RELATED,
@@ -439,6 +549,7 @@ const AquaDynamicBlogComponent = ({
   const [copied, setCopied] = useState(false);
   const [prefs, setPrefs] = useState(DEFAULT_PREFS);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [deckOpen, setDeckOpen] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
   const [speech, setSpeech] = useState({ status: "idle", section: -1 });
   // `seen` drives the attention ring on the toolbar speaker; the banner can be
@@ -705,8 +816,8 @@ const AquaDynamicBlogComponent = ({
         }
 
         const queue = buildSpeechQueue(element);
+        // The page stays where the reader is; the dock can jump to the part.
         setSpeech({ status: "playing", section: sectionIndex });
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
 
         const nextSection = () => {
           if (token !== speechTokenRef.current) return;
@@ -794,6 +905,12 @@ const AquaDynamicBlogComponent = ({
 
   // Stop reading aloud when leaving or switching articles.
   useEffect(() => stopSpeech, [blog?._id, stopSpeech]);
+
+  // Featured products first, then the related ones (the deck drops repeats).
+  const deckProducts = useMemo(
+    () => [...initialAttached, ...related],
+    [initialAttached, related],
+  );
 
   const blogDescription = blog?.description;
   const estimatedReadMinutes = useMemo(() => {
@@ -1103,31 +1220,20 @@ const AquaDynamicBlogComponent = ({
                   </button>
                 )}
 
-                {related.length + initialAttached.length > 0 && (
-                  <a
-                    href={
-                      initialAttached.length
-                        ? "#featured-products"
-                        : "#blog-products"
-                    }
-                    onClick={(event) =>
-                      handleTocClick(
-                        event,
-                        initialAttached.length
-                          ? "featured-products"
-                          : "blog-products",
-                      )
-                    }
-                    className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-emerald-300 hover:text-emerald-700"
+                {deckProducts.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setDeckOpen(true)}
+                    className="mt-3 flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-slate-800 transition hover:border-emerald-300 hover:text-emerald-700"
                   >
                     <span className="inline-flex items-center gap-2">
                       <ShoppingBagIcon className="h-5 w-5 text-emerald-600" />
                       Products in this article
                     </span>
                     <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
-                      {related.length + initialAttached.length}
+                      {deckProducts.length}
                     </span>
-                  </a>
+                  </button>
                 )}
 
                 {initialRelatedBlogs.length > 0 && (
@@ -1529,7 +1635,8 @@ const AquaDynamicBlogComponent = ({
                 <div className="p-4 sm:p-8 xl:p-10">
                   {/* "Want to hear this?" banner / now-playing player */}
                   {speechSupported &&
-                    (speech.status !== "idle" || !listenPrefs.bannerHidden) && (
+                    speech.status === "idle" &&
+                    !listenPrefs.bannerHidden && (
                       <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-600 p-5 text-white shadow-lg shadow-emerald-700/20 sm:p-6">
                         <div
                           aria-hidden="true"
@@ -1540,125 +1647,51 @@ const AquaDynamicBlogComponent = ({
                           className="pointer-events-none absolute -bottom-12 right-24 h-28 w-28 rounded-full bg-white/5"
                         />
 
-                        {speech.status === "idle" ? (
-                          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
-                            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-emerald-600 shadow-md">
-                              <SpeakerWaveIcon className="h-7 w-7" />
-                            </div>
-                            <div className="min-w-0 flex-1 pr-6">
-                              <p className="text-lg font-bold leading-tight">
-                                Want to hear this?
-                              </p>
-                              <p className="mt-1 text-sm text-emerald-50/90">
-                                Listen to the full article in about{" "}
-                                {listenMinutes} min. Great while you&apos;re
-                                cooking, driving or resting your eyes.
-                              </p>
-                              {activeVoice && (
-                                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold">
-                                  Narrated by{" "}
-                                  {voiceLabel(activeVoice).split(" · ")[0]}
-                                  {isNaturalVoice(activeVoice) && (
-                                    <span className="rounded-full bg-white px-1.5 py-px text-[9px] font-bold uppercase tracking-wide text-emerald-700">
-                                      Natural
-                                    </span>
-                                  )}
-                                </p>
-                              )}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => startListening(0)}
-                              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-emerald-700 shadow-md transition hover:scale-[1.03] hover:bg-emerald-50"
-                            >
-                              <PlayIcon className="h-5 w-5" />
-                              Play article
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                rememberListen({ bannerHidden: true })
-                              }
-                              aria-label="Hide listen banner"
-                              title="Hide (you can still use Listen in the toolbar)"
-                              className="absolute -right-1 -top-1 inline-flex h-7 w-7 items-center justify-center rounded-full text-white/70 transition hover:bg-white/15 hover:text-white"
-                            >
-                              <XMarkIcon className="h-4 w-4" />
-                            </button>
+                        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-emerald-600 shadow-md">
+                            <SpeakerWaveIcon className="h-7 w-7" />
                           </div>
-                        ) : (
-                          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
-                            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-emerald-600 shadow-md">
-                              <span
-                                className="aqua-eq"
-                                data-paused={speech.status === "paused"}
-                              >
-                                <span />
-                                <span />
-                                <span />
-                                <span />
-                              </span>
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-100">
-                                {speech.status === "paused"
-                                  ? "Paused"
-                                  : "Now playing"}{" "}
-                                · {prefs.rate}x
-                                {activeVoice
-                                  ? ` · ${voiceLabel(activeVoice).split(" · ")[0]}`
-                                  : ""}
-                              </p>
-                              <p className="mt-0.5 truncate text-lg font-bold leading-tight">
-                                Part {speech.section + 1} of {sections.length}
-                              </p>
-                              {sections.length > 1 && (
-                                <div
-                                  className="mt-2.5 flex gap-1"
-                                  aria-hidden="true"
-                                >
-                                  {sections.map((_, index) => (
-                                    <span
-                                      key={index}
-                                      className={`h-1.5 flex-1 rounded-full ${
-                                        index <= speech.section
-                                          ? "bg-white"
-                                          : "bg-white/25"
-                                      }`}
-                                    />
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                            <div className="flex shrink-0 items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={togglePause}
-                                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-emerald-700 shadow-md transition hover:bg-emerald-50"
-                              >
-                                {speech.status === "playing" ? (
-                                  <>
-                                    <PauseIcon className="h-5 w-5" />
-                                    Pause
-                                  </>
-                                ) : (
-                                  <>
-                                    <PlayIcon className="h-5 w-5" />
-                                    Resume
-                                  </>
+                          <div className="min-w-0 flex-1 pr-6">
+                            <p className="text-lg font-bold leading-tight">
+                              Want to hear this?
+                            </p>
+                            <p className="mt-1 text-sm text-emerald-50/90">
+                              Listen to the full article in about{" "}
+                              {listenMinutes} min. Great while you&apos;re
+                              cooking, driving or resting your eyes.
+                            </p>
+                            {activeVoice && (
+                              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold">
+                                Narrated by{" "}
+                                {voiceLabel(activeVoice).split(" · ")[0]}
+                                {isNaturalVoice(activeVoice) && (
+                                  <span className="rounded-full bg-white px-1.5 py-px text-[9px] font-bold uppercase tracking-wide text-emerald-700">
+                                    Natural
+                                  </span>
                                 )}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={stopSpeech}
-                                aria-label="Stop listening"
-                                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25"
-                              >
-                                <StopIcon className="h-5 w-5" />
-                              </button>
-                            </div>
+                              </p>
+                            )}
                           </div>
-                        )}
+                          <button
+                            type="button"
+                            onClick={() => startListening(0)}
+                            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-emerald-700 shadow-md transition hover:scale-[1.03] hover:bg-emerald-50"
+                          >
+                            <PlayIcon className="h-5 w-5" />
+                            Play article
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              rememberListen({ bannerHidden: true })
+                            }
+                            aria-label="Hide listen banner"
+                            title="Hide (you can still use Listen in the toolbar)"
+                            className="absolute -right-1 -top-1 inline-flex h-7 w-7 items-center justify-center rounded-full text-white/70 transition hover:bg-white/15 hover:text-white"
+                          >
+                            <XMarkIcon className="h-4 w-4" />
+                          </button>
+                        </div>
                       </div>
                     )}
 
@@ -1823,11 +1856,39 @@ const AquaDynamicBlogComponent = ({
         </div>
       </div>
 
+      {speechSupported && speech.status !== "idle" && (
+        <ListenDock
+          speech={speech}
+          total={sections.length}
+          title={blog?.title || "This article"}
+          meta={`${prefs.rate}x`}
+          onToggle={togglePause}
+          onStop={stopSpeech}
+          onPart={(index) =>
+            index >= 0 && index < sections.length && startListening(index)
+          }
+          onShowPart={() =>
+            sectionRefs.current[speech.section]?.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            })
+          }
+        />
+      )}
+
+      <ProductSwipeDeck
+        products={deckProducts}
+        open={deckOpen}
+        onClose={() => setDeckOpen(false)}
+      />
+
       {progress > 10 && (
         <button
           type="button"
           onClick={handleScrollToTop}
-          className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition hover:bg-emerald-600"
+          className={`fixed right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition hover:bg-emerald-600 ${
+            speech.status !== "idle" ? "bottom-40 sm:bottom-6" : "bottom-6"
+          }`}
           aria-label="Back to top"
         >
           <ArrowUpIcon className="h-5 w-5" />

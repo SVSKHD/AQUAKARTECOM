@@ -11776,3 +11776,508 @@ button.aq-pf-buy {
     animation: none;
   }
 }
+
+/* ---------- under an answer: blog reads (25%) | products (75%) ---------- */
+.aq-ans-split-wrap {
+  width: 100%;
+  container: aq-ans / inline-size;
+}
+.aq-ans-split-wrap:not(:has(.aq-reads, .aq-ap)) {
+  display: none;
+}
+.aq-ans-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.aq-ans-split > .aq-reads {
+  max-width: none;
+}
+
+/* Blog reads, refreshed: roomier rows with a hover state. */
+.aq-ans-split .aq-read {
+  border-radius: 16px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.aq-ans-split .aq-read:hover {
+  border-color: var(--aq-mintbd);
+  box-shadow: 0 6px 16px rgba(var(--aq-sh), 0.08);
+}
+.aq-ans-split .aq-read-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+.aq-ans-split .aq-read-title > span {
+  color: var(--aq-mintink);
+}
+
+/* Wide enough for both: products take three quarters, the reads become a
+   narrow column of tiles (cover on top, title under it) as tall as the
+   products card, scrolling inside. */
+@container aq-ans (min-width: 640px) {
+  .aq-ans-split:has(> .aq-reads):has(> .aq-ap) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+  .aq-ans-split:has(> .aq-ap) > .aq-reads {
+    /* The products card sets the row height; the reads fill it. */
+    height: 0;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0 8px;
+  }
+  .aq-ans-split:has(> .aq-ap) > .aq-reads .aq-reads-head {
+    padding: 0 6px 8px 10px;
+    gap: 8px;
+  }
+  .aq-ans-split:has(> .aq-ap) > .aq-reads .aq-reads-head span > span {
+    display: none;
+  }
+  .aq-ans-split:has(> .aq-ap) > .aq-reads .aq-reads-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+  .aq-ans-split:has(> .aq-ap) > .aq-reads .aq-scroll {
+    flex: 1;
+    min-height: 0;
+  }
+  .aq-ans-split:has(> .aq-ap) > .aq-reads .aq-reads-list {
+    height: 100%;
+    max-height: none;
+    gap: 8px;
+    padding: 0 8px 4px;
+  }
+  .aq-ans-split:has(> .aq-ap) .aq-read-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 6px;
+  }
+  .aq-ans-split:has(> .aq-ap) .aq-read-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 11px;
+  }
+  .aq-ans-split:has(> .aq-ap) .aq-read-title {
+    padding: 0 2px 2px;
+  }
+  .aq-ans-split:has(> .aq-ap) .aq-read-title b {
+    font-size: 12.5px;
+    -webkit-line-clamp: 3;
+  }
+  .aq-ans-split:has(> .aq-ap) .aq-read-head > svg {
+    display: none;
+  }
+  .aq-ans-split:has(> .aq-ap) .aq-read:hover {
+    transform: translateY(-2px);
+  }
+  .aq-ans-split:has(> .aq-ap) .aq-read-body {
+    padding: 0 8px 10px;
+    font-size: 12.5px;
+  }
+  .aq-ans-split:has(> .aq-ap) .aq-more-reads {
+    font-size: 12px;
+    padding: 4px 2px 0;
+  }
+}
+
+/* The answer's products: a swipeable row with Compare underneath. */
+.aq-ap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  padding: 12px 0;
+  animation: aqChipIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.aq-ap-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 32px;
+  padding: 0 6px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--aq-mintink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.aq-ap-all:hover {
+  background: var(--aq-mint);
+}
+.aq-ap-wrap {
+  width: 100%;
+  flex: 1;
+}
+.aq-ap-track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 14px;
+  scrollbar-width: none;
+  padding: 2px 14px 6px;
+  overscroll-behavior-x: contain;
+}
+.aq-ap-track::-webkit-scrollbar {
+  display: none;
+}
+.aq-ap-track > .aq-ap-card {
+  flex: 0 0 156px;
+  scroll-snap-align: start;
+  background: var(--aq-surf);
+  border-color: var(--aq-bd);
+}
+.aq-ap-wrap .aq-scroll-btn {
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+}
+.aq-ap-compare {
+  margin: 8px 14px 0;
+  height: 42px;
+  justify-content: center;
+  gap: 8px;
+  background: #008b68;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.aq-ap-compare:hover {
+  background: #007a5c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aq-ap {
+    animation: none;
+  }
+}
+
+/* ---------- thinking: warm-up line, then a live timeline ---------- */
+.aq-think-warm {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--aq-mut);
+}
+.aq-think-head {
+  margin-bottom: 12px;
+}
+/* A small orb with a turning ring of light. */
+.aq-think-orb {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--aq-mint);
+  color: var(--aq-mintink);
+}
+.aq-think-orb::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 55%,
+    #10bfa4 80%,
+    #7ce3d0 92%,
+    transparent
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: aqSpin 1.1s linear infinite;
+}
+/* Light sweeping across the status words. */
+.aq-think-shimmer {
+  background: linear-gradient(
+      100deg,
+      var(--aq-mut) 0 40%,
+      #10bfa4 50%,
+      var(--aq-mut) 60% 100%
+    )
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aqThinkSweep 1.8s linear infinite;
+}
+.aq-think-phase {
+  display: inline-block;
+  animation:
+    aqThinkSweep 1.8s linear infinite,
+    aqThinkPhase 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.aq-think-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.aq-think-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #10bfa4;
+  animation: aqDropHop 1.1s ease-in-out infinite;
+}
+.aq-think-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.aq-think-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.aq-think-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+.aq-think-list {
+  margin: 0 0 12px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--aq-mintbd);
+  background: linear-gradient(
+    180deg,
+    rgba(var(--aq-mintrgb), 0.55),
+    rgba(var(--aq-mintrgb), 0.18)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: aqCardIn 0.3s ease both;
+}
+.aq-think-step {
+  position: relative;
+  padding-left: 36px;
+  list-style: none;
+  animation: aqStepIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.aq-think-line {
+  position: absolute;
+  left: 12px;
+  top: 28px;
+  bottom: -14px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--aq-mintbd), rgba(16, 191, 164, 0.15));
+}
+.aq-think-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--aq-mint);
+  color: var(--aq-mintink);
+  border: 1px solid var(--aq-mintbd);
+}
+.aq-think-step[data-active="true"] .aq-think-dot {
+  background: #10bfa4;
+  border-color: #10bfa4;
+  color: #fff;
+}
+.aq-think-step[data-active="true"] .aq-think-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #10bfa4;
+  border-right-color: rgba(16, 191, 164, 0.4);
+  animation: aqSpin 0.9s linear infinite;
+}
+.aq-think-title {
+  margin: 0;
+  padding-top: 3px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--aq-ink);
+}
+.aq-think-subs {
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.aq-think-subs li {
+  position: relative;
+  list-style: none;
+  padding-left: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--aq-mut);
+}
+.aq-think-subs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(16, 191, 164, 0.55);
+}
+.aq-think-subs li[data-clamp="true"] {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.aq-think-more {
+  border: 0;
+  background: transparent;
+  padding: 4px 0 0 12px;
+  min-height: 28px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--aq-mintink);
+}
+@keyframes aqThinkSweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+@keyframes aqThinkPhase {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes aqStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- replies: streaming ink, then a settled, staged answer ---------- */
+.aq-stream-tail {
+  animation: aqInk 0.45s ease-out both;
+}
+.aq-stream-caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  margin-left: 3px;
+  border-radius: 2px;
+  vertical-align: -0.15em;
+  background: linear-gradient(#10bfa4, #7ce3d0);
+  box-shadow: 0 0 8px rgba(16, 191, 164, 0.6);
+  animation: aqCaretBlink 0.9s ease-in-out infinite;
+}
+/* A fresh answer's paragraphs settle in one after another. They start
+   faint, not hidden, so the streamed text never blinks out. */
+.aq-reply-in > * {
+  animation: aqSettle 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.aq-reply-h {
+  color: var(--aq-ink);
+}
+
+/* Reading highlights: bold phrases get a highlighter stroke, figures a
+   dotted underline; prices keep their pill (.aq-price-hl). */
+.aq-reply .aq-mark {
+  padding: 0 2px;
+  margin: 0 -2px;
+  border-radius: 3px;
+  background: linear-gradient(
+      transparent 58%,
+      rgba(16, 191, 164, 0.24) 58%,
+      rgba(16, 191, 164, 0.24) 92%,
+      transparent 92%
+    )
+    0 0 / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.aq-reply-in .aq-mark {
+  animation: aqMarker 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 0.25s);
+}
+.aq-fact-hl {
+  font-weight: 700;
+  color: var(--aq-ink);
+  text-decoration: underline dotted rgba(16, 191, 164, 0.75);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+@keyframes aqInk {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes aqCaretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes aqSettle {
+  from {
+    opacity: 0.3;
+    transform: translateY(6px);
+    filter: blur(1.5px);
+  }
+}
+@keyframes aqMarker {
+  from {
+    background-size: 0% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aq-think-orb::before,
+  .aq-think-shimmer,
+  .aq-think-phase,
+  .aq-think-dots i,
+  .aq-think-step,
+  .aq-think-step[data-active="true"] .aq-think-dot::after,
+  .aq-stream-tail,
+  .aq-stream-caret,
+  .aq-reply-in > *,
+  .aq-reply-in .aq-mark {
+    animation: none;
+  }
+  .aq-think-shimmer {
+    color: var(--aq-mut);
+    background: none;
+  }
+}

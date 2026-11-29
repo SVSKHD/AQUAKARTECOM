@@ -7,7 +7,13 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ArrowDown, ChevronRight, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeftRight,
+  ChevronRight,
+  ShoppingBag,
+  X,
+} from "lucide-react";
 import type { Flow } from "@/utils/aquaFlow";
 import logo from "@/assests/logo.png";
 import { quotaLabel } from "@/services/ai";
@@ -24,6 +30,7 @@ import Composer from "./Composer";
 import CompareArtifact from "./CompareArtifact";
 import HardnessCard from "./HardnessCard";
 import type { Place } from "./hardnessData";
+import MiniProductCard from "./MiniProductCard";
 import ProductCard from "./ProductCard";
 import { namedProducts } from "./replyProducts";
 import { CopyQuestion } from "./ReplyActions";
@@ -32,6 +39,7 @@ import { parseQuickQuestions } from "./quizParse";
 import ReplyAccordion from "./ReplyAccordion";
 import WhileYouWait from "./WhileYouWait";
 import { aquaConfig } from "./config";
+import { isCompareAction } from "./compareAction";
 import { useReducedMotion } from "./hooks";
 import { ACTION_CHIPS, type AquaChat } from "./useAquaChat";
 import type { ChatMessage, FlowDispatch, Mood, Product } from "./types";
@@ -92,6 +100,8 @@ type Props = {
   onBuy: () => void;
   // Opens the drawer listing every product an answer names.
   onViewProducts: (ids: string[]) => void;
+  // Compares every product an answer names (up to four) in one go.
+  onCompareAll: (ids: string[]) => void;
   // productId: the product a question is about (a tagged reply's chips).
   onSend: (text: string, productId?: string | null) => boolean;
   // Opens Google sign-in; used by the daily-limit card.
@@ -105,6 +115,92 @@ type Props = {
   onPeekOpen: () => void;
   onPeekDismiss: () => void;
 };
+
+const COMPARE_MAX = 4;
+// Characters at the end of a streaming reply that fade in.
+const STREAM_TAIL = 14;
+
+// The products an answer names: a swipeable row of small cards with one
+// Compare button underneath. Sits beside the blog reads.
+function AnswerProducts({
+  ids,
+  products,
+  favIds,
+  cartIds,
+  onOpen,
+  onToggleFav,
+  onAddToCart,
+  onViewAll,
+  onCompareAll,
+}: {
+  ids: string[];
+  products: Map<string, Product>;
+  favIds: string[];
+  cartIds: string[];
+  onOpen: (id: string) => void;
+  onToggleFav: (id: string) => void;
+  onAddToCart: (id: string) => void;
+  onViewAll: () => void;
+  onCompareAll: () => void;
+}) {
+  const list = ids
+    .map((id) => products.get(id))
+    .filter((x): x is Product => !!x);
+  if (!list.length) return null;
+  const n = list.length;
+  return (
+    <section className="aq-card aq-ap" aria-label="Products in this answer">
+      <div className="aq-reads-head">
+        <span className="aq-reads-icon" aria-hidden="true">
+          <ShoppingBag size={15} />
+        </span>
+        <span style={{ flex: 1, minWidth: 0 }}>
+          <b>{n === 1 ? "1 product" : `${n} products`} in this answer</b>
+          <span>
+            {n > 1 ? "Swipe to browse. Tap for details." : "Tap for details."}
+          </span>
+        </span>
+        <button type="button" className="aq-ap-all" onClick={onViewAll}>
+          View all
+          <ChevronRight size={14} aria-hidden="true" />
+        </button>
+      </div>
+      <ArrowScroller
+        axis="x"
+        wrapClassName="aq-ap-wrap"
+        className="aq-ap-track"
+        label="products"
+      >
+        {list.map((v) => (
+          <MiniProductCard
+            key={v.id}
+            className="aq-ap-card"
+            product={v}
+            isFav={favIds.includes(v.id)}
+            inCart={cartIds.includes(v.id)}
+            onView={onOpen}
+            onToggleFav={onToggleFav}
+            onAddToCart={onAddToCart}
+          />
+        ))}
+      </ArrowScroller>
+      {n > 1 && (
+        <button
+          type="button"
+          className="aq-btn aq-ap-compare"
+          onClick={onCompareAll}
+        >
+          <ArrowLeftRight size={15} aria-hidden="true" />
+          {n > COMPARE_MAX
+            ? `Compare top ${COMPARE_MAX}`
+            : n === 2
+              ? "Compare both"
+              : `Compare all ${n}`}
+        </button>
+      )}
+    </section>
+  );
+}
 
 function FillLoader({ size = 26 }: { size?: number }) {
   return (
@@ -384,7 +480,13 @@ export default function Conversation(p: Props) {
     const showAll =
       inAnswer.length > 1 ||
       inAnswer.some((id) => !cards.some((c) => c.id === id));
+    // The products panel carries its own Compare all button.
+    const chips = (m.chips || []).filter(
+      (c) => !(showAll && inAnswer.length > 1 && isCompareAction(c)),
+    );
     const streaming = !m.done && !m.typing;
+    // Only the newest answer plays its entrance (not a restored history).
+    const fresh = m.id === last?.id;
     // A finished answer ending in "Quick questions:" shows them as a form
     // under the reply, and the reply without them. Unparseable: plain text.
     const quiz =
@@ -542,7 +644,13 @@ export default function Conversation(p: Props) {
                     complete, formatted in an accordion with Copy / Listen. */}
                 {m.text &&
                   (streaming ? (
-                    m.text
+                    // The newest words ink in softly as they arrive.
+                    <span className="aq-stream">
+                      {m.text.slice(0, -STREAM_TAIL)}
+                      <span key={m.text.length} className="aq-stream-tail">
+                        {m.text.slice(-STREAM_TAIL)}
+                      </span>
+                    </span>
                   ) : accordion ? (
                     <ReplyAccordion
                       id={m.id}
@@ -559,26 +667,13 @@ export default function Conversation(p: Props) {
                         ) : undefined
                       }
                     >
-                      <AquaReply text={replyText} />
+                      <AquaReply text={replyText} animate={fresh} />
                     </ReplyAccordion>
                   ) : (
-                    <AquaReply text={replyText} />
+                    <AquaReply text={replyText} animate={fresh} />
                   ))}
                 {streaming && m.text && (
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      display: "inline-block",
-                      width: 8,
-                      height: 8,
-                      marginLeft: 5,
-                      borderRadius: "50% 0 50% 50%",
-                      transform: "rotate(-45deg)",
-                      background: "#10BFA4",
-                      verticalAlign: "middle",
-                      animation: "aqCaret .7s ease-in-out infinite",
-                    }}
-                  />
+                  <span className="aq-stream-caret" aria-hidden="true" />
                 )}
               </div>
             )
@@ -588,11 +683,6 @@ export default function Conversation(p: Props) {
               Quick questions · {quiz.questions.length}
             </span>
           )}
-          {/* Slow answer: blog reads to read or listen to meanwhile. */}
-          <WhileYouWait
-            waiting={!m.done && !m.error && !m.text}
-            latest={m.id === last?.id}
-          />
           {m.done && m.note && (
             <div
               style={{
@@ -622,59 +712,21 @@ export default function Conversation(p: Props) {
             />
           )}
           {/* The answer's products and its action chips share a row. */}
-          {(showAll || (m.done && !!m.chips?.length)) && (
+          {m.done && !!chips.length && (
             <div className="aq-reply-tools">
-              {showAll && (
+              {chips.map((c, i) => (
                 <button
+                  key={c}
                   type="button"
-                  className="aq-rp-bar"
-                  onClick={() => p.onViewProducts(inAnswer)}
-                  aria-label={`View the ${inAnswer.length} products in this answer`}
+                  className="aq-chip"
+                  onClick={() => onChip(c, m.productId)}
+                  style={{
+                    animation: `aqChipIn .4s cubic-bezier(.2,.8,.2,1) ${i * 0.05}s both`,
+                  }}
                 >
-                  <span className="aq-rp-thumbs" aria-hidden="true">
-                    {inAnswer.slice(0, p.isMobile ? 2 : 3).map((id) => {
-                      const photo = p.products.get(id)?.photos[0];
-                      return (
-                        <span
-                          key={id}
-                          className="aq-rp-thumb"
-                          style={{
-                            background: photo
-                              ? `center / contain no-repeat url("${photo}"), #fff`
-                              : "var(--aq-mint)",
-                          }}
-                        />
-                      );
-                    })}
-                  </span>
-                  <span className="aq-rp-text">
-                    <b>
-                      {inAnswer.length === 1
-                        ? "1 product"
-                        : `${inAnswer.length} products`}
-                      {!p.isMobile && " in this answer"}
-                    </b>
-                    {!p.isMobile && <span>Prices, reviews and compare</span>}
-                  </span>
-                  <span className="aq-rp-go" aria-hidden="true">
-                    <ChevronRight size={16} />
-                  </span>
+                  {c}
                 </button>
-              )}
-              {m.done &&
-                m.chips?.map((c, i) => (
-                  <button
-                    key={c}
-                    type="button"
-                    className="aq-chip"
-                    onClick={() => onChip(c, m.productId)}
-                    style={{
-                      animation: `aqChipIn .4s cubic-bezier(.2,.8,.2,1) ${i * 0.05}s both`,
-                    }}
-                  >
-                    {c}
-                  </button>
-                ))}
+              ))}
             </div>
           )}
           {m.ai &&
@@ -730,6 +782,33 @@ export default function Conversation(p: Props) {
                 <AquaSupportNote question={latestAi.question} />
               </div>
             )}
+          {/* Last, for a quick look without scrolling back up: blog reads on
+              the left, the answer's products on the right
+              (stacked on narrow screens; either one alone takes the row). */}
+          <div className="aq-ans-split-wrap">
+            <div className="aq-ans-split">
+              {/* Slow answer: blog reads to read or listen to meanwhile. */}
+              <WhileYouWait
+                waiting={!m.done && !m.error && !m.text}
+                latest={m.id === last?.id}
+                // Beside the products, the reads show even on a quick answer.
+                eager={showAll && m.id === last?.id}
+              />
+              {showAll && (
+                <AnswerProducts
+                  ids={inAnswer}
+                  products={p.products}
+                  favIds={p.favIds}
+                  cartIds={p.cartIds}
+                  onOpen={p.onOpen}
+                  onToggleFav={p.onToggleFav}
+                  onAddToCart={p.onAddToCart}
+                  onViewAll={() => p.onViewProducts(inAnswer)}
+                  onCompareAll={() => p.onCompareAll(inAnswer)}
+                />
+              )}
+            </div>
+          </div>
         </div>
       </div>
     );
