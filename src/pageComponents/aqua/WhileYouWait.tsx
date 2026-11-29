@@ -185,11 +185,14 @@ export function Read({
 export default function WhileYouWait({
   waiting,
   latest = false,
+  eager = false,
 }: {
   waiting: boolean;
   // Under the newest answer: once shown, the reads stay until the next
   // question (or the ×), instead of vanishing when the answer lands.
   latest?: boolean;
+  // Show straight away, not only on a slow answer (beside its products).
+  eager?: boolean;
 }) {
   const [due, setDue] = useState(false);
   const [list, setList] = useState<BlogRead[]>([]);
@@ -203,14 +206,16 @@ export default function WhileYouWait({
     return () => clearTimeout(t);
   }, [waiting]);
 
+  const ready = due || eager;
+
   useEffect(() => {
-    if (!due) return;
+    if (!ready) return;
     let live = true;
     loadReads().then((r) => live && setList(r));
     return () => {
       live = false;
     };
-  }, [due]);
+  }, [ready]);
 
   // A podcast from this panel stops when the panel goes (closed, new chat).
   useEffect(
@@ -221,7 +226,7 @@ export default function WhileYouWait({
   );
 
   const visible =
-    !closed && list.length > 0 && (((waiting || latest) && due) || engaged);
+    !closed && list.length > 0 && (((waiting || latest) && ready) || engaged);
   if (!visible) return null;
 
   const close = () => {

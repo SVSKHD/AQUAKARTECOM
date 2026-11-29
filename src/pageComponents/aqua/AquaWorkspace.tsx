@@ -806,6 +806,28 @@ export default function AquaWorkspace() {
     return true;
   };
 
+  // "Compare all" under an answer's products: picks them all, then compares
+  // (the chat reads the picks straight away, so the ref is set first).
+  const compareAll = (ids: string[]) => {
+    const picks = ids.filter((id) => byId.has(id)).slice(0, 4);
+    if (picks.length < 2) return;
+    const earlier = chat.findComparison(picks);
+    if (earlier) {
+      openComparison(earlier.messageId, picks);
+      clearCompare();
+      showToast(
+        earlier.chatId
+          ? `Opened your comparison from "${earlier.chatTitle}"`
+          : "You compared these earlier: opened it again",
+      );
+      return;
+    }
+    compareRef.current = picks;
+    setCompare(picks);
+    if (chat.send("Compare these", null) && flowRef.current.state === "welcome")
+      dispatch({ type: "SEND" });
+  };
+
   const newChat = () => {
     if (isPaymentLocked(flowRef.current)) return;
     chat.clear();
@@ -1580,6 +1602,7 @@ export default function AquaWorkspace() {
               onAddToCart={(id) => addToCart(id)}
               onBuy={buy}
               onSend={sendMessage}
+              onCompareAll={compareAll}
               onViewProducts={(ids) => {
                 setAnswerMode("answer");
                 setDockOpen(false);
