@@ -20,6 +20,7 @@ import AquaLayout from "@/components/Layout/Layout";
 import AquaSpinner from "@/components/common/spinner";
 import AquaToast from "@/components/reusables/react-toastify";
 import orderServiceOperations from "@/services/order";
+import { startPhonePeCheckout } from "@/utils/phonepeCheckout";
 import { useAuth } from "@/context/AuthContext";
 
 const TIMELINE_STEPS = [
@@ -114,6 +115,7 @@ const AquaOrderPage = () => {
   const [error, setError] = useState("");
   const [authError, setAuthError] = useState(false);
   const [retrying, setRetrying] = useState(false);
+  const [retryTotal, setRetryTotal] = useState(null);
   const [switchingToCod, setSwitchingToCod] = useState(false);
   const pollCountRef = useRef(0);
   // Mirrors pollCountRef for rendering ("Confirming your payment..." copy).
@@ -310,41 +312,46 @@ const AquaOrderPage = () => {
     return base;
   };
 
+  // Pays again for the same items through the server-priced flow. Prices can
+  // change after an order is placed: then the first tap shows the new total
+  // and the next tap pays it.
   const handleRetryPayment = async () => {
     if (!order) return;
-    const payload = buildOrderPayload({
-      transactionId: `AQTR-PGPP${nanoid(5).toUpperCase()}R${dayjs().format("DDMMYYYY")}`,
-      orderType: "Payment Method(Phone Pe Gateway)",
-      paymentMethod: "OTHER THAN CASH ON DELIVERY",
-      paymentStatus: "Pending",
-    });
-
-    if (!payload) {
+    const cart = (order.items || [])
+      .filter((item) => item.productId)
+      .map((item) => ({
+        productId: item.productId,
+        quantity: item.quantity,
+      }));
+    if (!cart.length || !order.shippingAddress) {
       AquaToast({ message: "Unable to prepare payment", type: "error" });
       return;
     }
 
     try {
       setRetrying(true);
-      const response = await orderServiceOperations.createPhonePePayOrder(
-        payload,
+      const result = await startPhonePeCheckout({
+        cart,
+        couponCode: order.offerAppliedDetails?.code || "",
+        address: order.shippingAddress,
         token,
-      );
-      const redirectUrl =
-        response?.url || response?.data?.url || response?.redirectUrl;
-      if (redirectUrl) {
+        expectedTotal: retryTotal ?? order.totalAmount,
+      });
+      if (result.priceChanged) {
+        setRetryTotal(Number(result.quote.payableAmount));
         AquaToast({
-          message: "Redirecting to payment gateway",
-          type: "success",
+          message: `The price has changed: you will pay ${formatCurrencyINR(
+            result.quote.payableAmount,
+          )}. Tap Retry payment again to continue.`,
+          type: "info",
         });
-        window.location.href = redirectUrl;
-      } else {
-        console.error("No redirect URL in response:", response);
-        AquaToast({
-          message: "Payment gateway did not return a redirect URL",
-          type: "error",
-        });
+        return;
       }
+      AquaToast({
+        message: "Redirecting to payment gateway",
+        type: "success",
+      });
+      window.location.href = result.redirectUrl;
     } catch (retryError) {
       console.error("Retry payment error:", retryError);
       AquaToast({
