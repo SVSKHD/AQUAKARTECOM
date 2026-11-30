@@ -9,10 +9,13 @@ import {
 } from "@heroicons/react/20/solid";
 import { FaSignInAlt } from "react-icons/fa";
 import { useSelector, useDispatch } from "react-redux";
-import { nanoid } from "nanoid";
 import dayjs from "dayjs";
 import { useState, useEffect, useMemo } from "react";
 import orderServiceOperations from "@/services/order";
+import {
+  appliedCouponCode,
+  startPhonePeCheckout,
+} from "@/utils/phonepeCheckout";
 import { useRouter } from "next/router";
 import AquaToast from "@/components/reusables/react-toastify";
 import Image from "next/image";
@@ -340,14 +343,6 @@ const AquaCheckoutComponent = () => {
     }
   };
 
-  const productData = (data) =>
-    data.map((item) => ({
-      productId: item._id || item.id,
-      name: item.title,
-      price: item.price,
-      quantity: item.quantity,
-    }));
-
   const handlePhonePayment = async () => {
     if (!totalItems) {
       AquaToast({ message: "Please add products to cart", type: "info" });
@@ -372,61 +367,31 @@ const AquaCheckoutComponent = () => {
       return;
     }
 
-    const transactionId = `AQTR-PGPP${nanoid(5).toUpperCase()}D${dayjs(
-      new Date(),
-    ).format("DDMMYYYY")}`;
-    const orderId = `AQOD${dayjs(new Date()).format("DDMMYYYY")}${nanoid(2).toUpperCase()}`;
-
-    const newOrder = {
-      user: userData?.user?._id,
-      customerName: userData?.user?.name || userData?.user?.firstName || "",
-      email: userData?.user?.email || "",
-      phone: userData?.user?.phone || "",
-      number: userData?.user?.phone || "",
-      transactionId,
-      orderType: "Payment Method(Phone Pe Gateway)",
-      orderId,
-      items: productData(cartData),
-      totalAmount: payableTotal,
-      discountAmount: discount,
-      paymentMethod: "OTHER THAN CASH ON DELIVERY",
-      paymentStatus: "Pending",
-      currency: "INR",
-      billingAddress: selectedAddress,
-      shippingAddress: selectedAddress,
-      shippingMethod: "Standard",
-      shippingCost: Number(checkoutQuote?.deliveryCharge ?? 50),
-      estimatedDelivery: new Date(
-        Date.now() + 7 * 24 * 60 * 60 * 1000,
-      ).toISOString(),
-      orderStatus: "Processing",
-    };
-
     setButtonStatus((prev) => ({ ...prev, gateway: true }));
     try {
-      const res = await orderServiceOperations.createPhonePePayOrder(
-        newOrder,
-        userData?.token,
-      );
-      const redirectUrl =
-        res?.url ||
-        res?.data?.url ||
-        res?.redirectUrl ||
-        res?.data?.redirectUrl;
+      // The server prices the cart (coupon and delivery included) and PhonePe
+      // charges exactly that quote.
+      const result = await startPhonePeCheckout({
+        cart: quoteCart,
+        couponCode: appliedCouponCode(checkoutQuote),
+        address: selectedAddress,
+        token: userData?.token,
+        expectedTotal: payableTotal,
+      });
 
-      if (redirectUrl) {
+      if (result.priceChanged) {
+        setCheckoutQuote(result.quote);
         AquaToast({
-          message: "Redirecting to PhonePe",
-          type: "success",
+          message: `Your total is now ${formatCurrencyINR(
+            Number(result.quote.payableAmount),
+          )}. Please review it and tap Pay now again.`,
+          type: "info",
         });
-        window.location.href = redirectUrl;
-      } else {
-        console.error("No PhonePe redirect URL in response:", res);
-        AquaToast({
-          message: "PhonePe did not return a payment page",
-          type: "error",
-        });
+        return;
       }
+
+      AquaToast({ message: "Redirecting to PhonePe", type: "success" });
+      window.location.href = result.redirectUrl;
     } catch (err) {
       console.error("PhonePe payment error:", err);
       AquaToast({
