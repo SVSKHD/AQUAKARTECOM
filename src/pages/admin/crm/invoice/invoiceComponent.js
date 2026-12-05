@@ -94,6 +94,11 @@ const AquaInvoiceClient = ({ data }) => {
       description: "Transport and lifting charges are borne by the customer.",
     },
     {
+      title: "Cancellation",
+      description:
+        "Orders can be cancelled any time before delivery is initiated. Once the box is opened, the order cannot be cancelled.",
+    },
+    {
       title: "Returns",
       description: "Unboxed or used products are not returnable.",
     },
