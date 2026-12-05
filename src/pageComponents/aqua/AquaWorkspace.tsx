@@ -806,6 +806,28 @@ export default function AquaWorkspace() {
     return true;
   };
 
+  // "Compare all" under an answer's products: picks them all, then compares
+  // (the chat reads the picks straight away, so the ref is set first).
+  const compareAll = (ids: string[]) => {
+    const picks = ids.filter((id) => byId.has(id)).slice(0, 4);
+    if (picks.length < 2) return;
+    const earlier = chat.findComparison(picks);
+    if (earlier) {
+      openComparison(earlier.messageId, picks);
+      clearCompare();
+      showToast(
+        earlier.chatId
+          ? `Opened your comparison from "${earlier.chatTitle}"`
+          : "You compared these earlier: opened it again",
+      );
+      return;
+    }
+    compareRef.current = picks;
+    setCompare(picks);
+    if (chat.send("Compare these", null) && flowRef.current.state === "welcome")
+      dispatch({ type: "SEND" });
+  };
+
   const newChat = () => {
     if (isPaymentLocked(flowRef.current)) return;
     chat.clear();
@@ -901,13 +923,16 @@ export default function AquaWorkspace() {
     }
   };
   // "Add a new address": saved, then used for the order (the stored copy).
-  const saveCheckoutAddress = async (address: Address): Promise<Address> => {
+  const saveCheckoutAddress = async (
+    address: Address,
+    makeDefault?: boolean,
+  ): Promise<Address> => {
     const addresses = await changeCheckoutAddresses(
       (list) => ({
         kind: "save",
         index: null,
         address,
-        makeDefault: list.length === 0,
+        makeDefault: Boolean(makeDefault) || list.length === 0,
       }),
       "Address saved to your account",
     );
@@ -916,15 +941,22 @@ export default function AquaWorkspace() {
   const editCheckoutAddress = async (
     index: number,
     address: Address,
+    makeDefault?: boolean,
   ): Promise<Address> => {
     const addresses = await changeCheckoutAddresses(
-      { kind: "save", index, address },
+      { kind: "save", index, address, makeDefault },
       "Address updated",
     );
     return addresses[index] || address;
   };
   const removeCheckoutAddress = (index: number) =>
     changeCheckoutAddresses({ kind: "remove", index }, "Address deleted");
+  // The "Default" switch on a saved address.
+  const makeDefaultCheckoutAddress = (index: number) =>
+    changeCheckoutAddresses(
+      { kind: "default", index },
+      "Default address updated",
+    );
 
   // Shipping address in the shape POST /payments requires (state is mandatory there).
   const paymentAddress = (d: CheckoutDraft) => {
@@ -1438,6 +1470,7 @@ export default function AquaWorkspace() {
       onSaveAddress={saveCheckoutAddress}
       onEditAddress={editCheckoutAddress}
       onRemoveAddress={removeCheckoutAddress}
+      onMakeDefaultAddress={makeDefaultCheckoutAddress}
       coupons={coupons}
       categoryOf={(id) => {
         const p = byId.get(id);
@@ -1569,6 +1602,7 @@ export default function AquaWorkspace() {
               onAddToCart={(id) => addToCart(id)}
               onBuy={buy}
               onSend={sendMessage}
+              onCompareAll={compareAll}
               onViewProducts={(ids) => {
                 setAnswerMode("answer");
                 setDockOpen(false);
