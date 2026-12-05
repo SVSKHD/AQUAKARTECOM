@@ -3,6 +3,7 @@ import {
   CreditCard,
   Plug,
   RefreshCcw,
+  PackageX,
   Truck,
   Undo2,
   UserCheck,
@@ -39,6 +40,12 @@ export const termsAndConditions = [
     title: "Payment and Order Confirmation",
     description:
       "Full advance payment together with the applicable purchase order is required to confirm processing, dispatch and installation scheduling. Work commences after payment realisation and order verification.",
+  },
+  {
+    icon: PackageX,
+    title: "Cancellation Policy",
+    description:
+      "Orders may be cancelled at any time before delivery is initiated. Once delivery has been initiated or the product box has been opened, the order cannot be cancelled.",
   },
   {
     icon: Undo2,
@@ -99,8 +106,8 @@ export const bankPaymentMethods = [
     key: "upiDetails",
     type: "upi",
     name: "UPI Payment",
-    gpay: "9182119842",
-    phonePe: "9182119842",
+    gpay: "9182119842 | 9014774667",
+    phonePe: "9182119842 | 9014774667",
   },
 ];
 
