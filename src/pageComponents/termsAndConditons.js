@@ -1,6 +1,12 @@
 import AquaLayout from "@/components/Layout/Layout";
 import { useRouter } from "next/router";
 import { ScaleIcon, DocumentCheckIcon } from "@heroicons/react/24/outline";
+import PolicyDates from "@/components/policy/PolicyDates";
+import {
+  POLICY_DATES,
+  TERMS_SECTION_SINCE,
+  formatPolicyDate,
+} from "@/constants/policyDates";
 
 export default function AquaTermsAndConditionsComponent() {
   const router = useRouter();
@@ -95,6 +101,7 @@ export default function AquaTermsAndConditionsComponent() {
               Clear guidelines for a seamless experience. Understanding our
               policies helps us serve you better.
             </p>
+            <PolicyDates {...POLICY_DATES.terms} className="mt-4" />
           </div>
 
           <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-6 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:gap-8">
@@ -114,14 +121,21 @@ export default function AquaTermsAndConditionsComponent() {
                 <p className="text-base leading-relaxed text-slate-600">
                   {item.description}
                 </p>
+                {TERMS_SECTION_SINCE[item.title] && (
+                  <p className="text-xs font-medium text-slate-500">
+                    In effect since{" "}
+                    <time dateTime={TERMS_SECTION_SINCE[item.title]}>
+                      {formatPolicyDate(TERMS_SECTION_SINCE[item.title])}
+                    </time>
+                  </p>
+                )}
               </div>
             ))}
           </div>
 
           <div className="mt-16 text-center">
             <p className="text-sm text-slate-500">
-              Last updated: December 2026. If you have any questions, please
-              contact our support team.
+              If you have any questions, please contact our support team.
             </p>
           </div>
         </div>
