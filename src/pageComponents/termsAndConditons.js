@@ -28,9 +28,14 @@ export default function AquaTermsAndConditionsComponent() {
         "We are committed to efficient delivery. Timelines depend on location and selected method. While we strive for punctuality, please note that delivery times are estimates.",
     },
     {
+      title: "Cancellation Policy",
+      description:
+        "Orders may be cancelled at any time before delivery is initiated. Once delivery has been initiated or the product box has been opened, the order cannot be cancelled.",
+    },
+    {
       title: "Returns & Refunds",
       description:
-        "Your satisfaction is key. You may return items within 30 days for a full refund or exchange, provided they are in original condition. Refunds are processed promptly to the original payment method.",
+        "Your satisfaction is key. You may return items within 30 days for a full refund or exchange, provided the product box is unopened and the item is in its original condition. Opened boxes cannot be returned. Refunds are processed promptly to the original payment method.",
     },
     {
       title: "Intellectual Property",
@@ -115,7 +120,7 @@ export default function AquaTermsAndConditionsComponent() {
 
           <div className="mt-16 text-center">
             <p className="text-sm text-slate-500">
-              Last updated: December 2025. If you have any questions, please
+              Last updated: December 2026. If you have any questions, please
               contact our support team.
             </p>
           </div>
