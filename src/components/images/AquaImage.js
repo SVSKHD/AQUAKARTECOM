@@ -9,6 +9,11 @@ const AquaImage = ({
   width,
   height,
   shimmer = false,
+  // Optional: next/image loader (not used for the local fallback image),
+  // responsive `sizes`, and `priority` for an above-the-fold image.
+  loader,
+  sizes,
+  priority = false,
 }) => {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -28,6 +33,9 @@ const AquaImage = ({
   const image = (
     <Image
       src={safeSrc}
+      loader={loader && safeSrc === src ? loader : undefined}
+      sizes={sizes}
+      priority={priority}
       alt={alt || "Aquakart"}
       className={
         shimmer

@@ -99,6 +99,13 @@ export const toBlogCard = (post = {}) => {
     topic: topic.key,
     topicLabel: topicLabel(topic.key, topic.title),
     readingMinutes: Math.max(2, Math.ceil(words / 200)),
+    // For the quick preview: a short summary and up to 4 key points.
+    summary: stripHtml(post.summary).slice(0, 400) || excerpt,
+    highlights: (Array.isArray(post.keyHighlights) ? post.keyHighlights : [])
+      .map((h) => stripHtml(typeof h === "string" ? h : h?.text || ""))
+      .filter(Boolean)
+      .slice(0, 4)
+      .map((h) => h.slice(0, 180)),
     keywords: Array.isArray(post.keywords) ? post.keywords : [],
     tags: (Array.isArray(post.tags) ? post.tags : [])
       .map((t) => (typeof t === "object" ? t?.name || t?.title : t))

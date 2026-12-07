@@ -38,6 +38,7 @@ import ReusableProductCard from "@/components/cards/ProductCardTwo";
 import ProductSwipeDeck from "@/components/cards/ProductSwipeDeck.jsx";
 import Link from "next/link";
 import AquaImage from "@/components/images/AquaImage";
+import { blogImageProps } from "@/utils/cloudinaryImage";
 import KnowledgeFallback from "@/components/images/KnowledgeFallback";
 import { getCategoryName } from "@/utils/blogCategory";
 
@@ -159,6 +160,8 @@ const RelatedBlogCard = ({ post }) => (
           alt={post.title}
           width={640}
           height={360}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+          {...blogImageProps(post.image)}
           shimmer
         />
       ) : (
@@ -1705,6 +1708,9 @@ const AquaDynamicBlogComponent = ({
                         alt={blog.title}
                         width={1280}
                         height={720}
+                        sizes="(max-width: 1024px) 100vw, 1024px"
+                        priority
+                        {...blogImageProps(coverImage)}
                         shimmer
                       />
                     ) : (

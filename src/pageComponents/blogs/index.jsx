@@ -1,23 +1,31 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 import {
   ArrowRightIcon,
   BookOpenIcon,
   MagnifyingGlassIcon,
+  Squares2X2Icon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 
 import AquaLayout from "@/components/Layout/Layout";
-import LazyImage from "@/components/image/LazyImage";
-import KnowledgeFallback from "@/components/images/KnowledgeFallback";
 import { AquaSkeletonGrid } from "@/components/loaders/AquaCardSkeleton";
 import BlogServiceOperations from "@/services/blog";
 import styles from "@/styles/knowledge.module.css";
+import BlogCard from "./BlogCard";
+import QuickView from "./QuickView";
+import Spotlight from "./Spotlight";
+import TopicShelf from "./TopicShelf";
 import {
   PAGE_SIZE,
   SORTS,
-  blogHref,
   buildTopics,
   filterCards,
   formatBlogDate,
@@ -25,103 +33,24 @@ import {
   toBlogCard,
 } from "./library";
 
-const LATEST_COUNT = 4;
+const SPOTLIGHT_COUNT = 5;
 
 const one = (value) => (Array.isArray(value) ? value[0] : value) || "";
 
-const CardImage = ({ card, priority = false, sizes }) =>
-  card.image ? (
-    <LazyImage
-      src={card.image}
-      alt={card.imageAlt}
-      className={styles.imageFill}
-      fill
-      priority={priority}
-      sizes={sizes}
-      imgClassName={styles.articleImage}
-    />
-  ) : (
-    <KnowledgeFallback size={priority ? "lg" : "md"} label={card.topicLabel} />
-  );
-
-const Meta = ({ card }) => (
-  <div className={styles.articleMeta}>
-    {card.createdAt && (
-      <time dateTime={card.createdAt}>{formatBlogDate(card.createdAt)}</time>
-    )}
-    <span>{card.readingMinutes} min read</span>
-  </div>
-);
-
-const ArticleCard = ({ card }) => (
-  <Link href={blogHref(card)} className={styles.articleCard}>
-    <div className={styles.cardImage}>
-      <CardImage
-        card={card}
-        sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw"
-      />
-    </div>
-    <div className={styles.cardBody}>
-      <span className={styles.cardTopic}>{card.topicLabel}</span>
-      <h3>{card.title}</h3>
-      <p>{card.shortDescription}</p>
-      <Meta card={card} />
-    </div>
-  </Link>
-);
-
-const LatestSection = ({ cards }) => {
-  const [lead, ...rest] = cards;
-  return (
-    <section className={styles.latest} aria-labelledby="latest-heading">
-      <div className={styles.sectionHeading}>
-        <h2 id="latest-heading">Latest guides</h2>
-      </div>
-      <div className={styles.latestGrid}>
-        <Link href={blogHref(lead)} className={styles.leadCard}>
-          <div className={styles.leadImage}>
-            <CardImage
-              card={lead}
-              priority
-              sizes="(max-width: 900px) 100vw, 60vw"
-            />
-          </div>
-          <div className={styles.leadBody}>
-            <span className={styles.cardTopic}>{lead.topicLabel}</span>
-            <h3>{lead.title}</h3>
-            <p>{lead.shortDescription}</p>
-            <Meta card={lead} />
-          </div>
-        </Link>
-        <ol className={styles.latestList}>
-          {rest.map((card) => (
-            <li key={card._id || card.slug}>
-              <Link href={blogHref(card)} className={styles.latestItem}>
-                <div className={styles.latestThumb}>
-                  <CardImage card={card} sizes="120px" />
-                </div>
-                <div>
-                  <span className={styles.cardTopic}>{card.topicLabel}</span>
-                  <h3>{card.title}</h3>
-                  <Meta card={card} />
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-};
+const isTyping = (el) =>
+  el instanceof HTMLElement &&
+  (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 
 const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
   const router = useRouter();
+  const reduceMotion = useReducedMotion();
+  const searchRef = useRef(null);
   const [cards, setCards] = useState(initialBlogs);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(initialError);
 
-  // Filters live in the URL (/blogs?topic=softeners&q=tds&sort=quick) so a
-  // filtered view can be shared and survives the back button.
+  // Filters live in the URL (/blogs?topic=softeners&q=tds&sort=quick&view=grid)
+  // so a view can be shared and survives a reload.
   const [topic, setTopic] = useState(one(router.query.topic));
   const [query, setQuery] = useState(one(router.query.q));
   const [sort, setSort] = useState(
@@ -129,7 +58,11 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
       ? one(router.query.sort)
       : "newest",
   );
+  const [view, setView] = useState(
+    one(router.query.view) === "grid" ? "grid" : "",
+  );
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [preview, setPreview] = useState({ list: [], index: null });
 
   // Not router.replace: every router navigation, shallow or not, raises the
   // app-wide route loader (_app.js), which would flash on each keystroke.
@@ -139,6 +72,7 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
     if (topic) params.set("topic", topic);
     if (query.trim()) params.set("q", query.trim());
     if (sort !== "newest") params.set("sort", sort);
+    if (view) params.set("view", view);
     const search = params.toString();
     const url = `${window.location.pathname}${search ? `?${search}` : ""}`;
     if (url === `${window.location.pathname}${window.location.search}`) return;
@@ -147,7 +81,18 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
       "",
       url,
     );
-  }, [topic, query, sort]);
+  }, [topic, query, sort, view]);
+
+  // "/" jumps to search from anywhere on the page.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "/" || isTyping(e.target)) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // Any new filter starts the list from the top again.
   const restart = (setter) => (value) => {
@@ -158,33 +103,54 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
   const search = restart(setQuery);
   const chooseSort = restart(setSort);
 
+  const clearFilters = () => {
+    setTopic("");
+    setQuery("");
+    setSort("newest");
+    setView("");
+    setVisible(PAGE_SIZE);
+  };
+
+  const seeTopic = (key) => {
+    chooseTopic(key);
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
   const topics = useMemo(() => buildTopics(cards), [cards]);
   const activeTopic = topics.find((t) => t.key === topic);
+  const newest = useMemo(() => sortCards(cards, "newest"), [cards]);
 
   const results = useMemo(
     () => sortCards(filterCards(cards, { topic, query }), sort),
     [cards, topic, query, sort],
   );
 
-  // The plain library view leads with the newest posts; any filter, search or
-  // other sort goes straight to the results.
-  const browsing = !topic && !query.trim() && sort === "newest";
-  const latest = browsing ? results.slice(0, LATEST_COUNT) : [];
-  const library = browsing ? results.slice(LATEST_COUNT) : results;
-  const shown = library.slice(0, visible);
-  const remaining = library.length - shown.length;
+  // The library opens on the spotlight and topic shelves; any filter, search,
+  // other sort or "browse all" switches to the results grid.
+  const browsing = !topic && !query.trim() && sort === "newest" && !view;
+  const shown = results.slice(0, visible);
+  const remaining = results.length - shown.length;
 
-  const lastUpdated = useMemo(
-    () => sortCards(cards, "newest")[0]?.createdAt,
-    [cards],
+  const shelves = useMemo(
+    () =>
+      topics.map((t) => ({
+        topic: t,
+        cards: newest.filter((c) => c.topic === t.key),
+      })),
+    [topics, newest],
   );
+  const spotlight = newest.slice(0, SPOTLIGHT_COUNT);
 
-  const clearFilters = () => {
-    setTopic("");
-    setQuery("");
-    setSort("newest");
-    setVisible(PAGE_SIZE);
-  };
+  const openPreview = (list) => (card) =>
+    setPreview({ list, index: list.indexOf(card) });
+  const setPreviewIndex = useCallback(
+    (index) => setPreview((p) => ({ ...p, index })),
+    [],
+  );
+  const closePreview = useCallback(
+    () => setPreview((p) => ({ ...p, index: null })),
+    [],
+  );
 
   const handleRetry = async () => {
     setLoading(true);
@@ -207,24 +173,21 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
     return `${count}${where}${what}`;
   })();
 
+  const chips = [{ key: "", label: "All", count: cards.length }, ...topics];
+
   return (
     <AquaLayout blogListData={cards}>
       <main className={styles.page}>
         <div className={styles.shell}>
-          <header className={styles.hero}>
-            <div className={styles.heroCopy}>
+          <header className={styles.intro}>
+            <div>
               <span className={styles.eyebrow}>Aquakart knowledge</span>
               <h1>
-                Understand your water.
-                <span>Choose with confidence.</span>
+                Understand your water. <span>Choose with confidence.</span>
               </h1>
-              <p>
-                Straightforward guidance on hard water, purification,
-                maintenance and choosing the right system for your home.
-              </p>
             </div>
             {cards.length > 0 && (
-              <dl className={styles.heroStats}>
+              <dl className={styles.introStats}>
                 <div>
                   <dt>Guides</dt>
                   <dd>{cards.length}</dd>
@@ -233,12 +196,12 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
                   <dt>Topics</dt>
                   <dd>{topics.length}</dd>
                 </div>
-                {lastUpdated && (
+                {newest[0]?.createdAt && (
                   <div>
-                    <dt>Latest</dt>
+                    <dt>Updated</dt>
                     <dd>
-                      <time dateTime={lastUpdated}>
-                        {formatBlogDate(lastUpdated)}
+                      <time dateTime={newest[0].createdAt}>
+                        {formatBlogDate(newest[0].createdAt)}
                       </time>
                     </dd>
                   </div>
@@ -247,17 +210,23 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
             )}
           </header>
 
+          {browsing && !loading && !error && spotlight.length > 0 && (
+            <Spotlight cards={spotlight} onPreview={openPreview(spotlight)} />
+          )}
+
           <section className={styles.toolbar} aria-label="Find a water guide">
             <label className={styles.search}>
               <MagnifyingGlassIcon aria-hidden="true" />
               <input
+                ref={searchRef}
                 type="search"
                 value={query}
                 onChange={(event) => search(event.target.value)}
-                placeholder="Search guides: RO, TDS, hard water…"
+                placeholder="Search guides"
                 aria-label="Search water guides"
+                aria-keyshortcuts="/"
               />
-              {query && (
+              {query ? (
                 <button
                   type="button"
                   onClick={() => search("")}
@@ -265,31 +234,47 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
                 >
                   <XMarkIcon />
                 </button>
+              ) : (
+                <kbd aria-hidden="true">/</kbd>
               )}
             </label>
-            <div className={styles.topicList} role="group" aria-label="Topics">
-              <button
-                type="button"
-                aria-pressed={!topic}
-                onClick={() => chooseTopic("")}
-                className={!topic ? styles.activeTopic : ""}
+            <LayoutGroup id="topics">
+              <div
+                className={styles.topicList}
+                role="group"
+                aria-label="Topics"
               >
-                All <span>{cards.length}</span>
-              </button>
-              {topics.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  aria-pressed={topic === item.key}
-                  onClick={() =>
-                    chooseTopic(topic === item.key ? "" : item.key)
-                  }
-                  className={topic === item.key ? styles.activeTopic : ""}
-                >
-                  {item.label} <span>{item.count}</span>
-                </button>
-              ))}
-            </div>
+                {chips.map((item) => {
+                  const on = topic === item.key;
+                  return (
+                    <button
+                      key={item.key || "all"}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() =>
+                        chooseTopic(on && item.key ? "" : item.key)
+                      }
+                      className={on ? styles.activeTopic : ""}
+                    >
+                      {on && (
+                        <motion.span
+                          layoutId="topic-pill"
+                          className={styles.topicPill}
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 500, damping: 38 }
+                          }
+                        />
+                      )}
+                      <span className={styles.topicText}>
+                        {item.label} <small>{item.count}</small>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
             <label className={styles.sort}>
               <span className="sr-only">Sort guides</span>
               <select
@@ -327,52 +312,83 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
                 Show all guides
               </button>
             </section>
-          ) : (
+          ) : browsing ? (
             <>
-              {latest.length > 0 && <LatestSection cards={latest} />}
-
-              {library.length > 0 && (
-                <section
-                  className={styles.librarySection}
-                  aria-labelledby="library-heading"
+              {shelves.map(({ topic: t, cards: list }) => (
+                <TopicShelf
+                  key={t.key}
+                  topic={t}
+                  cards={list}
+                  onSeeAll={seeTopic}
+                  onPreview={openPreview(list)}
+                />
+              ))}
+              <div className={styles.browseAll}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setView("grid");
+                    setVisible(PAGE_SIZE);
+                  }}
                 >
-                  <div className={styles.sectionHeading}>
-                    <h2 id="library-heading">
-                      {browsing
-                        ? "All guides"
-                        : (activeTopic?.label ?? "Results")}
-                    </h2>
-                    <p aria-live="polite">
-                      {resultLabel}
-                      {!browsing && (
-                        <button type="button" onClick={clearFilters}>
-                          Clear
-                        </button>
-                      )}
-                    </p>
-                  </div>
-                  <div className={styles.articleGrid}>
-                    {shown.map((card) => (
-                      <ArticleCard key={card._id || card.slug} card={card} />
-                    ))}
-                  </div>
-                  {remaining > 0 && (
-                    <div className={styles.moreRow}>
-                      <button
-                        type="button"
-                        onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                        className={styles.moreButton}
-                      >
-                        Show {Math.min(PAGE_SIZE, remaining)} more
-                        <span>
-                          {shown.length} of {library.length}
-                        </span>
-                      </button>
-                    </div>
-                  )}
-                </section>
-              )}
+                  <Squares2X2Icon aria-hidden="true" />
+                  Browse all {cards.length} guides
+                  <ArrowRightIcon aria-hidden="true" />
+                </button>
+              </div>
             </>
+          ) : (
+            <section
+              className={styles.results}
+              aria-labelledby="results-heading"
+            >
+              <div className={styles.resultsHead}>
+                <h2 id="results-heading">
+                  {activeTopic?.label ??
+                    (query.trim() ? "Results" : "All guides")}
+                </h2>
+                <p aria-live="polite">
+                  {resultLabel}
+                  <button type="button" onClick={clearFilters}>
+                    Back to library
+                  </button>
+                </p>
+              </div>
+              <div className={styles.grid}>
+                <AnimatePresence mode="popLayout" initial={false}>
+                  {shown.map((card) => (
+                    <motion.div
+                      key={card._id || card.slug}
+                      layout={!reduceMotion}
+                      initial={
+                        reduceMotion ? false : { opacity: 0, scale: 0.97 }
+                      }
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={
+                        reduceMotion ? undefined : { opacity: 0, scale: 0.97 }
+                      }
+                      transition={{ duration: 0.22 }}
+                    >
+                      <BlogCard card={card} onPreview={openPreview(results)} />
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </div>
+              {remaining > 0 && (
+                <div className={styles.moreRow}>
+                  <button
+                    type="button"
+                    onClick={() => setVisible((v) => v + PAGE_SIZE)}
+                    className={styles.moreButton}
+                  >
+                    Show {Math.min(PAGE_SIZE, remaining)} more
+                    <span>
+                      {shown.length} of {results.length}
+                    </span>
+                  </button>
+                </div>
+              )}
+            </section>
           )}
 
           <section className={styles.expertCta}>
@@ -395,6 +411,13 @@ const AquaBlogComponent = ({ initialBlogs = [], initialError = "" }) => {
           </section>
         </div>
       </main>
+
+      <QuickView
+        cards={preview.list}
+        index={preview.index}
+        onIndex={setPreviewIndex}
+        onClose={closePreview}
+      />
     </AquaLayout>
   );
 };
