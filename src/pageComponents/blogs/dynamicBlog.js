@@ -1185,17 +1185,18 @@ const AquaDynamicBlogComponent = ({
                   </span>
                 </div>
 
-                {speechSupported && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      speech.status === "idle"
-                        ? startListening(0)
-                        : togglePause()
-                    }
-                    className="group mt-5 flex w-full items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-left transition hover:border-emerald-400 hover:bg-emerald-100/70"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shadow-emerald-600/30">
+                {/* Phones: every action in one compact, swipeable row */}
+                <div className="no-scrollbar -mx-4 mt-5 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:hidden">
+                  {speechSupported && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        speech.status === "idle"
+                          ? startListening(0)
+                          : togglePause()
+                      }
+                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 text-xs font-semibold text-white shadow-sm shadow-emerald-600/30 transition active:scale-95"
+                    >
                       {speech.status === "playing" ? (
                         <span className="aqua-eq scale-75">
                           <span />
@@ -1204,61 +1205,47 @@ const AquaDynamicBlogComponent = ({
                           <span />
                         </span>
                       ) : (
-                        <SpeakerWaveIcon className="h-5 w-5" />
+                        <SpeakerWaveIcon className="h-4 w-4" />
                       )}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-emerald-900">
-                        {speech.status === "idle"
-                          ? "Listen to this article"
-                          : speech.status === "playing"
-                            ? "Listening… tap to pause"
-                            : "Paused · tap to resume"}
+                      {speech.status === "idle"
+                        ? `Listen · ${listenMinutes} min`
+                        : speech.status === "playing"
+                          ? "Pause"
+                          : "Resume"}
+                    </button>
+                  )}
+                  {deckProducts.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setDeckOpen(true)}
+                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition active:scale-95"
+                    >
+                      <ShoppingBagIcon className="h-4 w-4 text-emerald-600" />
+                      Products
+                      <span className="rounded-full bg-emerald-50 px-1.5 text-[11px] text-emerald-700">
+                        {deckProducts.length}
                       </span>
-                      <span className="block text-xs text-emerald-700/80">
-                        {speech.status === "idle"
-                          ? `About ${listenMinutes} min · hands-free`
-                          : `Part ${speech.section + 1} of ${sections.length}`}
+                    </button>
+                  )}
+                  {initialRelatedBlogs.length > 0 && (
+                    <a
+                      href="#related-blogs"
+                      onClick={(event) =>
+                        handleTocClick(event, "related-blogs")
+                      }
+                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition active:scale-95"
+                    >
+                      <BookOpenIcon className="h-4 w-4 text-emerald-600" />
+                      Related
+                      <span className="rounded-full bg-emerald-50 px-1.5 text-[11px] text-emerald-700">
+                        {initialRelatedBlogs.length}
                       </span>
-                    </span>
-                    <PlayIcon className="h-5 w-5 shrink-0 text-emerald-600 transition group-hover:translate-x-0.5" />
-                  </button>
-                )}
-
-                {deckProducts.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setDeckOpen(true)}
-                    className="mt-3 flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-slate-800 transition hover:border-emerald-300 hover:text-emerald-700"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <ShoppingBagIcon className="h-5 w-5 text-emerald-600" />
-                      Products in this article
-                    </span>
-                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
-                      {deckProducts.length}
-                    </span>
-                  </button>
-                )}
-
-                {initialRelatedBlogs.length > 0 && (
-                  <a
-                    href="#related-blogs"
-                    onClick={(event) => handleTocClick(event, "related-blogs")}
-                    className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-emerald-300 hover:text-emerald-700"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <BookOpenIcon className="h-5 w-5 text-emerald-600" />
-                      Related articles
-                    </span>
-                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
-                      {initialRelatedBlogs.length}
-                    </span>
-                  </a>
-                )}
-
-                {/* Share */}
-                <div className="mt-5 flex items-center gap-2">
+                    </a>
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className="mx-0.5 h-5 w-px shrink-0 bg-slate-200"
+                  />
                   {shareButtons.map(({ key, label, Icon }) => (
                     <button
                       key={key}
@@ -1266,7 +1253,7 @@ const AquaDynamicBlogComponent = ({
                       onClick={() => handleShare(key)}
                       aria-label={label}
                       title={label}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-emerald-300 hover:text-emerald-600"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition active:scale-95"
                     >
                       <Icon className="h-4 w-4" />
                     </button>
@@ -1274,15 +1261,121 @@ const AquaDynamicBlogComponent = ({
                   <button
                     type="button"
                     onClick={copyToClipboard}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-600"
+                    aria-label={copied ? "Link copied" : "Copy link"}
+                    title="Copy link"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition active:scale-95"
                   >
                     {copied ? (
                       <ClipboardDocumentCheckIcon className="h-4 w-4 text-emerald-500" />
                     ) : (
                       <ClipboardDocumentIcon className="h-4 w-4" />
                     )}
-                    {copied ? "Copied" : "Copy link"}
                   </button>
+                </div>
+
+                {/* Desktop sidebar: stacked action cards */}
+                <div className="hidden lg:block">
+                  {speechSupported && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        speech.status === "idle"
+                          ? startListening(0)
+                          : togglePause()
+                      }
+                      className="group mt-5 flex w-full items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-left transition hover:border-emerald-400 hover:bg-emerald-100/70"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shadow-emerald-600/30">
+                        {speech.status === "playing" ? (
+                          <span className="aqua-eq scale-75">
+                            <span />
+                            <span />
+                            <span />
+                            <span />
+                          </span>
+                        ) : (
+                          <SpeakerWaveIcon className="h-5 w-5" />
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-semibold text-emerald-900">
+                          {speech.status === "idle"
+                            ? "Listen to this article"
+                            : speech.status === "playing"
+                              ? "Listening… tap to pause"
+                              : "Paused · tap to resume"}
+                        </span>
+                        <span className="block text-xs text-emerald-700/80">
+                          {speech.status === "idle"
+                            ? `About ${listenMinutes} min · hands-free`
+                            : `Part ${speech.section + 1} of ${sections.length}`}
+                        </span>
+                      </span>
+                      <PlayIcon className="h-5 w-5 shrink-0 text-emerald-600 transition group-hover:translate-x-0.5" />
+                    </button>
+                  )}
+
+                  {deckProducts.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setDeckOpen(true)}
+                      className="mt-3 flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-slate-800 transition hover:border-emerald-300 hover:text-emerald-700"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <ShoppingBagIcon className="h-5 w-5 text-emerald-600" />
+                        Products in this article
+                      </span>
+                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
+                        {deckProducts.length}
+                      </span>
+                    </button>
+                  )}
+
+                  {initialRelatedBlogs.length > 0 && (
+                    <a
+                      href="#related-blogs"
+                      onClick={(event) =>
+                        handleTocClick(event, "related-blogs")
+                      }
+                      className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-emerald-300 hover:text-emerald-700"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <BookOpenIcon className="h-5 w-5 text-emerald-600" />
+                        Related articles
+                      </span>
+                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
+                        {initialRelatedBlogs.length}
+                      </span>
+                    </a>
+                  )}
+
+                  {/* Share */}
+                  <div className="mt-5 flex items-center gap-2">
+                    {shareButtons.map(({ key, label, Icon }) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => handleShare(key)}
+                        aria-label={label}
+                        title={label}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-emerald-300 hover:text-emerald-600"
+                      >
+                        <Icon className="h-4 w-4" />
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={copyToClipboard}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-600"
+                    >
+                      {copied ? (
+                        <ClipboardDocumentCheckIcon className="h-4 w-4 text-emerald-500" />
+                      ) : (
+                        <ClipboardDocumentIcon className="h-4 w-4" />
+                      )}
+                      {copied ? "Copied" : "Copy link"}
+                    </button>
+                  </div>
                 </div>
 
                 {/* Contents (desktop only; fills remaining height) */}
@@ -1642,7 +1735,9 @@ const AquaDynamicBlogComponent = ({
                   {speechSupported &&
                     speech.status === "idle" &&
                     !listenPrefs.bannerHidden && (
-                      <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-600 p-5 text-white shadow-lg shadow-emerald-700/20 sm:p-6">
+                      // Hidden on phones: the action row and the reader
+                      // toolbar already offer Listen there.
+                      <div className="relative mb-6 hidden overflow-hidden lg:block rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-600 p-5 text-white shadow-lg shadow-emerald-700/20 sm:p-6">
                         <div
                           aria-hidden="true"
                           className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10"
