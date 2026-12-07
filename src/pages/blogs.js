@@ -1,5 +1,6 @@
 import AquaBlogComponnet from "@/pageComponents/blogs";
 import BlogServiceOperations from "@/services/blog";
+import { toBlogCard } from "@/pageComponents/blogs/library";
 
 const AquaBlogIndex = ({ initialBlogs, initialError }) => {
   return (
@@ -15,9 +16,11 @@ export const getServerSideProps = async () => {
     const response = await BlogServiceOperations.AllBlogs();
     const blogs = Array.isArray(response?.data?.data) ? response.data.data : [];
 
+    // Card fields only: the full article bodies stay on the server.
+
     return {
       props: {
-        initialBlogs: blogs,
+        initialBlogs: blogs.map(toBlogCard),
         initialError: "",
       },
     };
