@@ -404,7 +404,8 @@ const AquaSeoRevamp = ({
         description:
           stripHtml(blogRecord?.shortDescription || blogRecord?.description) ||
           undefined,
-        articleBody: stripHtml(blogRecord?.description),
+        // Absent on /blogs, which sends card fields only.
+        articleBody: stripHtml(blogRecord?.description) || undefined,
         keywords: Array.isArray(blogRecord?.keywords)
           ? blogRecord.keywords.join(", ")
           : blogRecord?.keywords,
