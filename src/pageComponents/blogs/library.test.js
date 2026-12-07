@@ -41,6 +41,18 @@ describe("toBlogCard", () => {
     expect(JSON.stringify(card)).not.toContain("w999");
   });
 
+  it("carries a summary and at most 4 key points for the preview", () => {
+    const card = toBlogCard(
+      post({
+        summary: "<p>Short <b>summary</b></p>",
+        keyHighlights: ["One", "", "Two", "Three", "Four", "Five"],
+      }),
+    );
+    expect(card.summary).toBe("Short summary");
+    expect(card.highlights).toEqual(["One", "Two", "Three", "Four"]);
+    expect(toBlogCard(post()).summary).toBe("What changes the cost");
+  });
+
   it("labels CRM category titles for readers", () => {
     const label = (title) =>
       toBlogCard(post({ category: { title } })).topicLabel;

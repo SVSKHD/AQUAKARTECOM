@@ -23,6 +23,9 @@ export default function LazyImage({
   quality = 75,
   blurDataURL,
   onError,
+  // Optional next/image loader (e.g. cloudinaryLoader). Not used for the
+  // fallback image, which is a local file.
+  loader,
 }) {
   const wrapperRef = useRef(null);
   const [visible, setVisible] = useState(priority); // priority images render immediately
@@ -65,6 +68,7 @@ export default function LazyImage({
   const image = (
     <Image
       src={safeSrc}
+      loader={loader && safeSrc === src ? loader : undefined}
       alt={`Aquakart-${alt}` || "Aquakart products"}
       fill={fill}
       width={!fill ? width : undefined}
