@@ -1123,9 +1123,11 @@ const AquaDynamicBlogComponent = ({
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pb-4">
-        <div className="grid gap-6 lg:h-[calc(100dvh-7rem)] lg:grid-cols-[minmax(300px,380px)_1fr] lg:gap-8">
+        {/* minmax(0,1fr) + min-w-0: wide article content (tables) must not
+            stretch the columns past the screen on phones. */}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:h-[calc(100dvh-7rem)] lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)] lg:gap-8">
           {/* Left column: title + author, fixed in place on desktop */}
-          <aside className="flex min-h-0 flex-col lg:h-full lg:overflow-hidden">
+          <aside className="flex min-h-0 min-w-0 flex-col lg:h-full lg:overflow-hidden">
             <Link
               href="/blogs"
               className="mb-6 inline-flex w-fit items-center gap-1 text-sm font-medium text-slate-500 transition-colors hover:text-emerald-600"
@@ -1314,7 +1316,7 @@ const AquaDynamicBlogComponent = ({
           <main
             ref={scrollRef}
             style={readerStyle}
-            className="min-h-0 rounded-3xl border border-[var(--reader-border)] bg-[var(--reader-page)] shadow-sm transition-colors duration-300 lg:h-full lg:overflow-y-auto lg:overscroll-contain"
+            className="min-h-0 min-w-0 rounded-3xl border border-[var(--reader-border)] bg-[var(--reader-page)] shadow-sm transition-colors duration-300 lg:h-full lg:overflow-y-auto lg:overscroll-contain"
           >
             {loading ? (
               <div className="animate-pulse space-y-4 p-6 sm:p-10">
