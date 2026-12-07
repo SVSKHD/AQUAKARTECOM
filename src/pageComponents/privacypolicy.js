@@ -7,6 +7,8 @@ import {
   EyeSlashIcon,
   DocumentTextIcon,
 } from "@heroicons/react/24/outline";
+import PolicyDates from "@/components/policy/PolicyDates";
+import { POLICY_DATES } from "@/constants/policyDates";
 
 export default function AquaPrivacyPolicyComponent() {
   const PrivacyPolicy = [
@@ -80,6 +82,7 @@ export default function AquaPrivacyPolicyComponent() {
               Your privacy is our priority. We are committed to transparency in
               how we collect, use, and safeguard your data.
             </p>
+            <PolicyDates {...POLICY_DATES.privacy} className="mt-4" />
           </div>
 
           <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-6 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:gap-8">
