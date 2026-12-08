@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EyeIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon, EyeIcon } from "@heroicons/react/24/outline";
 
 import styles from "@/styles/knowledge.module.css";
 import BlogImage from "./BlogImage";
@@ -44,7 +44,13 @@ export default function BlogCard({
           </Link>
         </h3>
         <p>{card.shortDescription}</p>
-        <BlogMeta card={card} />
+        <div className={styles.cardFoot}>
+          <BlogMeta card={card} />
+          <span className={styles.readCue} aria-hidden="true">
+            Read
+            <ArrowRightIcon />
+          </span>
+        </div>
       </div>
       {onPreview && (
         <button
