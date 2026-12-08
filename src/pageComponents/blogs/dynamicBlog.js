@@ -684,8 +684,23 @@ const AquaDynamicBlogComponent = ({
         id: uniqueId,
         text: heading.textContent || `Section ${index + 1}`,
         level: heading.tagName.toLowerCase(),
+        // Same number as the "Part N" badge on the section it sits in.
+        part: sectionRefs.current.indexOf(heading.closest("section")) + 1,
       };
     });
+
+    // Part 1 is usually an untitled intro; list it so the points run 1..N.
+    const first = sectionRefs.current[0];
+    if (sections.length > 1 && first && !first.querySelector("h2, h3")) {
+      first.id = first.id || "article-introduction";
+      headings.unshift({
+        id: first.id,
+        text: "Introduction",
+        level: "h2",
+        part: 1,
+        intro: true,
+      });
+    }
 
     setToc(headings);
   }, [sections]);
@@ -1125,10 +1140,13 @@ const AquaDynamicBlogComponent = ({
         />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pb-4">
+      {/* The site layout already pads 96px for the floating header, so only
+          a small gap here. */}
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8 lg:pb-4">
         {/* minmax(0,1fr) + min-w-0: wide article content (tables) must not
-            stretch the columns past the screen on phones. */}
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:h-[calc(100dvh-7rem)] lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)] lg:gap-8">
+            stretch the columns past the screen on phones. Desktop height =
+            viewport - 96px layout pad - 16px top - 16px bottom. */}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:h-[calc(100dvh-8rem)] lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)] lg:gap-8">
           {/* Left column: title + author, fixed in place on desktop */}
           <aside className="flex min-h-0 min-w-0 flex-col lg:h-full lg:overflow-hidden">
             <Link
@@ -1384,24 +1402,57 @@ const AquaDynamicBlogComponent = ({
                     <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
                       On this page
                     </p>
-                    <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto border-l border-slate-200">
-                      {toc.map((item) => (
-                        <a
-                          key={item.id}
-                          href={`#${item.id}`}
-                          onClick={(event) => handleTocClick(event, item.id)}
-                          className={`-ml-px block truncate border-l-2 py-1.5 text-sm transition-colors ${
-                            item.level === "h3" ? "pl-7" : "pl-4"
-                          } ${
-                            activeHeading === item.id
-                              ? "border-emerald-500 font-semibold text-emerald-700"
-                              : "border-transparent text-slate-500 hover:text-slate-900"
-                          }`}
-                        >
-                          {item.text}
-                        </a>
-                      ))}
-                    </div>
+                    {/* Point-wise: each main heading carries its part
+                        number; sub-headings are bullets under it. */}
+                    <ol className="aqua-thin-scroll min-h-0 flex-1 space-y-0.5 overflow-y-auto pr-2">
+                      {toc.map((item) => {
+                        const active =
+                          activeHeading === item.id ||
+                          (item.intro && !activeHeading);
+                        const isSub = item.level === "h3";
+                        return (
+                          <li key={item.id}>
+                            <a
+                              href={`#${item.id}`}
+                              onClick={(event) =>
+                                handleTocClick(event, item.id)
+                              }
+                              aria-current={active ? "location" : undefined}
+                              className={`group flex items-start gap-2.5 rounded-xl py-1.5 pr-2 text-sm transition-colors ${
+                                isSub ? "pl-9" : "pl-1.5"
+                              } ${
+                                active
+                                  ? "bg-emerald-50 font-semibold text-emerald-800"
+                                  : "text-slate-600 hover:bg-slate-100/70 hover:text-slate-900"
+                              }`}
+                            >
+                              {isSub ? (
+                                <span
+                                  aria-hidden="true"
+                                  className={`mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full ${
+                                    active ? "bg-emerald-500" : "bg-slate-300"
+                                  }`}
+                                />
+                              ) : (
+                                <span
+                                  aria-hidden="true"
+                                  className={`mt-px flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1 text-[11px] font-bold ${
+                                    active
+                                      ? "bg-emerald-600 text-white"
+                                      : "bg-slate-100 text-slate-500 group-hover:bg-emerald-100 group-hover:text-emerald-700"
+                                  }`}
+                                >
+                                  {item.part || "•"}
+                                </span>
+                              )}
+                              <span className="line-clamp-2 leading-snug">
+                                {item.text}
+                              </span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ol>
                   </nav>
                 )}
               </>
@@ -1412,7 +1463,7 @@ const AquaDynamicBlogComponent = ({
           <main
             ref={scrollRef}
             style={readerStyle}
-            className="min-h-0 min-w-0 rounded-3xl border border-[var(--reader-border)] bg-[var(--reader-page)] shadow-sm transition-colors duration-300 lg:h-full lg:overflow-y-auto lg:overscroll-contain"
+            className="aqua-reader-scroll min-h-0 min-w-0 rounded-3xl border border-[var(--reader-border)] bg-[var(--reader-page)] shadow-sm transition-colors duration-300 lg:h-full lg:overflow-y-auto lg:overscroll-contain"
           >
             {loading ? (
               <div className="animate-pulse space-y-4 p-6 sm:p-10">
