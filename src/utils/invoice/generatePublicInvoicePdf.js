@@ -1089,11 +1089,7 @@ export const createPublicInvoicePdfDocument = (JsPdf, rawInvoice) => {
         invoice.gst_email && { text: `Email: ${invoice.gst_email}` },
         invoice.gst_address && { text: invoice.gst_address },
       ].filter(Boolean)
-    : [
-        { text: `Retail ${documentName.toLowerCase()}`, bold: true },
-        { text: "GST at 18% is included in the selling price." },
-        { text: "Customer GST claim details were not requested." },
-      ];
+    : billLines;
   const billWrapped = getPartyCardLines(doc, billLines, cardWidth);
   const taxWrapped = getPartyCardLines(doc, taxLines, cardWidth);
   // Both cards share one height so the row lines up.
@@ -1105,7 +1101,7 @@ export const createPublicInvoicePdfDocument = (JsPdf, rawInvoice) => {
     y,
     width: cardWidth,
     height: partyHeight,
-    title: "Billed to",
+    title: "Shipped to",
     lines: billWrapped,
   });
   drawPartyCard(doc, {
@@ -1113,7 +1109,7 @@ export const createPublicInvoicePdfDocument = (JsPdf, rawInvoice) => {
     y,
     width: cardWidth,
     height: partyHeight,
-    title: invoice.gst ? "GST details" : "Tax profile",
+    title: invoice.gst ? "GST details" : "Billed to",
     lines: taxWrapped,
   });
   y += partyHeight + 14;
