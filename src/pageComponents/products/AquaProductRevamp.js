@@ -327,7 +327,7 @@ const buildProcessStory = (product) => {
     eyebrow: "Treatment journey",
     title: "From inlet to ready water",
     description:
-      "The page adapts this explanation when product-specific process information is available.",
+      "A general outline of how water moves through a treatment product. The specifications list this model's exact stages.",
     steps: [
       {
         title: "Water enters",

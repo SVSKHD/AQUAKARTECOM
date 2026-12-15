@@ -127,6 +127,14 @@ const nextConfig = {
     return [
       // Aqua is the home page now; keep old /aqua links and bookmarks working.
       { source: "/aqua", destination: "/", permanent: true },
+      // Older blog posts link to /products and /categories/<title>, which never
+      // existed in this app. Send them to the shop and the real category page.
+      { source: "/products", destination: "/shop", permanent: true },
+      {
+        source: "/categories/:title",
+        destination: "/category/:title",
+        permanent: true,
+      },
     ];
   },
 
