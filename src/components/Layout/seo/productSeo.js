@@ -1,5 +1,7 @@
 import Head from "next/head";
 
+import { jsonLdString } from "@/utils/catalogSeo";
+
 const AquaProductSeo = ({ product }) => {
   const {
     title,
@@ -26,13 +28,17 @@ const AquaProductSeo = ({ product }) => {
     stock = "https://schema.org/InStock",
     rating = {},
     reviews = [],
+    // Prebuilt schema.org nodes (src/utils/catalogSeo.js). When given they
+    // replace the Product schema built below.
+    jsonLd,
   } = product;
 
   const primaryImage = photos[0]?.secure_url || photos[0] || "";
   const resolvedOgImage = ogImage || primaryImage;
   const resolvedTwitterImage = twitterImage || resolvedOgImage;
   const robotsContent =
-    robots || `index, ${follow ? "follow" : "nofollow"}, max-image-preview:large`;
+    robots ||
+    `index, ${follow ? "follow" : "nofollow"}, max-image-preview:large`;
   const safeJson = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
   const productSchema = {
@@ -98,7 +104,9 @@ const AquaProductSeo = ({ product }) => {
       {url ? <meta property="og:url" content={url} /> : null}
       <meta property="og:title" content={ogTitle || title} />
       <meta property="og:description" content={ogDescription || description} />
-      {resolvedOgImage ? <meta property="og:image" content={resolvedOgImage} /> : null}
+      {resolvedOgImage ? (
+        <meta property="og:image" content={resolvedOgImage} />
+      ) : null}
       <meta property="og:image:type" content="image/jpeg" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
@@ -116,7 +124,9 @@ const AquaProductSeo = ({ product }) => {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJson(productSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: jsonLd ? jsonLdString(jsonLd) : safeJson(productSchema),
+        }}
       />
       {schemaJson ? (
         <script

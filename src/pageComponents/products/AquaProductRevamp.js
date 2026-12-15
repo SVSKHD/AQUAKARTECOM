@@ -47,6 +47,7 @@ import AquaEnquireForm from "@/components/common/commonDialogs/enquireForm";
 import ProductServiceOperations from "@/services/products";
 import useProduct from "@/utils/product";
 import useAssistant, { productAssistantPrompt } from "@/utils/assistant";
+import { cleanTitle } from "@/utils/catalogSeo";
 
 const AquaRelatedProductCard = React.lazy(
   () => import("@/components/cards/RelatedProductCard"),
@@ -365,7 +366,16 @@ const ProductInfo = ({ icon: Icon, title, description, className = "" }) => (
   </div>
 );
 
-const StoryPanel = ({ id, number, eyebrow, title, children }) => (
+// The first panel carries the page's <h1> (the product name); the others
+// stay <h2>.
+const StoryPanel = ({
+  id,
+  number,
+  eyebrow,
+  title,
+  headingAs: Heading = "h2",
+  children,
+}) => (
   <motion.section
     id={id}
     initial={{ opacity: 0, y: 42 }}
@@ -384,9 +394,9 @@ const StoryPanel = ({ id, number, eyebrow, title, children }) => (
           {eyebrow}
         </p>
       </div>
-      <h2 className="relative mt-4 text-[1.75rem] font-black leading-[1.05] tracking-[-0.035em] text-slate-950 sm:mt-6 sm:text-4xl lg:text-5xl">
+      <Heading className="relative mt-4 text-[1.75rem] font-black leading-[1.05] tracking-[-0.035em] text-slate-950 sm:mt-6 sm:text-4xl lg:text-5xl">
         {title}
-      </h2>
+      </Heading>
       <div className="relative mt-5 sm:mt-7">{children}</div>
     </div>
   </motion.section>
@@ -1152,7 +1162,8 @@ function AquaProductRevamp({
                 id="product-overview"
                 number="01"
                 eyebrow={categoryLabel}
-                title={product?.title}
+                title={cleanTitle(product?.title)}
+                headingAs="h1"
               >
                 <div className="flex flex-wrap items-center gap-2.5">
                   {reviewStats.total > 0 ? (
