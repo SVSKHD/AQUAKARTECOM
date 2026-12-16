@@ -54,3 +54,24 @@ export const getDemandAreas = async ({ days } = {}, config = {}) => {
     return null;
   }
 };
+
+// Storefront V3 page data (backend src/controllers/storefrontCatalog.js).
+// Product lookup accepts a slug, an SEO slug or an id. Errors are thrown so
+// the page can tell a 404 from an outage.
+export const getProductPage = async (slug, config = {}) => {
+  const response = await axios.get(
+    `${API_BASE}/storefront/product/${encodeURIComponent(slug)}`,
+    config,
+  );
+  return response?.data?.data || null;
+};
+
+// type is "category" or "subcategory"; title is the collection title as it
+// appears in the URL (also matched case-insensitively, then by slug or id).
+export const getCollectionPage = async (type, title, config = {}) => {
+  const response = await axios.get(
+    `${API_BASE}/storefront/collection/${type}/${encodeURIComponent(title)}`,
+    config,
+  );
+  return response?.data?.data || null;
+};

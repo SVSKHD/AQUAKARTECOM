@@ -57,3 +57,31 @@ describe("getRecentPurchases", () => {
     await expect(getRecentPurchases({ area: "Kondapur" })).resolves.toBeNull();
   });
 });
+
+describe("storefront page loaders", () => {
+  beforeEach(() => get.mockReset());
+
+  it("encodes the slug and returns the page data", async () => {
+    const { getProductPage } = await import("./storefront");
+    get.mockResolvedValueOnce({
+      data: { success: true, data: { product: { _id: "p" } } },
+    });
+    await expect(getProductPage("kent auto/25")).resolves.toEqual({
+      product: { _id: "p" },
+    });
+    expect(get.mock.calls[0][0]).toMatch(
+      /\/storefront\/product\/kent%20auto%2F25$/,
+    );
+  });
+
+  it("builds the collection URL from type and title", async () => {
+    const { getCollectionPage } = await import("./storefront");
+    get.mockResolvedValueOnce({
+      data: { success: true, data: { type: "category" } },
+    });
+    await getCollectionPage("category", "Softeners");
+    expect(get.mock.calls[0][0]).toMatch(
+      /\/storefront\/collection\/category\/Softeners$/,
+    );
+  });
+});
