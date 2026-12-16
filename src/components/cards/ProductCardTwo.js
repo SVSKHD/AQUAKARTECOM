@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import useEmblaCarousel from "embla-carousel-react";
 import { motion } from "framer-motion";
 import LazyImage from "../image/LazyImage";
-import { useRouter } from "next/router";
+import Link from "next/link";
 import { getProductReviewStats } from "@/utils/reviewStats";
 import { FALLBACK_IMAGE } from "@/constants/images";
 
@@ -35,7 +35,6 @@ const ReusableProductCard = ({
 
   const cartData = useSelector((state) => state.cartData);
   const favData = useSelector((state) => state.favData);
-  const router = useRouter();
 
   const {
     title: rawTitle,
@@ -230,14 +229,11 @@ const ReusableProductCard = ({
     );
   };
 
-  const handleNavigate = () => router.push(productHref);
-
-  const handleKeyPress = (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      handleNavigate();
-    }
-  };
+  // The product name is a real link whose ::after covers the whole card, so
+  // crawlers and keyboards get an <a href> and a click anywhere opens the
+  // product. Buttons sit above it (z-index) and keep working on their own.
+  const stretchedLink = (radius) =>
+    `after:absolute after:inset-0 after:z-[1] after:content-[''] ${radius} focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-emerald-400 focus-visible:after:ring-offset-2`;
 
   const handleFavToggle = (event) => {
     event.stopPropagation();
@@ -322,14 +318,9 @@ const ReusableProductCard = ({
   if (viewMode === "list") {
     return (
       <div
-        role="link"
-        tabIndex={0}
-        onClick={handleNavigate}
-        onKeyDown={handleKeyPress}
-        className={`group relative flex cursor-pointer gap-6 rounded-2xl border border-slate-200 bg-white p-4 transition-colors duration-200 hover:border-emerald-300 hover:bg-emerald-50/20 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 ${
+        className={`group relative flex cursor-pointer gap-6 rounded-2xl border border-slate-200 bg-white p-4 transition-colors duration-200 hover:border-emerald-300 hover:bg-emerald-50/20 ${
           fav ? "border-rose-200" : ""
         } ${cart ? "ring-1 ring-emerald-300" : ""}`}
-        aria-label={`View details for ${title}`}
       >
         {/* Image */}
         <div className="relative h-48 w-48 flex-shrink-0 overflow-hidden rounded-xl">
@@ -394,7 +385,12 @@ const ReusableProductCard = ({
               {product?.brand || product?.manufacturer || "Aquakart"}
             </p>
             <h3 className="text-xl font-semibold text-slate-900 transition group-hover:text-emerald-600">
-              {title}
+              <Link
+                href={productHref}
+                className={stretchedLink("after:rounded-2xl")}
+              >
+                {title}
+              </Link>
             </h3>
           </div>
 
@@ -429,7 +425,7 @@ const ReusableProductCard = ({
               onClick={handleCartToggle}
               type="button"
               aria-label={cart ? "Remove from cart" : "Add to cart"}
-              className={`flex-1 rounded-full py-3 text-sm font-semibold transition-colors duration-200 ${
+              className={`relative z-[2] flex-1 rounded-full py-3 text-sm font-semibold transition-colors duration-200 ${
                 cart
                   ? "bg-emerald-500 text-white hover:bg-emerald-600"
                   : "bg-slate-900 text-white hover:bg-slate-800"
@@ -463,7 +459,6 @@ const ReusableProductCard = ({
               ? "outline outline-2 outline-emerald-500 outline-offset-[-2px]"
               : "",
           ].join(" ")}
-          onClick={handleNavigate}
           onMouseEnter={() => {
             isHoveredRef.current = true;
             startAuto();
@@ -544,7 +539,12 @@ const ReusableProductCard = ({
                   {product?.brand || "Aquakart"}
                 </p>
                 <h3 className="line-clamp-2 text-xl font-black leading-snug">
-                  {title}
+                  <Link
+                    href={productHref}
+                    className={stretchedLink("after:rounded-[30px]")}
+                  >
+                    {title}
+                  </Link>
                 </h3>
                 {description && (
                   <p className="line-clamp-2 text-sm leading-5 text-white/75">
@@ -566,7 +566,7 @@ const ReusableProductCard = ({
                         e.stopPropagation();
                         emblaApi?.scrollTo(i);
                       }}
-                      className="relative h-0.5 flex-1 overflow-hidden rounded-full bg-white/30 transition-all duration-300 hover:h-1 hover:bg-white/50"
+                      className="relative z-[2] h-0.5 flex-1 overflow-hidden rounded-full bg-white/30 transition-all duration-300 hover:h-1 hover:bg-white/50"
                       aria-label={`Go to slide ${i + 1}`}
                     >
                       <span
@@ -604,7 +604,7 @@ const ReusableProductCard = ({
               <button
                 onClick={handleCartToggle}
                 type="button"
-                className={`flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3.5 text-sm font-black transition-colors ${
+                className={`relative z-[2] flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3.5 text-sm font-black transition-colors ${
                   cart
                     ? "border-emerald-500 bg-emerald-500 text-white hover:bg-emerald-600"
                     : "border-white bg-white text-slate-950 hover:bg-slate-100"
@@ -619,14 +619,9 @@ const ReusableProductCard = ({
         </div>
       ) : (
         <div
-          role="link"
-          tabIndex={0}
-          onClick={handleNavigate}
-          onKeyDown={handleKeyPress}
-          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[26px] border bg-white p-3 transition-colors duration-200 hover:border-emerald-400 hover:bg-emerald-50/20 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 ${
+          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[26px] border bg-white p-3 transition-colors duration-200 hover:border-emerald-400 hover:bg-emerald-50/20 ${
             fav ? "border-rose-200" : "border-slate-200/80"
           } ${cart ? "ring-1 ring-emerald-300" : ""}`}
-          aria-label={`View details for ${title}`}
         >
           {/* Full-Width Image Carousel */}
           <div className="relative w-full overflow-hidden rounded-[22px] bg-slate-50">
@@ -722,7 +717,12 @@ const ReusableProductCard = ({
             <div className="flex flex-col gap-2">
               <div className="flex flex-col gap-1 text-left">
                 <h3 className="line-clamp-2 text-lg font-black leading-snug text-slate-950 transition group-hover:text-emerald-700">
-                  {title}
+                  <Link
+                    href={productHref}
+                    className={stretchedLink("after:rounded-[26px]")}
+                  >
+                    {title}
+                  </Link>
                 </h3>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   {product?.brand || product?.manufacturer || "Aquakart"}
@@ -763,7 +763,7 @@ const ReusableProductCard = ({
               <button
                 onClick={handleCartToggle}
                 type="button"
-                className={`flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-black transition-colors ${
+                className={`relative z-[2] flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-black transition-colors ${
                   cart
                     ? "border-emerald-500 bg-emerald-500 text-white hover:bg-emerald-600"
                     : "border-slate-950 bg-slate-950 text-white hover:border-emerald-700 hover:bg-emerald-700"

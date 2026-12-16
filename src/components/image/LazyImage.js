@@ -1,10 +1,12 @@
 import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { FALLBACK_IMAGE } from "@/constants/images";
 
 /**
  * LazyImage
- * - Uses IntersectionObserver to only render Next/Image when near viewport.
+ * - Always renders the <img> so it is in the server HTML (crawlers see
+ *   listing images); next/image's native loading="lazy" defers the download
+ *   of images below the fold.
  * - Use `fill` OR provide `width` & `height`.
  * - Use `priority` ONLY for the single above-the-fold LCP image.
  * - Shows a shimmer on the wrapper until the image has loaded, then fades the
@@ -27,28 +29,8 @@ export default function LazyImage({
   // fallback image, which is a local file.
   loader,
 }) {
-  const wrapperRef = useRef(null);
-  const [visible, setVisible] = useState(priority); // priority images render immediately
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    if (priority) return;
-    if (!wrapperRef.current) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "300px" }, // start loading before it appears
-    );
-
-    io.observe(wrapperRef.current);
-    return () => io.disconnect();
-  }, [priority]);
 
   // A new src gets a fresh attempt (and shimmer) even if the previous one failed
   // (adjusted during render rather than in an effect).
@@ -69,7 +51,7 @@ export default function LazyImage({
     <Image
       src={safeSrc}
       loader={loader && safeSrc === src ? loader : undefined}
-      alt={`Aquakart-${alt}` || "Aquakart products"}
+      alt={alt || ""}
       fill={fill}
       width={!fill ? width : undefined}
       height={!fill ? height : undefined}
@@ -89,17 +71,8 @@ export default function LazyImage({
   );
 
   return (
-    <div
-      ref={priority ? undefined : wrapperRef}
-      className={wrapperClassName}
-      aria-busy={!loaded}
-    >
-      {visible ? (
-        image
-      ) : (
-        // keeps the wrapper sized so the shimmer shows before the image mounts
-        <div className="h-full w-full" aria-hidden="true" />
-      )}
+    <div className={wrapperClassName} aria-busy={!loaded}>
+      {image}
     </div>
   );
 }

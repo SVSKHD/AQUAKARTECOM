@@ -1,8 +1,8 @@
 import AquaLayout from "@/components/Layout/Layout";
 import AquaProductCard from "@/components/cards/ProductCardTwo";
+import { collectionSeo } from "@/utils/catalogSeo";
 import SubCategoryServiceOperations from "@/services/subcategory";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import {
   ArrowLeftIcon,
@@ -46,18 +46,26 @@ const AquaDynamicSubCategoryComponent = ({
   const [related, setRelated] = useState(initialRelated);
   const [isLoading, setIsLoading] = useState(!initialCategory);
   const [errorMessage, setErrorMessage] = useState("");
-  const router = useRouter();
-  const baseUrl = process.env.NEXT_PUBLIC_URL || "https://aquakart.co.in";
 
+  // Title, description, canonical and trail from the shared builder: the
+  // canonical never carries tracking parameters.
+  const built = collectionSeo({
+    type: "subcategory",
+    collection: category,
+    parent: category?.category,
+    products: related,
+  });
   const seo = {
-    title: `Aquakart | ${category.title || "Subcategory"}`,
-    description: `Aquakart - ${category.description || "Browse our specialized collection."}`,
+    title: built.title,
+    name: built.name,
+    description: built.description,
     image: category?.photos?.[0]?.secure_url || undefined,
+    url: built.url,
     keywords: category.keywords,
-    canonical: `${baseUrl}${router.asPath}`,
-    url: `${baseUrl}${router.asPath}`,
+    canonical: built.url,
     photos: category?.photos?.[0]?.secure_url,
     follow: true,
+    trail: built.trail,
   };
 
   // New props (client-side navigation) reset the view; adjusted during render

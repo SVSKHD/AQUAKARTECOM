@@ -1,5 +1,6 @@
 import Head from "next/head";
 import config from "./config";
+import { productNode as buildProductNode } from "@/utils/catalogSeo";
 
 const DEFAULT_LOGO =
   "https://res.cloudinary.com/aquakartproducts/image/upload/v1695408027/android-chrome-384x384_ijvo24.png";
@@ -236,19 +237,30 @@ const AquaSeoRevamp = ({
         item: canonicalUrl,
       },
     );
-  } else if (category) {
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 2,
-      name: categoryData?.title || "Category",
-      item: canonicalUrl,
-    });
-  } else if (subcategory) {
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 2,
-      name: subcategoryData?.title || "Subcategory",
-      item: canonicalUrl,
+  } else if (category || subcategory) {
+    // Collection pages pass the trail from collectionSeo (catalogSeo.js):
+    // plain names, and a subcategory's parent category.
+    const collectionData = category ? categoryData : subcategoryData;
+    const trail = Array.isArray(collectionData?.trail)
+      ? collectionData.trail.slice(1)
+      : [
+          {
+            name:
+              collectionData?.name ||
+              collectionData?.title ||
+              (category ? "Category" : "Subcategory"),
+          },
+        ];
+    trail.forEach((crumb, index) => {
+      breadcrumbItems.push({
+        "@type": "ListItem",
+        position: index + 2,
+        name: crumb.name,
+        item:
+          index === trail.length - 1
+            ? canonicalUrl
+            : toAbsoluteUrl(baseUrl, crumb.path),
+      });
     });
   }
 
@@ -260,83 +272,12 @@ const AquaSeoRevamp = ({
     });
   }
 
+  // Product entries share the builder used by product pages, so the SKU,
+  // brand spelling, https schema URLs and rating match across the site.
   const productNodeFromData = (productRecord) => {
-    if (!productRecord) return null;
-    const slug = productRecord?.slug || productRecord?._id;
-    if (!slug) return null;
-    const productUrl = toAbsoluteUrl(baseUrl, `/product/${slug}`);
-    const productImages = collectImages(productRecord?.photos);
-    const price =
-      productRecord?.discountPriceStatus && productRecord?.discountPrice
-        ? productRecord.discountPrice
-        : productRecord?.price;
-    const availability =
-      productRecord?.stock && Number(productRecord.stock) > 0
-        ? "http://schema.org/InStock"
-        : "http://schema.org/OutOfStock";
-
-    const node = {
-      "@type": "Product",
-      "@id": `${productUrl}#product`,
-      name: productRecord?.title,
-      image: productImages.length ? productImages : undefined,
-      description:
-        stripHtml(
-          productRecord?.metaDescription ||
-            productRecord?.shortDescription ||
-            productRecord?.description,
-        ) || undefined,
-      sku: productRecord?.sku || slug,
-      brand: productRecord?.brand
-        ? {
-            "@type": "Brand",
-            name: productRecord.brand,
-          }
-        : undefined,
-      offers: {
-        "@type": "Offer",
-        priceCurrency: productRecord?.currency || "INR",
-        price: price || undefined,
-        availability,
-        itemCondition: "https://schema.org/NewCondition",
-        url: productUrl,
-      },
-    };
-
-    if (productRecord?.rating?.value) {
-      node.aggregateRating = {
-        "@type": "AggregateRating",
-        ratingValue: productRecord.rating.value,
-        reviewCount: productRecord.rating.count,
-      };
-    }
-
-    if (Array.isArray(productRecord?.reviews) && productRecord.reviews.length) {
-      node.review = productRecord.reviews
-        .map((review) => ({
-          "@type": "Review",
-          author: review?.author
-            ? { "@type": "Person", name: review.author }
-            : undefined,
-          datePublished: review?.datePublished,
-          reviewBody: stripHtml(review?.body),
-          reviewRating: review?.ratingValue
-            ? {
-                "@type": "Rating",
-                ratingValue: review.ratingValue,
-                bestRating: review?.bestRating || "5",
-                worstRating: review?.worstRating || "1",
-              }
-            : undefined,
-        }))
-        .filter(
-          (review) =>
-            review.reviewBody ||
-            (review.reviewRating && review.reviewRating.ratingValue),
-        );
-    }
-
-    return node;
+    if (!productRecord || !(productRecord?.slug || productRecord?._id))
+      return null;
+    return buildProductNode(productRecord);
   };
 
   // Primary product node (detail pages)
@@ -364,7 +305,7 @@ const AquaSeoRevamp = ({
       productListItems.push({
         "@type": "ListItem",
         position: index + 1,
-        url: productNode["@id"].replace("#product", ""),
+        url: productNode.url,
         item: {
           "@type": "Product",
           "@id": productNode["@id"],
