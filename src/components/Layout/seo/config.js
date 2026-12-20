@@ -26,19 +26,6 @@ const config = {
       "Shop high-quality water softeners, RO purifiers, and filtration systems at Aquakart. Find the best solutions for hard water treatment and pure drinking water for your home and office.",
     follow: true,
   },
-  // Review-only prototype of the redesigned shop: never indexed; canonical
-  // points at /shop so nothing competes with it.
-  "shop-preview": {
-    title: "Aquakart showroom preview",
-    keywords: "",
-    keyphrases: "",
-    url: "https://aquakart.co.in/shop",
-    photos: "https://aquakart.co.in/images/shop.jpg",
-    description:
-      "Preview of the redesigned Aquakart shop. The live catalogue is at /shop.",
-    follow: false,
-    robots: "noindex, nofollow",
-  },
   softeners_hyderabad: {
     title:
       "Best Water Softeners in Hyderabad | Hard Water Solutions | Aquakart",

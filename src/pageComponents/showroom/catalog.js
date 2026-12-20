@@ -1,4 +1,4 @@
-// Read-only views over the live catalogue for the showroom prototype. Every
+// Read-only views over the live catalogue for the shop showroom (/shop). Every
 // value comes from the same product fields the current /shop reads; nothing is
 // invented or re-priced here.
 

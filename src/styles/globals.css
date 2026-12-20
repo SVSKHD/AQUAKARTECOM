@@ -933,7 +933,7 @@ body:has([data-invoice-mobile-bar]) .aq-assist-fab {
   max-height: calc(100svh - 1.5rem);
 }
 
-/* Showroom prototype (/shop-preview): ivory, deep navy, Aquakart teal and a
+/* Shop showroom (/shop): ivory, deep navy, Aquakart teal and a
    champagne-gold accent. Gold is decorative (stars, rules); text that needs
    contrast uses --aq-gold-ink (4.8:1 on ivory). */
 .aq-showroom {

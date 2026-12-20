@@ -1,4 +1,4 @@
-import AquaShopComponent from "@/pageComponents/shop";
+import ShowroomPage from "@/pageComponents/showroom";
 import ProductServiceOperations from "@/services/products";
 import CategoryServiceOperations from "@/services/category";
 import SubCategoryServiceOperations from "@/services/subcategory";
@@ -10,7 +10,7 @@ const AquaShop = ({
   subcategories = [],
 }) => {
   return (
-    <AquaShopComponent
+    <ShowroomPage
       initialProducts={products}
       initialError={error}
       initialCategories={categories}
@@ -34,15 +34,12 @@ export const getServerSideProps = async () => {
       };
     }
 
-    const [
-      productsResponse,
-      categoriesResponse,
-      subcategoriesResponse,
-    ] = await Promise.all([
-      ProductServiceOperations.AllProducts(),
-      CategoryServiceOperations.Allcategories().catch(() => null),
-      SubCategoryServiceOperations.AllSubcategories().catch(() => null),
-    ]);
+    const [productsResponse, categoriesResponse, subcategoriesResponse] =
+      await Promise.all([
+        ProductServiceOperations.AllProducts(),
+        CategoryServiceOperations.Allcategories().catch(() => null),
+        SubCategoryServiceOperations.AllSubcategories().catch(() => null),
+      ]);
 
     const products = Array.isArray(productsResponse?.data?.data)
       ? productsResponse.data.data
