@@ -2,17 +2,14 @@ const ShimmerBlock = ({ className = "" }) => (
   <div className={`aqua-shimmer-block ${className}`} aria-hidden="true" />
 );
 
-export const AquaCardSkeleton = ({
-  variant = "product",
-  className = "",
-}) => {
+export const AquaCardSkeleton = ({ variant = "product", className = "" }) => {
   if (variant === "hero") {
     return (
       <div
         className={`aqua-skeleton-card aqua-skeleton-hero grid gap-8 lg:grid-cols-2 ${className}`}
         aria-hidden="true"
       >
-        <div className="rounded-[2rem] border border-white/70 bg-white/80 p-8 shadow-sm">
+        <div className="rounded-3xl border border-white/70 bg-white/80 p-8 shadow-sm">
           <ShimmerBlock className="h-6 w-28 rounded-full" />
           <ShimmerBlock className="mt-6 h-10 w-4/5 rounded-2xl" />
           <ShimmerBlock className="mt-4 h-4 w-full rounded-full" />
@@ -23,7 +20,7 @@ export const AquaCardSkeleton = ({
             <ShimmerBlock className="h-12 w-32 rounded-full" />
           </div>
         </div>
-        <ShimmerBlock className="min-h-[320px] rounded-[2rem]" />
+        <ShimmerBlock className="min-h-[320px] rounded-3xl" />
       </div>
     );
   }
@@ -31,7 +28,7 @@ export const AquaCardSkeleton = ({
   if (variant === "article") {
     return (
       <article
-        className={`aqua-skeleton-card overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-sm ${className}`}
+        className={`aqua-skeleton-card overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm ${className}`}
         aria-hidden="true"
       >
         <ShimmerBlock className="h-52 w-full rounded-none" />
@@ -52,10 +49,10 @@ export const AquaCardSkeleton = ({
   if (variant === "category") {
     return (
       <div
-        className={`aqua-skeleton-card overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white p-2 shadow-sm ${className}`}
+        className={`aqua-skeleton-card overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-sm ${className}`}
         aria-hidden="true"
       >
-        <ShimmerBlock className="h-60 w-full rounded-[1.35rem]" />
+        <ShimmerBlock className="h-60 w-full rounded-3xl" />
         <div className="p-3">
           <ShimmerBlock className="h-3 w-28 rounded-full" />
           <ShimmerBlock className="mt-3 h-6 w-4/5 rounded-xl" />
@@ -71,7 +68,7 @@ export const AquaCardSkeleton = ({
       aria-hidden="true"
     >
       <div className="relative h-52 shrink-0 p-3">
-        <ShimmerBlock className="h-full w-full rounded-[1.35rem]" />
+        <ShimmerBlock className="h-full w-full rounded-3xl" />
         <ShimmerBlock className="absolute left-6 top-6 h-8 w-8 rounded-full" />
         <ShimmerBlock className="absolute right-6 top-6 h-8 w-8 rounded-full" />
       </div>

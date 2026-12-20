@@ -27,7 +27,7 @@ export default function AquaShippingPolicyComponent() {
       title: "Shipping In Hyderabad",
       description:
         "For shipments and deliveries within Hyderabad, we operate a local warehouse to ensure adherence to our delivery schedules, guaranteeing timely deliveries.",
-      icon: <TruckIcon className="w-6 h-6 text-emerald-600" />,
+      icon: <TruckIcon className="w-6 h-6 text-emerald-700" />,
       color: "bg-emerald-50 text-emerald-700 border-emerald-100",
     },
     {
@@ -41,15 +41,15 @@ export default function AquaShippingPolicyComponent() {
       title: "Regional Delivery (Telangana)",
       description:
         "Orders from Telangana will be dispatched within 5-10 days. Please allow this timeframe for shipping. We appreciate your patience and look forward to serving you!",
-      icon: <MapPinIcon className="w-6 h-6 text-indigo-600" />,
-      color: "bg-indigo-50 text-indigo-700 border-indigo-100",
+      icon: <MapPinIcon className="w-6 h-6 text-emerald-700" />,
+      color: "bg-emerald-50 text-emerald-700 border-emerald-100",
     },
     {
       title: "Premium Packaging",
       description:
         "Meticulously crafted packaging to deliver your items in perfect condition. Includes a detailed guide, warranty info, surprise gifts, and support contacts for a delightful unboxing journey.",
-      icon: <CubeTransparentIcon className="w-6 h-6 text-purple-600" />,
-      color: "bg-purple-50 text-purple-700 border-purple-100",
+      icon: <CubeTransparentIcon className="w-6 h-6 text-emerald-700" />,
+      color: "bg-emerald-50 text-emerald-700 border-emerald-100",
     },
   ];
 
@@ -67,9 +67,7 @@ export default function AquaShippingPolicyComponent() {
             <div className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-emerald-800 mb-6">
               <TruckIcon className="mr-2 h-4 w-4" /> Logistics & Delivery
             </div>
-            <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-              Shipping Policy
-            </h1>
+            <h1 className="ak-title">Shipping Policy</h1>
             <p className="mt-6 text-lg leading-8 text-slate-600">
               Fast, reliable, and transparent. We ensure your water solutions
               reach you safely and on time, every time.

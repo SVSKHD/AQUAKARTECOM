@@ -1171,9 +1171,7 @@ const AquaDynamicBlogComponent = ({
                   {categoryLabel}
                 </span>
 
-                <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 xl:text-4xl">
-                  {blog.title}
-                </h1>
+                <h1 className="ak-title lg:text-[2rem]">{blog.title}</h1>
 
                 {/* Author */}
                 <div className="mt-6 flex items-center gap-3 border-y border-slate-200 py-4">

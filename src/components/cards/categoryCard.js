@@ -38,9 +38,9 @@ const AquaCategoryCard = ({ category, variant = "catalog" }) => {
     return (
       <Link
         href={href}
-        className={`${baseCardClass} min-h-[22rem] rounded-[1.75rem] border-slate-200/80 p-2 shadow-[0_18px_48px_rgba(15,23,42,0.09)] hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_26px_64px_rgba(15,23,42,0.14)]`}
+        className={`${baseCardClass} min-h-[22rem] rounded-3xl border-slate-200/80 p-2 shadow-[0_18px_48px_rgba(15,23,42,0.09)] hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_26px_64px_rgba(15,23,42,0.14)]`}
       >
-        <div className="relative h-[15rem] overflow-hidden rounded-[1.35rem] bg-gradient-to-br from-cyan-50 via-white to-emerald-50">
+        <div className="relative h-[15rem] overflow-hidden rounded-3xl bg-gradient-to-br from-cyan-50 via-white to-emerald-50">
           <img
             src={imageUrl}
             alt={title}
@@ -82,7 +82,7 @@ const AquaCategoryCard = ({ category, variant = "catalog" }) => {
       href={href}
       className={`${baseCardClass} h-full min-h-[260px] rounded-3xl border-slate-100 hover:-translate-y-1 hover:border-slate-200`}
     >
-      <div className="relative h-full min-h-[260px] overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-100 via-white to-indigo-50">
+      <div className="relative h-full min-h-[260px] overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-100 via-white to-emerald-50">
         <img
           src={imageUrl}
           alt={title}
@@ -105,7 +105,7 @@ const AquaCategoryCard = ({ category, variant = "catalog" }) => {
           </h3>
         </div>
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-3xl bg-indigo-600/90 px-5 text-center text-white opacity-0 transition duration-300 group-hover:opacity-100">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-3xl bg-emerald-600/90 px-5 text-center text-white opacity-0 transition duration-300 group-hover:opacity-100">
           <span className="text-sm font-medium uppercase tracking-wide text-white/80">
             Explore
           </span>

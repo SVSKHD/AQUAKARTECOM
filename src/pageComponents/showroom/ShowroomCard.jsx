@@ -217,7 +217,7 @@ const ShowroomCard = ({
   const frame = (
     <div
       ref={frameRef}
-      className={`group/frame relative overflow-hidden rounded-[14px] bg-[var(--aq-frame)] ${
+      className={`group/frame relative overflow-hidden rounded-2xl bg-[var(--aq-frame)] ${
         view === "list"
           ? "aspect-square w-32 shrink-0 sm:w-44"
           : "aspect-[4/5] w-full"
@@ -270,7 +270,7 @@ const ShowroomCard = ({
 
   if (view === "list") {
     return (
-      <article className="flex gap-4 rounded-[18px] bg-[var(--aq-paper)] p-3 sm:gap-6 sm:p-4">
+      <article className="flex gap-4 rounded-2xl bg-[var(--aq-paper)] p-3 sm:gap-6 sm:p-4">
         {frame}
         <div className="flex min-w-0 flex-1 flex-col">
           <p className="text-[12px] text-[var(--aq-ink-2)]">{detail}</p>

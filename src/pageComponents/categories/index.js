@@ -7,11 +7,7 @@ import { useMemo, useState } from "react";
 import { AquaSkeletonGrid } from "@/components/loaders/AquaCardSkeleton";
 
 const CategoriesSkeleton = () => (
-  <AquaSkeletonGrid
-    count={8}
-    variant="category"
-    className="mt-12"
-  />
+  <AquaSkeletonGrid count={8} variant="category" className="mt-12" />
 );
 
 const AquaAllCategoriesComponent = ({
@@ -59,12 +55,10 @@ const AquaAllCategoriesComponent = ({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <header className="flex flex-col gap-4 border-b border-slate-200 pb-8 sm:flex-row sm:items-end sm:justify-between">
               <div className="space-y-3">
-                <p className="text-sm font-medium uppercase tracking-wide text-indigo-600">
+                <p className="text-sm font-medium uppercase tracking-wide text-emerald-700">
                   Browse by category
                 </p>
-                <h1 className="text-3xl font-semibold text-slate-900 sm:text-4xl">
-                  Explore our catalogue
-                </h1>
+                <h1 className="ak-title">Explore our catalogue</h1>
                 <p className="max-w-2xl text-sm text-slate-600">
                   Discover curated assortments across water solutions,
                   appliances, and daily essentials. Each category is reviewed to
@@ -77,7 +71,7 @@ const AquaAllCategoriesComponent = ({
                 </span>
                 <Link
                   href="/shop"
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-indigo-300 hover:text-indigo-600"
+                  className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-emerald-300 hover:text-emerald-600"
                 >
                   Explore products
                 </Link>
@@ -113,7 +107,7 @@ const AquaAllCategoriesComponent = ({
                       </p>
                       <Link
                         href="/shop"
-                        className="mt-6 inline-flex items-center justify-center rounded-full border border-transparent bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+                        className="mt-6 inline-flex items-center justify-center rounded-full border border-transparent bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500"
                       >
                         View top products
                       </Link>
@@ -128,7 +122,7 @@ const AquaAllCategoriesComponent = ({
                       </p>
                       <Link
                         href="/auth"
-                        className="mt-6 inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-indigo-300 hover:text-indigo-600"
+                        className="mt-6 inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-emerald-300 hover:text-emerald-600"
                       >
                         Sign in to save
                       </Link>

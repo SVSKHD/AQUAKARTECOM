@@ -94,9 +94,7 @@ export default function AquaTermsAndConditionsComponent() {
             <div className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-800 mb-6">
               <ScaleIcon className="mr-2 h-4 w-4" /> Legal
             </div>
-            <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-              Terms & Conditions
-            </h1>
+            <h1 className="ak-title">Terms & Conditions</h1>
             <p className="mt-6 text-lg leading-8 text-slate-600">
               Clear guidelines for a seamless experience. Understanding our
               policies helps us serve you better.

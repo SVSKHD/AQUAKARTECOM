@@ -220,10 +220,10 @@ const SheetLayer = ({
 
   const panelShape =
     placement === "side"
-      ? `aqua-sheet-side h-full w-full ${widthClass} rounded-[1.75rem]`
+      ? `aqua-sheet-side h-full w-full ${widthClass} rounded-ak-sheet`
       : placement === "center"
-        ? `aqua-sheet-center w-full ${widthClass} rounded-[1.75rem]`
-        : "aqua-sheet-bottom w-full max-w-xl rounded-[1.75rem]";
+        ? `aqua-sheet-center w-full ${widthClass} rounded-ak-sheet`
+        : "aqua-sheet-bottom w-full max-w-xl rounded-ak-sheet";
 
   return (
     <div

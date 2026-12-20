@@ -8,6 +8,7 @@ Read this file first; open only the task-relevant docs and source files to conse
 - [Architecture and stack](docs/APP_CONTEXT.md): route ownership, features, state, integrations.
 - [Run and troubleshoot](docs/DEVELOPMENT.md): environment, commands, validation, common problems.
 - [Google authentication](docs/AUTH_GOOGLE_FIREBASE.md): Firebase/backend sign-in flow.
+- [Design system](docs/DESIGN_SYSTEM.md): tokens, page primitives, palette rules, migration status. Read before UI work.
 - Source and package/config files are authoritative when documentation differs. Update these docs when changing architecture, environment behavior, or commands.
 
 ## Working conventions

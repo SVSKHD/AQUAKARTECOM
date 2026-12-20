@@ -30,7 +30,7 @@ const CompareTray = ({ items, onRemove }) => (
       >
         <section
           aria-label="Compare"
-          className="pointer-events-auto flex w-full max-w-xl items-center gap-3 rounded-[18px] bg-[var(--aq-navy)] py-2 pl-3 pr-2 text-white shadow-[0_18px_40px_-18px_rgba(14,27,46,0.6)]"
+          className="pointer-events-auto flex w-full max-w-xl items-center gap-3 rounded-2xl bg-[var(--aq-navy)] py-2 pl-3 pr-2 text-white shadow-[0_18px_40px_-18px_rgba(14,27,46,0.6)]"
         >
           <ul className="flex min-w-0 flex-1 items-center gap-1.5">
             <AnimatePresence initial={false} mode="popLayout">
@@ -44,7 +44,7 @@ const CompareTray = ({ items, onRemove }) => (
                   transition={{ type: "spring", stiffness: 520, damping: 38 }}
                   className="relative"
                 >
-                  <span className="relative block h-11 w-11 overflow-hidden rounded-[10px] bg-[var(--aq-frame)]">
+                  <span className="relative block h-11 w-11 overflow-hidden rounded-xl bg-[var(--aq-frame)]">
                     <LazyImage
                       src={photosOf(item)[0]}
                       alt=""

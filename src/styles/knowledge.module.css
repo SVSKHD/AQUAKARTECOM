@@ -16,7 +16,7 @@
 }
 
 .shell {
-  width: min(100% - 32px, 1320px);
+  width: min(100% - 2 * var(--ak-gutter), 1216px);
   margin: 0 auto;
   padding: 28px 0 96px;
 }
@@ -43,10 +43,11 @@
 .intro h1 {
   max-width: 820px;
   margin: 10px 0 0;
-  font-size: clamp(30px, 4vw, 52px);
-  font-weight: 780;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
+  font-family: var(--ak-font-display);
+  font-size: var(--ak-title);
+  font-weight: var(--ak-title-weight);
+  letter-spacing: var(--ak-title-tracking);
+  line-height: 1.08;
 }
 
 .intro h1 span {
@@ -1375,7 +1376,7 @@
 
 @media (max-width: 600px) {
   .shell {
-    width: min(100% - 20px, 560px);
+    width: min(100% - 2 * var(--ak-gutter), 560px);
     padding: 16px 0 64px;
   }
 

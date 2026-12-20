@@ -11,7 +11,7 @@ import { FaPaw, FaWhatsapp } from "react-icons/fa";
 const LoadingState = () => (
   <div className="animate-pulse space-y-12">
     <div className="grid gap-8 lg:grid-cols-2">
-      <div className="rounded-[2rem] bg-white p-10 shadow-xl border border-white/60">
+      <div className="rounded-3xl bg-white p-10 shadow-xl border border-white/60">
         <div className="h-10 w-48 rounded-full bg-slate-200" />
         <div className="mt-6 space-y-3">
           <div className="h-6 w-3/4 rounded-full bg-slate-200" />
@@ -20,7 +20,7 @@ const LoadingState = () => (
         </div>
         <div className="mt-10 h-48 rounded-3xl bg-slate-200" />
       </div>
-      <div className="rounded-[2rem] bg-white p-8 shadow-xl border border-white/60">
+      <div className="rounded-3xl bg-white p-8 shadow-xl border border-white/60">
         <div className="h-6 w-24 rounded-full bg-slate-200" />
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {Array.from({ length: 4 }).map((_, index) => (
@@ -56,7 +56,7 @@ const highlightCards = [
 const GlassCard = ({ children, className = "", hoverEffect = true }) => (
   <div
     className={`
-      relative overflow-hidden rounded-[2.5rem] 
+      relative overflow-hidden rounded-3xl 
       border border-white/60
       bg-white/60
       backdrop-blur-2xl shadow-xl hover:shadow-2xl
@@ -120,11 +120,11 @@ const AquaSoftenerHyderabadComponent = ({
 
   return (
     <AquaLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-white py-12 sm:py-24 text-slate-900 overflow-hidden relative selection:bg-indigo-100 selection:text-indigo-900">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-white py-12 sm:py-24 text-slate-900 overflow-hidden relative selection:bg-emerald-100 selection:text-emerald-900">
         {/* iOS 26 Aurora Background - Light Version */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-blue-200/40 rounded-full mix-blend-multiply filter blur-[120px] animate-pulse" />
-          <div className="absolute top-[20%] right-[-10%] w-[40vw] h-[40vw] bg-purple-200/40 rounded-full mix-blend-multiply filter blur-[120px] animate-pulse delay-1000" />
+          <div className="absolute top-[20%] right-[-10%] w-[40vw] h-[40vw] bg-emerald-200/40 rounded-full mix-blend-multiply filter blur-[120px] animate-pulse delay-1000" />
           <div className="absolute bottom-[-10%] left-[20%] w-[60vw] h-[60vw] bg-emerald-100/40 rounded-full mix-blend-multiply filter blur-[120px] animate-pulse delay-2000" />
         </div>
 
@@ -139,11 +139,9 @@ const AquaSoftenerHyderabadComponent = ({
                 </span>
               </div>
 
-              <h1 className="text-5xl sm:text-7xl font-bold tracking-tight text-slate-900 drop-shadow-sm">
+              <h1 className="ak-title">
                 Pure Water. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-                  Perfectly Soft.
-                </span>
+                <span className="ak-title-accent">Perfectly Soft.</span>
               </h1>
 
               <p className="text-lg sm:text-xl text-slate-600 font-light leading-relaxed max-w-2xl">
@@ -219,7 +217,7 @@ const AquaSoftenerHyderabadComponent = ({
                 <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {highlightCards.map((card) => (
                     <GlassCard key={card.title} className="p-8">
-                      <div className="mb-4 inline-flex p-3 rounded-2xl bg-indigo-50 text-indigo-600/80">
+                      <div className="mb-4 inline-flex p-3 rounded-2xl bg-emerald-50 text-emerald-700/80">
                         <div className="h-6 w-6 rounded-full border-2 border-current opacity-60" />{" "}
                         {/* Abstract Icon */}
                       </div>
@@ -233,7 +231,7 @@ const AquaSoftenerHyderabadComponent = ({
                   ))}
 
                   {/* CTA Card */}
-                  <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-white shadow-2xl shadow-indigo-200 border border-indigo-400/20 group">
+                  <div className="relative overflow-hidden rounded-3xl bg-slate-950 p-8 text-white shadow-xl border border-white/10 group">
                     <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white/20 rounded-full blur-3xl group-hover:blur-2xl transition-all duration-700" />
 
                     <h2 className="text-2xl font-bold relative z-10">
@@ -246,7 +244,7 @@ const AquaSoftenerHyderabadComponent = ({
                     <button
                       type="button"
                       onClick={() => setEnquiryOpen(true)}
-                      className="mt-8 inline-flex items-center justify-center w-full rounded-2xl bg-white text-indigo-900 px-6 py-4 text-sm font-bold transition-transform active:scale-95 hover:bg-indigo-50 relative z-10 shadow-lg"
+                      className="mt-8 inline-flex items-center justify-center w-full rounded-2xl bg-white text-emerald-900 px-6 py-4 text-sm font-bold transition-transform active:scale-95 hover:bg-emerald-50 relative z-10 shadow-lg"
                     >
                       Book Consultation
                     </button>
@@ -254,7 +252,7 @@ const AquaSoftenerHyderabadComponent = ({
                 </section>
 
                 {/* Pet household backlink */}
-                <section className="relative overflow-hidden rounded-[2.5rem] border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-cyan-50 p-8 shadow-sm sm:p-10">
+                <section className="relative overflow-hidden rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-cyan-50 p-8 shadow-sm sm:p-10">
                   <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-emerald-200/30 blur-3xl" />
                   <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                     <div className="max-w-3xl">
@@ -309,7 +307,7 @@ const AquaSoftenerHyderabadComponent = ({
                   </div>
 
                   {/* Glass container for products */}
-                  <div className="rounded-[3rem] border border-white/60 bg-white/40 p-8 backdrop-blur-xl shadow-sm">
+                  <div className="rounded-3xl border border-white/60 bg-white/40 p-8 backdrop-blur-xl shadow-sm">
                     <ProductGrid products={initialProducts} viewMode="grid" />
                   </div>
                 </section>
@@ -338,7 +336,7 @@ const AquaSoftenerHyderabadComponent = ({
                     {imageData.length ? (
                       <ArtGallery sections={imageData} />
                     ) : (
-                      <div className="flex flex-col items-center justify-center py-24 text-center border-2 border-dashed border-slate-200 bg-slate-50/50 rounded-[2rem]">
+                      <div className="flex flex-col items-center justify-center py-24 text-center border-2 border-dashed border-slate-200 bg-slate-50/50 rounded-3xl">
                         <p className="text-slate-400 text-lg">
                           Submitting showcase images...
                         </p>
@@ -351,10 +349,10 @@ const AquaSoftenerHyderabadComponent = ({
           </div>
 
           {/* Bottom CTA */}
-          <section className="mt-20 relative overflow-hidden rounded-[3rem]">
+          <section className="mt-20 relative overflow-hidden rounded-3xl">
             <div className="absolute inset-0 bg-gradient-to-r from-emerald-900 to-teal-900" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white/20 to-transparent" />
-            <div className="relative p-10 sm:p-16 border border-white/20 rounded-[3rem]">
+            <div className="relative p-10 sm:p-16 border border-white/20 rounded-3xl">
               <div className="flex flex-col items-center text-center gap-8">
                 <h3 className="text-3xl sm:text-5xl font-bold text-white">
                   Unsure About Your Water?

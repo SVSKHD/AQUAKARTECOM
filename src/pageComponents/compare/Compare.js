@@ -102,9 +102,7 @@ const normalizeSpecificationSource = (source) => {
   if (typeof source === "object") {
     return Object.entries(source)
       .map(([label, value]) => ({
-        label: label
-          .replace(/([a-z])([A-Z])/g, "$1 $2")
-          .replace(/[_-]+/g, " "),
+        label: label.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " "),
         value: resolveDisplayText(value),
       }))
       .filter((item) => item.value);
@@ -161,7 +159,10 @@ const buildProductSpecs = (product, formatCurrencyINR) => {
     ["Brand", resolveDisplayText(product?.brand || product?.manufacturer)],
     ["Model", resolveDisplayText(product?.model)],
     ["Category", resolveDisplayText(product?.category)],
-    ["Subcategory", resolveDisplayText(product?.subCategory || product?.subcategory)],
+    [
+      "Subcategory",
+      resolveDisplayText(product?.subCategory || product?.subcategory),
+    ],
     ["Capacity", resolveDisplayText(product?.capacity)],
     ["Coverage", resolveDisplayText(product?.coverage)],
     ["Warranty", resolveDisplayText(product?.warranty)],
@@ -233,7 +234,7 @@ const ProductHeaderCard = ({
     resolveDisplayText(product?.brand || product?.manufacturer) || "Aquakart";
 
   return (
-    <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.06)]">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.06)]">
       <button
         type="button"
         onClick={onRemove}
@@ -358,10 +359,7 @@ const AquaCompareTabContent = () => {
   const [differencesOnly, setDifferencesOnly] = useState(false);
 
   const comparison = useMemo(
-    () =>
-      compare
-        .filter((product) => product && product._id)
-        .slice(0, 4),
+    () => compare.filter((product) => product && product._id).slice(0, 4),
     [compare],
   );
 
@@ -397,7 +395,11 @@ const AquaCompareTabContent = () => {
       .map(([key, label]) => {
         const values = specMaps.map((map) => map.get(key)?.value || "");
         const normalizedValues = new Set(
-          values.map((value) => String(value || "").trim().toLowerCase()),
+          values.map((value) =>
+            String(value || "")
+              .trim()
+              .toLowerCase(),
+          ),
         );
 
         return {
@@ -416,8 +418,7 @@ const AquaCompareTabContent = () => {
   }, [specMaps]);
 
   const visibleRows = useMemo(
-    () =>
-      differencesOnly ? allRows.filter((row) => row.different) : allRows,
+    () => (differencesOnly ? allRows.filter((row) => row.different) : allRows),
     [allRows, differencesOnly],
   );
 
@@ -455,11 +456,11 @@ const AquaCompareTabContent = () => {
   if (comparison.length === 0) {
     return (
       <div className="mx-auto max-w-4xl py-10 sm:py-16">
-        <div className="overflow-hidden rounded-[2.25rem] border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.07)]">
+        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.07)]">
           <div className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
             <div className="grid min-h-[320px] place-items-center bg-slate-950 p-8 text-white">
               <div className="text-center">
-                <span className="mx-auto grid h-20 w-20 place-items-center rounded-[1.75rem] bg-emerald-300 text-slate-950">
+                <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-emerald-300 text-slate-950">
                   <GitCompare className="h-9 w-9" />
                 </span>
                 <p className="mt-5 text-xs font-black uppercase tracking-[0.18em] text-emerald-300">
@@ -661,7 +662,7 @@ const AquaCompareTabContent = () => {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_20px_55px_rgba(15,23,42,0.05)]">
+      <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_55px_rgba(15,23,42,0.05)]">
         <div className="flex flex-col gap-4 border-b border-slate-200 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
             <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">
@@ -706,10 +707,7 @@ const AquaCompareTabContent = () => {
                 </span>
               </div>
               {comparison.map((product) => (
-                <div
-                  key={product._id}
-                  className="border-l border-white/10 p-4"
-                >
+                <div key={product._id} className="border-l border-white/10 p-4">
                   <p className="line-clamp-2 text-sm font-black leading-5">
                     {product?.title || "Product"}
                   </p>
@@ -777,7 +775,7 @@ const AquaCompareTabContent = () => {
         </div>
       </section>
 
-      <section className="grid gap-4 rounded-[2rem] bg-slate-950 p-6 text-white sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+      <section className="grid gap-4 rounded-3xl bg-slate-950 p-6 text-white sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.16em] text-emerald-300">
             <Sparkles className="h-4 w-4" />
@@ -787,8 +785,8 @@ const AquaCompareTabContent = () => {
             Use your home and water details to narrow the shortlist.
           </h3>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-            The softener planner can narrow products by household size,
-            coverage and water hardness. It also works without login.
+            The softener planner can narrow products by household size, coverage
+            and water hardness. It also works without login.
           </p>
         </div>
         <button

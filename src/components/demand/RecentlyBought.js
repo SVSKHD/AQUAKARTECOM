@@ -91,7 +91,7 @@ export default function RecentlyBought({ products = [], className = "mb-5" }) {
     return (
       <div
         aria-hidden="true"
-        className={`rounded-[1.75rem] border border-slate-200 bg-white p-4 ${className}`}
+        className={`rounded-3xl border border-slate-200 bg-white p-4 ${className}`}
       >
         <div className="aqua-shimmer-block h-3 w-32 rounded-full" />
         <div className="aqua-shimmer-block mt-3 h-5 w-3/4 max-w-md rounded-xl" />
@@ -106,7 +106,7 @@ export default function RecentlyBought({ products = [], className = "mb-5" }) {
   return (
     <section
       aria-label="Recent purchases"
-      className={`grid gap-4 rounded-[1.75rem] border border-slate-200 bg-white p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] ${className}`}
+      className={`grid gap-4 rounded-3xl border border-slate-200 bg-white p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] ${className}`}
     >
       {recent.length > 0 && (
         <div className="min-w-0">

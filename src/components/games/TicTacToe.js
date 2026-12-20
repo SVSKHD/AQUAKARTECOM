@@ -82,7 +82,7 @@ const TicTacToe = () => {
           <span
             className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-all ${
               !isXNext && !winner
-                ? "bg-indigo-500 text-white scale-110 shadow-lg shadow-indigo-500/30"
+                ? "bg-emerald-500 text-white scale-110 shadow-lg shadow-emerald-500/30"
                 : "bg-white/20 text-slate-500"
             }`}
           >
@@ -114,7 +114,7 @@ const TicTacToe = () => {
                   exit={{ scale: 0, opacity: 0 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   className={
-                    cell === "X" ? "text-emerald-500" : "text-indigo-500"
+                    cell === "X" ? "text-emerald-500" : "text-emerald-500"
                   }
                 >
                   {cell}
@@ -139,7 +139,7 @@ const TicTacToe = () => {
               ) : winner === "X" ? (
                 <span className="text-emerald-600">You Won! 🎉</span>
               ) : (
-                <span className="text-indigo-600">CPU Won! 🤖</span>
+                <span className="text-emerald-600">CPU Won! 🤖</span>
               )}
             </p>
           </motion.div>

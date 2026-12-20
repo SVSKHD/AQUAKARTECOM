@@ -143,7 +143,7 @@ const AquaHeader = () => {
               {/* Mobile Menu Button */}
               {/* Phones and small tablets: a menu button. The full row needs ~720px. */}
               <div className="absolute inset-y-0 left-0 flex items-center md:hidden pl-2">
-                <DisclosureButton className="group relative inline-flex items-center justify-center rounded-full p-2 text-slate-600 transition hover:bg-white hover:text-indigo-600 focus:outline-none">
+                <DisclosureButton className="group relative inline-flex items-center justify-center rounded-full p-2 text-slate-600 transition hover:bg-white hover:text-emerald-600 focus:outline-none">
                   <span className="absolute -inset-0.5" />
                   <span className="sr-only">Open main menu</span>
                   {open ? (
@@ -177,16 +177,14 @@ const AquaHeader = () => {
                     />
                   </div>
                   <span className="hidden text-xl font-bold tracking-tight text-slate-900 sm:block">
-                    Aquakart<span className="text-indigo-600">.</span>
+                    Aquakart<span className="text-emerald-700">.</span>
                   </span>
 
                   {/* Header Festival Pill */}
                   {festival && (
-                    <div
-                      className={`hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r ${festival.gradient} bg-opacity-10 opacity-90 transition-transform hover:scale-105 ml-2 cursor-pointer`}
-                    >
+                    <div className="ml-2 hidden items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 ring-1 ring-slate-900/5 lg:flex">
                       <span className="text-xs">{festival.icon}</span>
-                      <span className="text-[10px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-700 uppercase tracking-wider">
+                      <span className="text-[11px] font-semibold text-slate-700">
                         {festival.text}
                       </span>
                     </div>
@@ -203,9 +201,9 @@ const AquaHeader = () => {
                           key={item.name}
                           href={item.href}
                           className={classNames(
-                            "relative whitespace-nowrap rounded-full px-3 py-2.5 text-[13px] font-bold transition-all duration-300 lg:px-5 lg:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
+                            "relative whitespace-nowrap rounded-full px-3 py-2.5 text-[13px] font-bold transition-all duration-300 lg:px-5 lg:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400",
                             active
-                              ? "text-indigo-900 bg-white shadow-md shadow-indigo-100 ring-1 ring-slate-900/5"
+                              ? "text-emerald-900 bg-white shadow-md shadow-emerald-100 ring-1 ring-slate-900/5"
                               : "text-slate-500 hover:text-slate-900 hover:bg-white/50",
                           )}
                           aria-current={active ? "page" : undefined}
@@ -225,7 +223,7 @@ const AquaHeader = () => {
                   type="button"
                   aria-label="Open favourites"
                   name="Open favourites"
-                  className="group relative flex h-10 w-10 items-center justify-center rounded-full bg-white/50 text-slate-500 transition-all duration-300 hover:bg-white hover:text-rose-500 hover:shadow-md hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
+                  className="group relative flex h-10 w-10 items-center justify-center rounded-full bg-white/50 text-slate-500 transition-all duration-300 hover:bg-white hover:text-rose-500 hover:shadow-md hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
                 >
                   <span className="sr-only">Open favourites</span>
                   <HeartIcon className="h-6 w-6" aria-hidden="true" />
@@ -241,7 +239,7 @@ const AquaHeader = () => {
                   type="button"
                   aria-label="Open cart"
                   name="Open cart"
-                  className="group relative flex h-10 w-10 items-center justify-center rounded-full bg-white/50 text-slate-500 transition-all duration-300 hover:bg-white hover:text-emerald-600 hover:shadow-md hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
+                  className="group relative flex h-10 w-10 items-center justify-center rounded-full bg-white/50 text-slate-500 transition-all duration-300 hover:bg-white hover:text-emerald-600 hover:shadow-md hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
                 >
                   <span className="sr-only">Open cart</span>
                   <ShoppingCartIcon className="h-6 w-6" aria-hidden="true" />
@@ -255,7 +253,7 @@ const AquaHeader = () => {
                 {/* Profile Dropdown */}
                 {userData ? (
                   <Menu as="div" className="relative ml-1 lg:ml-2">
-                    <MenuButton className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-200 transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500 active:scale-95">
+                    <MenuButton className="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-white shadow-sm transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-500 active:scale-95">
                       <span className="sr-only">Open user menu</span>
                       <FaUser className="h-4 w-4" />
                     </MenuButton>
@@ -268,8 +266,8 @@ const AquaHeader = () => {
                       leaveFrom="transform opacity-100 scale-100 translate-y-0"
                       leaveTo="transform opacity-0 scale-95 translate-y-2"
                     >
-                      <MenuItems className="absolute right-0 z-20 mt-4 w-56 origin-top-right rounded-[1.5rem] bg-white/90 backdrop-blur-xl py-2 shadow-2xl ring-1 ring-slate-900/5 focus:outline-none border border-white/50">
-                        <div className="px-4 py-3 border-b border-indigo-50 mb-1">
+                      <MenuItems className="absolute right-0 z-20 mt-4 w-56 origin-top-right rounded-3xl bg-white/90 backdrop-blur-xl py-2 shadow-2xl ring-1 ring-slate-900/5 focus:outline-none border border-white/50">
+                        <div className="px-4 py-3 border-b border-emerald-50 mb-1">
                           <p className="text-xs font-semibold text-slate-400">
                             Signed in as
                           </p>
@@ -290,7 +288,7 @@ const AquaHeader = () => {
                               className={classNames(
                                 "mx-2 block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors",
                                 focus
-                                  ? "bg-indigo-50 text-indigo-700"
+                                  ? "bg-emerald-50 text-emerald-700"
                                   : "text-slate-600 hover:bg-slate-50",
                               )}
                             >
@@ -325,7 +323,7 @@ const AquaHeader = () => {
                   <button
                     type="button"
                     onClick={openAuthDialog}
-                    className="group relative ml-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 active:scale-95 lg:ml-2"
+                    className="group relative ml-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 active:scale-95 lg:ml-2"
                   >
                     <span className="sr-only">Open auth dialog</span>
                     <FaUser className="h-4 w-4" aria-hidden="true" />
@@ -344,7 +342,7 @@ const AquaHeader = () => {
             leaveTo="transform scale-95 opacity-0 -translate-y-2"
           >
             <DisclosurePanel className="md:hidden mt-2">
-              <div className="aqua-site-mobile-menu space-y-2 rounded-[2rem] border border-white/65 p-4 shadow-[0_8px_40px_rgba(15,23,42,0.09)] ring-1 ring-white/70 backdrop-blur-3xl">
+              <div className="aqua-site-mobile-menu space-y-2 rounded-3xl border border-white/65 p-4 shadow-[0_8px_40px_rgba(15,23,42,0.09)] ring-1 ring-white/70 backdrop-blur-3xl">
                 {navigation.map((item) => (
                   <DisclosureButton
                     key={item.name}
@@ -353,7 +351,7 @@ const AquaHeader = () => {
                     className={classNames(
                       "block rounded-2xl px-5 py-4 text-base font-bold transition-all duration-200",
                       isActiveRoute(item.href)
-                        ? "bg-white text-indigo-600 shadow-lg shadow-indigo-100 ring-1 ring-indigo-50"
+                        ? "bg-white text-emerald-700 shadow-lg shadow-emerald-100 ring-1 ring-emerald-50"
                         : "text-slate-500 hover:bg-white/50 hover:text-slate-900",
                     )}
                     aria-current={isActiveRoute(item.href) ? "page" : undefined}
@@ -361,7 +359,7 @@ const AquaHeader = () => {
                     <div className="flex items-center justify-between">
                       {item.name}
                       {isActiveRoute(item.href) && (
-                        <span className="h-2 w-2 rounded-full bg-indigo-500" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-500" />
                       )}
                     </div>
                   </DisclosureButton>

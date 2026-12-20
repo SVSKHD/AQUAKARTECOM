@@ -257,7 +257,7 @@ const ReusableProductCard = ({
       <span
         className={`absolute right-4 top-[4.6rem] z-20 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-black ${
           fav && cart
-            ? "border-violet-200 bg-violet-600/95 text-white"
+            ? "border-emerald-200 bg-emerald-700/95 text-white"
             : fav
               ? "border-rose-200 bg-rose-500/95 text-white"
               : "border-emerald-200 bg-emerald-500/95 text-white"
@@ -453,7 +453,7 @@ const ReusableProductCard = ({
       {isGlass ? (
         <div
           className={[
-            "group relative h-[460px] w-full cursor-pointer overflow-hidden rounded-[30px] border border-slate-200 bg-white transition-colors duration-200 hover:border-emerald-300",
+            "group relative h-[460px] w-full cursor-pointer overflow-hidden rounded-3xl border border-slate-200 bg-white transition-colors duration-200 hover:border-emerald-300",
             fav ? "ring-2 ring-rose-500 ring-offset-2" : "",
             cart
               ? "outline outline-2 outline-emerald-500 outline-offset-[-2px]"
@@ -541,7 +541,7 @@ const ReusableProductCard = ({
                 <h3 className="line-clamp-2 text-xl font-black leading-snug">
                   <Link
                     href={productHref}
-                    className={stretchedLink("after:rounded-[30px]")}
+                    className={stretchedLink("after:rounded-3xl")}
                   >
                     {title}
                   </Link>
@@ -619,12 +619,12 @@ const ReusableProductCard = ({
         </div>
       ) : (
         <div
-          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[26px] border bg-white p-3 transition-colors duration-200 hover:border-emerald-400 hover:bg-emerald-50/20 ${
+          className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white p-3 transition-colors duration-200 hover:border-emerald-400 hover:bg-emerald-50/20 ${
             fav ? "border-rose-200" : "border-slate-200/80"
           } ${cart ? "ring-1 ring-emerald-300" : ""}`}
         >
           {/* Full-Width Image Carousel */}
-          <div className="relative w-full overflow-hidden rounded-[22px] bg-slate-50">
+          <div className="relative w-full overflow-hidden rounded-3xl bg-slate-50">
             <div className="overflow-hidden" ref={emblaRef}>
               <div className="flex">
                 {displayPhotos.map((photo, index) => (
@@ -719,7 +719,7 @@ const ReusableProductCard = ({
                 <h3 className="line-clamp-2 text-lg font-black leading-snug text-slate-950 transition group-hover:text-emerald-700">
                   <Link
                     href={productHref}
-                    className={stretchedLink("after:rounded-[26px]")}
+                    className={stretchedLink("after:rounded-3xl")}
                   >
                     {title}
                   </Link>

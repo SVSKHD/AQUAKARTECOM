@@ -356,7 +356,7 @@ const buildProcessStory = (product) => {
 
 const ProductInfo = ({ icon: Icon, title, description, className = "" }) => (
   <div
-    className={`group rounded-[1.5rem] border border-white/70 bg-white/72 p-4 shadow-[0_18px_55px_rgba(15,23,42,0.06)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_70px_rgba(15,23,42,0.1)] sm:p-5 ${className}`}
+    className={`group rounded-3xl border border-white/70 bg-white/72 p-4 shadow-[0_18px_55px_rgba(15,23,42,0.06)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_70px_rgba(15,23,42,0.1)] sm:p-5 ${className}`}
   >
     <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 transition group-hover:rotate-6 group-hover:scale-105">
       <Icon size={21} />
@@ -384,7 +384,7 @@ const StoryPanel = ({
     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     className="scroll-mt-36 py-2 sm:py-4 lg:flex lg:min-h-[78svh] lg:items-center lg:py-10"
   >
-    <div className="relative w-full overflow-hidden rounded-[1.75rem] border border-white/75 bg-white/82 p-4 shadow-[0_24px_70px_rgba(15,23,42,0.08)] backdrop-blur-2xl sm:rounded-[2rem] sm:p-7 lg:rounded-[2.5rem] lg:p-9">
+    <div className="relative w-full overflow-hidden rounded-3xl border border-white/75 bg-white/82 p-4 shadow-[0_24px_70px_rgba(15,23,42,0.08)] backdrop-blur-2xl sm:rounded-3xl sm:p-7 lg:rounded-3xl lg:p-9">
       <div className="absolute -right-16 -top-20 h-44 w-44 rounded-full bg-gradient-to-br from-cyan-200/35 to-emerald-200/25 blur-3xl" />
       <div className="relative flex items-center gap-3">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-[10px] font-black text-white sm:h-9 sm:w-9 sm:text-xs">
@@ -394,9 +394,7 @@ const StoryPanel = ({
           {eyebrow}
         </p>
       </div>
-      <Heading className="relative mt-4 text-[1.75rem] font-black leading-[1.05] tracking-[-0.035em] text-slate-950 sm:mt-6 sm:text-4xl lg:text-5xl">
-        {title}
-      </Heading>
+      <Heading className="ak-title relative mt-4 sm:mt-6">{title}</Heading>
       <div className="relative mt-5 sm:mt-7">{children}</div>
     </div>
   </motion.section>
@@ -527,7 +525,7 @@ const MobileScrollIdentity = ({ image, title, price }) => {
           animate={{ opacity: 1, x: 0, scale: 1 }}
           exit={{ opacity: 0, x: -28, scale: 0.97 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none fixed left-0 top-[34%] z-[85] w-[10.5rem] overflow-hidden rounded-r-[1.4rem] border border-l-0 border-white/15 bg-slate-950/94 p-2.5 text-white shadow-[0_20px_65px_rgba(2,6,23,0.38)] backdrop-blur-2xl lg:hidden"
+          className="pointer-events-none fixed left-0 top-[34%] z-[85] w-[10.5rem] overflow-hidden rounded-r-3xl border border-l-0 border-white/15 bg-slate-950/94 p-2.5 text-white shadow-[0_20px_65px_rgba(2,6,23,0.38)] backdrop-blur-2xl lg:hidden"
         >
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-400/20 blur-2xl" />
           <div className="relative flex items-center gap-2.5">
@@ -643,7 +641,7 @@ const ScrollProductStage = ({
     <div
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative isolate h-[66svh] min-h-[500px] max-h-[620px] touch-pan-y overflow-hidden rounded-[1.75rem] border border-white/70 bg-[radial-gradient(circle_at_50%_25%,rgba(255,255,255,1),rgba(224,242,254,0.78)_44%,rgba(209,250,229,0.72)_100%)] shadow-[0_28px_80px_rgba(15,23,42,0.14)] sm:rounded-[2.25rem] lg:h-[calc(100svh-7.5rem)] lg:max-h-none lg:min-h-[650px] lg:rounded-[3rem] lg:shadow-[0_36px_120px_rgba(15,23,42,0.15)]"
+      className="relative isolate h-[66svh] min-h-[500px] max-h-[620px] touch-pan-y overflow-hidden rounded-3xl border border-white/70 bg-[radial-gradient(circle_at_50%_25%,rgba(255,255,255,1),rgba(224,242,254,0.78)_44%,rgba(209,250,229,0.72)_100%)] shadow-[0_28px_80px_rgba(15,23,42,0.14)] sm:rounded-3xl lg:h-[calc(100svh-7.5rem)] lg:max-h-none lg:min-h-[650px] lg:rounded-3xl lg:shadow-[0_36px_120px_rgba(15,23,42,0.15)]"
     >
       <div className="absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(15,23,42,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.035)_1px,transparent_1px)] [background-size:36px_36px]" />
       <div className="absolute -left-24 top-1/3 h-64 w-64 rounded-full bg-cyan-300/25 blur-3xl" />
@@ -672,7 +670,7 @@ const ScrollProductStage = ({
           y: shouldReduceMotion ? 0 : priceY,
           scale: shouldReduceMotion ? 1 : priceScale,
         }}
-        className="absolute bottom-16 left-5 z-40 min-w-[10.5rem] overflow-hidden rounded-[1.45rem] border border-white/15 bg-[linear-gradient(145deg,#020617_0%,#0f172a_58%,#064e3b_140%)] px-4 py-4 text-white shadow-[0_24px_70px_rgba(2,6,23,0.4)] ring-1 ring-slate-950/10 sm:left-7 sm:min-w-[12rem] sm:px-5 lg:bottom-24 lg:left-8 lg:min-w-[14rem] lg:rounded-[1.8rem] lg:px-6 lg:py-5"
+        className="absolute bottom-16 left-5 z-40 min-w-[10.5rem] overflow-hidden rounded-3xl border border-white/15 bg-[linear-gradient(145deg,#020617_0%,#0f172a_58%,#064e3b_140%)] px-4 py-4 text-white shadow-[0_24px_70px_rgba(2,6,23,0.4)] ring-1 ring-slate-950/10 sm:left-7 sm:min-w-[12rem] sm:px-5 lg:bottom-24 lg:left-8 lg:min-w-[14rem] lg:rounded-3xl lg:px-6 lg:py-5"
       >
         <div className="absolute -right-7 -top-7 h-24 w-24 rounded-full bg-emerald-400/20 blur-2xl" />
         <div className="relative flex items-center justify-between gap-3">
@@ -729,7 +727,7 @@ const ScrollProductStage = ({
             transformPerspective: 1400,
             transformStyle: "preserve-3d",
           }}
-          className="relative h-full w-full before:absolute before:inset-[7%] before:-rotate-3 before:rounded-[2.4rem] before:border before:border-white/80 before:bg-white/22 before:shadow-[0_24px_60px_rgba(14,116,144,0.12)] before:backdrop-blur-sm after:absolute after:inset-[10%] after:rotate-2 after:rounded-[2.2rem] after:border after:border-cyan-100/80 after:bg-cyan-100/15"
+          className="relative h-full w-full before:absolute before:inset-[7%] before:-rotate-3 before:rounded-3xl before:border before:border-white/80 before:bg-white/22 before:shadow-[0_24px_60px_rgba(14,116,144,0.12)] before:backdrop-blur-sm after:absolute after:inset-[10%] after:rotate-2 after:rounded-3xl after:border after:border-cyan-100/80 after:bg-cyan-100/15"
         >
           <div className="absolute bottom-[8%] left-1/2 h-[12%] w-[58%] -translate-x-1/2 rounded-[50%] bg-slate-900/18 blur-2xl" />
           <AnimatePresence mode="wait">
@@ -855,7 +853,7 @@ const StickyPurchaseBar = ({
       transition={{ delay: 0.2, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="pointer-events-none fixed inset-x-0 bottom-[calc(4.8rem+env(safe-area-inset-bottom))] z-[90] px-3 sm:bottom-5 sm:px-5"
     >
-      <div className="pointer-events-auto mx-auto grid max-w-5xl grid-cols-[minmax(62px,auto)_1fr_1fr] items-center gap-2 overflow-hidden rounded-[1.35rem] border border-white/15 bg-slate-950/95 p-2 shadow-[0_24px_90px_rgba(15,23,42,0.4)] ring-1 ring-slate-950/20 backdrop-blur-2xl sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-3 sm:rounded-[1.8rem] sm:border-white/80 sm:bg-white/92 sm:p-3 sm:shadow-[0_24px_90px_rgba(15,23,42,0.28)] sm:ring-slate-900/5">
+      <div className="pointer-events-auto mx-auto grid max-w-5xl grid-cols-[minmax(62px,auto)_1fr_1fr] items-center gap-2 overflow-hidden rounded-3xl border border-white/15 bg-slate-950/95 p-2 shadow-[0_24px_90px_rgba(15,23,42,0.4)] ring-1 ring-slate-950/20 backdrop-blur-2xl sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-3 sm:rounded-3xl sm:border-white/80 sm:bg-white/92 sm:p-3 sm:shadow-[0_24px_90px_rgba(15,23,42,0.28)] sm:ring-slate-900/5">
         <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400 to-transparent" />
         <div className="flex min-w-0 items-center gap-3 px-1 sm:px-2">
           <div className="relative hidden h-14 w-14 flex-none overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-50 to-emerald-50 ring-1 ring-slate-200 sm:block">
@@ -1202,7 +1200,7 @@ function AquaProductRevamp({
                   )}
                 </div>
 
-                <div className="mt-5 rounded-[1.5rem] border border-emerald-100 bg-emerald-50/70 p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
+                <div className="mt-5 rounded-3xl border border-emerald-100 bg-emerald-50/70 p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
                   <div>
                     <p className="text-sm font-black text-slate-950">
                       Not sure this is right for your water?
@@ -1236,7 +1234,7 @@ function AquaProductRevamp({
                   </div>
                 </div>
 
-                <div className="relative mt-6 overflow-hidden rounded-[1.6rem] bg-[linear-gradient(135deg,#020617_0%,#0f172a_62%,#064e3b_145%)] p-5 text-white shadow-[0_22px_60px_rgba(15,23,42,0.2)] sm:p-6">
+                <div className="relative mt-6 overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#020617_0%,#0f172a_62%,#064e3b_145%)] p-5 text-white shadow-[0_22px_60px_rgba(15,23,42,0.2)] sm:p-6">
                   <div className="absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/20 blur-3xl" />
                   <div className="relative flex items-end justify-between gap-4">
                     <div>
@@ -1332,7 +1330,7 @@ function AquaProductRevamp({
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ delay: Math.min(index * 0.05, 0.3) }}
-                        className="min-w-0 rounded-[1.15rem] border border-slate-200/70 bg-slate-50/80 p-3 sm:rounded-[1.35rem] sm:p-4"
+                        className="min-w-0 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3 sm:rounded-3xl sm:p-4"
                       >
                         <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">
                           {spec.label}
@@ -1344,7 +1342,7 @@ function AquaProductRevamp({
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-[1.5rem] bg-slate-50 p-6 text-sm leading-7 text-slate-600">
+                  <div className="rounded-3xl bg-slate-50 p-6 text-sm leading-7 text-slate-600">
                     Detailed technical specifications will appear here as soon
                     as they are added to this product.
                   </div>
@@ -1378,7 +1376,7 @@ function AquaProductRevamp({
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, amount: 0.55 }}
                       transition={{ delay: Math.min(index * 0.08, 0.32) }}
-                      className="relative grid min-w-[84%] snap-center grid-cols-[2.75rem_1fr] gap-3 rounded-[1.35rem] border border-white/10 bg-slate-950 p-3 text-white shadow-[0_18px_45px_rgba(15,23,42,0.18)] sm:min-w-0 sm:border-slate-200/70 sm:bg-white/85 sm:text-slate-950 sm:shadow-sm"
+                      className="relative grid min-w-[84%] snap-center grid-cols-[2.75rem_1fr] gap-3 rounded-3xl border border-white/10 bg-slate-950 p-3 text-white shadow-[0_18px_45px_rgba(15,23,42,0.18)] sm:min-w-0 sm:border-slate-200/70 sm:bg-white/85 sm:text-slate-950 sm:shadow-sm"
                     >
                       <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-emerald-500 text-sm font-black text-white shadow-lg shadow-emerald-500/20">
                         {String(index + 1).padStart(2, "0")}
@@ -1403,7 +1401,7 @@ function AquaProductRevamp({
                 title="What happens after you choose it"
               >
                 {highlights.length > 0 && (
-                  <div className="mb-7 rounded-[1.5rem] bg-slate-950 p-5 text-white sm:p-6">
+                  <div className="mb-7 rounded-3xl bg-slate-950 p-5 text-white sm:p-6">
                     <div className="flex items-center gap-2 text-emerald-300">
                       <Sparkles size={18} />
                       <p className="text-xs font-black uppercase tracking-[0.18em]">
@@ -1439,7 +1437,7 @@ function AquaProductRevamp({
                   ))}
                 </div>
 
-                <div className="mt-6 grid grid-cols-3 gap-2 rounded-[1.5rem] border border-cyan-100 bg-cyan-50/80 p-3 text-center">
+                <div className="mt-6 grid grid-cols-3 gap-2 rounded-3xl border border-cyan-100 bg-cyan-50/80 p-3 text-center">
                   {[
                     { icon: Droplets, label: "Water care" },
                     { icon: Gauge, label: "Right sizing" },
@@ -1506,7 +1504,7 @@ function AquaProductRevamp({
                   <div className="flex items-stretch">
                     <Suspense
                       fallback={
-                        <div className="h-96 min-w-[280px] animate-pulse rounded-[2rem] bg-white/60" />
+                        <div className="h-96 min-w-[280px] animate-pulse rounded-3xl bg-white/60" />
                       }
                     >
                       {relatedProducts.map((item) => (

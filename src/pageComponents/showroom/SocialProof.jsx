@@ -9,7 +9,7 @@ import { relativeDay } from "./catalog";
 const Row = ({ row, children }) => {
   const body = (
     <>
-      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px] bg-[var(--aq-frame)]">
+      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-[var(--aq-frame)]">
         {row.photo ? (
           <LazyImage
             src={row.photo}
@@ -41,7 +41,7 @@ const Row = ({ row, children }) => {
   return row.href ? (
     <Link
       href={row.href}
-      className="flex items-center gap-3 rounded-[12px] p-1.5 transition-colors hover:bg-[var(--aq-frame)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--aq-teal)]"
+      className="flex items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-[var(--aq-frame)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--aq-teal)]"
     >
       {body}
     </Link>
@@ -53,7 +53,7 @@ const Row = ({ row, children }) => {
 const placeholder = (count) =>
   Array.from({ length: count }).map((_, index) => (
     <div key={index} className="flex items-center gap-3 p-1.5">
-      <span className="aqua-shimmer-block h-12 w-12 rounded-[10px]" />
+      <span className="aqua-shimmer-block h-12 w-12 rounded-xl" />
       <span className="flex-1 space-y-1.5">
         <span className="aqua-shimmer-block block h-3 w-3/4 rounded" />
         <span className="aqua-shimmer-block block h-3 w-1/2 rounded" />
@@ -66,7 +66,7 @@ export const MostChosen = ({ status, rows, days, limit = 4 }) => {
   return (
     <section
       aria-labelledby="aq-most-chosen"
-      className="min-w-0 rounded-[18px] bg-[var(--aq-paper)] p-3 sm:p-4"
+      className="min-w-0 rounded-2xl bg-[var(--aq-paper)] p-3 sm:p-4"
     >
       <h2
         id="aq-most-chosen"

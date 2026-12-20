@@ -5,6 +5,7 @@ import {
   Roboto_Mono,
 } from "next/font/google";
 import type { ReactNode } from "react";
+import "@/styles/tokens.css";
 import "@/pageComponents/aqua/aqua.css";
 
 // Root layout for App Router routes only (/ — the Aqua home — and

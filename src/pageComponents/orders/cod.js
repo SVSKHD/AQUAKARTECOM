@@ -76,18 +76,18 @@ const AquaOrderTimeline = ({ order }) => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-2 rounded-2xl bg-indigo-50/70 p-4 text-sm text-indigo-900 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 rounded-2xl bg-emerald-50/70 p-4 text-sm text-emerald-900 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Truck className="h-5 w-5" aria-hidden="true" />
           <div>
             <p className="font-semibold">Current status: {order.orderStatus}</p>
-            <p className="text-xs text-indigo-700">
+            <p className="text-xs text-emerald-700">
               Last updated{" "}
               {dayjs(order.updatedAt).format("DD MMM YYYY, hh:mm A")}
             </p>
           </div>
         </div>
-        <button className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-medium text-indigo-600 transition hover:border-indigo-300 hover:bg-indigo-50">
+        <button className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-medium text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-50">
           Track package
         </button>
       </div>
@@ -107,7 +107,7 @@ const AquaOrderTimeline = ({ order }) => {
               <li key={step.name} className="relative flex gap-4">
                 <span
                   className={`relative inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-white shadow ${
-                    isCompleted ? "bg-indigo-600" : "bg-gray-300 text-gray-500"
+                    isCompleted ? "bg-emerald-600" : "bg-gray-300 text-gray-500"
                   }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -120,7 +120,7 @@ const AquaOrderTimeline = ({ order }) => {
                   </p>
                   <p className="text-xs text-gray-500">{step.description}</p>
                   {isCurrent && order.estimatedDelivery && (
-                    <p className="text-xs font-medium text-indigo-600">
+                    <p className="text-xs font-medium text-emerald-700">
                       Estimated delivery{" "}
                       {dayjs(order.estimatedDelivery).format("DD MMM YYYY")}
                     </p>
@@ -253,9 +253,9 @@ const AquaCodOrderPageComponent = () => {
   return (
     <AquaLayout>
       {loading ? (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-indigo-100 px-6 py-12">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-lg ring-1 ring-indigo-100">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-emerald-100 px-6 py-12">
+          <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-lg ring-1 ring-emerald-100">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
               <Clock className="h-6 w-6" aria-hidden="true" />
             </div>
             <h2 className="mt-4 text-lg font-semibold text-gray-900">
@@ -266,7 +266,7 @@ const AquaCodOrderPageComponent = () => {
               seconds.
             </p>
             <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-gray-100">
-              <div className="h-full w-1/3 animate-[loading_1.5s_infinite] rounded-full bg-indigo-500"></div>
+              <div className="h-full w-1/3 animate-[loading_1.5s_infinite] rounded-full bg-emerald-500"></div>
             </div>
           </div>
         </div>
@@ -274,7 +274,7 @@ const AquaCodOrderPageComponent = () => {
         <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-24 pt-8 sm:gap-10 sm:px-6 sm:pt-12 lg:px-8">
           <div className="flex flex-col gap-4 glass-card rounded-3xl p-5 sm:p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm font-medium text-indigo-600">
+              <p className="text-sm font-medium text-emerald-700">
                 Order confirmed
               </p>
               <h1 className="mt-2 text-xl sm:text-3xl font-semibold tracking-tight text-gray-900 break-all">
@@ -291,8 +291,8 @@ const AquaCodOrderPageComponent = () => {
                 disabled={!isPdfReady || isGeneratingInvoice}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
                   isPdfReady && !isGeneratingInvoice
-                    ? "border-indigo-200 bg-white text-indigo-600 hover:border-indigo-300 hover:bg-indigo-50"
-                    : "cursor-not-allowed border-indigo-100 bg-indigo-50 text-indigo-300"
+                    ? "border-emerald-200 bg-white text-emerald-700 hover:border-emerald-300 hover:bg-emerald-50"
+                    : "cursor-not-allowed border-emerald-100 bg-emerald-50 text-emerald-300"
                 }`}
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
@@ -302,7 +302,7 @@ const AquaCodOrderPageComponent = () => {
               </button>
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500"
               >
                 Continue shopping
               </Link>
@@ -336,18 +336,18 @@ const AquaCodOrderPageComponent = () => {
                     <div className="w-full rounded-2xl bg-gray-50 p-4 text-sm text-gray-600 sm:w-64">
                       <p className="font-semibold text-gray-900">Delivery to</p>
                       <p className="mt-2 flex items-center gap-2 text-xs">
-                        <MapPin className="h-4 w-4 text-indigo-500" />
+                        <MapPin className="h-4 w-4 text-emerald-500" />
                         {order.shippingAddress.street},{" "}
                         {order.shippingAddress.city},{" "}
                         {order.shippingAddress.state}{" "}
                         {order.shippingAddress.postalCode}
                       </p>
                       <p className="mt-2 flex items-center gap-2 text-xs">
-                        <Phone className="h-4 w-4 text-indigo-500" />
+                        <Phone className="h-4 w-4 text-emerald-500" />
                         {order.phone || "N/A"}
                       </p>
                       <p className="mt-2 flex items-center gap-2 text-xs">
-                        <Mail className="h-4 w-4 text-indigo-500" />
+                        <Mail className="h-4 w-4 text-emerald-500" />
                         {order.email || "N/A"}
                       </p>
                     </div>
@@ -384,21 +384,21 @@ const AquaCodOrderPageComponent = () => {
                   </div>
                   <div className="flex items-center justify-between">
                     <dt>Payment method</dt>
-                    <dd className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-600">
+                    <dd className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
                       <IndianRupee className="h-3.5 w-3.5" aria-hidden="true" />
                       Cash On Delivery
                     </dd>
                   </div>
                   <div className="flex items-center justify-between border-t border-gray-200 pt-3 text-base font-semibold text-gray-900">
                     <dt>Total to pay</dt>
-                    <dd className="text-lg text-indigo-600">
+                    <dd className="text-lg text-emerald-700">
                       {formatCurrencyINR(payableTotal)}
                     </dd>
                   </div>
                 </dl>
               </div>
 
-              <div className="glass-card rounded-3xl bg-indigo-50/40 p-5 sm:p-6 text-sm text-indigo-900">
+              <div className="glass-card rounded-3xl bg-emerald-50/40 p-5 sm:p-6 text-sm text-emerald-900">
                 <h3 className="text-base font-semibold">Need help?</h3>
                 <p className="mt-2">
                   Reach our support team at
@@ -424,7 +424,7 @@ const AquaCodOrderPageComponent = () => {
             </p>
             <Link
               href="/dashboard/orders"
-              className="mt-4 inline-flex items-center justify-center rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+              className="mt-4 inline-flex items-center justify-center rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500"
             >
               View my orders
             </Link>

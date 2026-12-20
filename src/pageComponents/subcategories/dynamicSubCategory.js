@@ -137,14 +137,12 @@ const AquaDynamicSubCategoryComponent = ({
         ) : (
           <div className="space-y-16">
             <section className="grid gap-8 lg:grid-cols-2">
-              <div className="flex flex-col justify-center rounded-[2rem] border border-white/60 bg-white/60 p-8 shadow-xl backdrop-blur-xl lg:p-12 order-2 lg:order-1">
-                <div className="mb-6 inline-flex self-start rounded-full bg-indigo-100/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700 border border-indigo-200/50">
+              <div className="flex flex-col justify-center rounded-3xl border border-white/60 bg-white/60 p-8 shadow-xl backdrop-blur-xl lg:p-12 order-2 lg:order-1">
+                <div className="mb-6 inline-flex self-start rounded-full bg-emerald-100/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700 border border-emerald-200/50">
                   <FunnelIcon className="mr-1.5 h-3.5 w-3.5 inline-block" />{" "}
                   Sub-Category
                 </div>
-                <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl mb-6">
-                  {category?.title}
-                </h1>
+                <h1 className="ak-title mb-6">{category?.title}</h1>
                 <p className="text-lg leading-relaxed text-slate-600 mb-8">
                   {category?.description ||
                     "Curated products refined for your specific requirements."}
@@ -163,7 +161,7 @@ const AquaDynamicSubCategoryComponent = ({
                 </div>
               </div>
 
-              <div className="relative min-h-[300px] overflow-hidden rounded-[2rem] border border-white/40 shadow-2xl group order-1 lg:order-2">
+              <div className="relative min-h-[300px] overflow-hidden rounded-3xl border border-white/40 shadow-2xl group order-1 lg:order-2">
                 {category?.photos?.[0]?.secure_url ? (
                   <AquaImage
                     src={category.photos[0].secure_url}
@@ -173,11 +171,11 @@ const AquaDynamicSubCategoryComponent = ({
                     height={600}
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-indigo-50/50">
-                    <SparklesIcon className="h-16 w-16 text-indigo-200" />
+                  <div className="flex h-full w-full items-center justify-center bg-emerald-50/50">
+                    <SparklesIcon className="h-16 w-16 text-emerald-200" />
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-indigo-900/20 to-transparent mix-blend-overlay" />
+                <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/20 to-transparent mix-blend-overlay" />
               </div>
             </section>
 
@@ -223,7 +221,7 @@ const AquaDynamicSubCategoryComponent = ({
                   ))}
                 </Swiper>
               ) : (
-                <div className="rounded-[2rem] border-2 border-dashed border-slate-300 bg-white/30 p-16 text-center">
+                <div className="rounded-3xl border-2 border-dashed border-slate-300 bg-white/30 p-16 text-center">
                   <ShoppingCartIcon className="mx-auto h-16 w-16 text-slate-300 mb-6" />
                   <h3 className="text-xl font-bold text-slate-900">
                     Collection Empty
@@ -234,7 +232,7 @@ const AquaDynamicSubCategoryComponent = ({
                   </p>
                   <Link
                     href="/shop"
-                    className="mt-8 inline-block rounded-full bg-indigo-600 px-8 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 hover:bg-indigo-500 transition-all hover:scale-105"
+                    className="mt-8 inline-block rounded-full bg-emerald-600 px-8 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/30 hover:bg-emerald-500 transition-all hover:scale-105"
                   >
                     Continue Shopping
                   </Link>

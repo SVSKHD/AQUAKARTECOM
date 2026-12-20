@@ -65,7 +65,7 @@ const ASK_AQUA = [
 const AskAquaTile = ({ onAsk, available }) => (
   <section
     aria-labelledby="aq-ask-title"
-    className="flex h-full flex-col justify-between rounded-[18px] bg-[var(--aq-navy)] p-5 text-white"
+    className="flex h-full flex-col justify-between rounded-2xl bg-[var(--aq-navy)] p-5 text-white"
   >
     <div>
       <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10">
@@ -89,7 +89,7 @@ const AskAquaTile = ({ onAsk, available }) => (
           type="button"
           disabled={!available}
           onClick={() => onAsk(question)}
-          className="rounded-[12px] bg-white/[0.07] px-3 py-2.5 text-left text-[13px] leading-snug text-white transition-colors hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50"
+          className="rounded-xl bg-white/[0.07] px-3 py-2.5 text-left text-[13px] leading-snug text-white transition-colors hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50"
         >
           {question}
         </button>
@@ -377,11 +377,11 @@ const ShowroomPage = ({
       <MotionConfig reducedMotion="user">
         <div
           data-aqua-preserve-surface
-          className={`aq-showroom relative min-h-screen overflow-x-clip px-3 pt-2 sm:px-5 lg:px-8 ${
+          className={`aq-showroom relative min-h-screen overflow-x-clip px-4 pt-2 sm:px-6 lg:px-8 ${
             actions.compareList.length ? "pb-44 sm:pb-32" : "pb-28 sm:pb-16"
           }`}
         >
-          <div className="mx-auto max-w-[1360px]">
+          <div className="mx-auto max-w-[76rem]">
             {/* Introduction and social proof: one row on desktop, stacked on phones. */}
             <motion.header
               initial={{ opacity: 0, y: 10 }}
@@ -393,7 +393,7 @@ const ShowroomPage = ({
                 <p className="text-[13px] font-medium text-[var(--aq-teal-ink)]">
                   Aquakart showroom · Hyderabad
                 </p>
-                <h1 className="mt-2 font-[family-name:var(--font-bricolage)] text-[32px] font-semibold leading-[1.05] tracking-[-0.035em] text-[var(--aq-navy)] sm:text-[44px]">
+                <h1 className="ak-title mt-2">
                   Water softeners, purifiers and filters, chosen for your home
                 </h1>
                 <p className="mt-3 max-w-xl text-[15px] leading-6 text-[var(--aq-ink-2)]">
@@ -416,8 +416,8 @@ const ShowroomPage = ({
             <CouponStrip className="mb-5" />
 
             {/* Find: collections, search, sort, layout, filters. */}
-            <div className="aq-toolbar sticky top-[76px] z-30 -mx-3 mb-4 bg-[var(--aq-ivory)] px-3 py-2 shadow-[0_1px_0_var(--aq-line)] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-[var(--aq-ivory)] sm:top-[92px] sm:-mx-5 sm:px-5 lg:-mx-8 lg:px-8">
-              <div className="mx-auto flex max-w-[1360px] items-center gap-2">
+            <div className="aq-toolbar sticky top-[76px] z-30 -mx-4 mb-4 bg-[var(--aq-ivory)] px-4 py-2 shadow-[0_1px_0_var(--aq-line)] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-[var(--aq-ivory)] sm:top-[92px] sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+              <div className="mx-auto flex max-w-[76rem] items-center gap-2">
                 <div
                   className={`min-w-0 flex-1 ${searchOpen ? "hidden md:block" : ""}`}
                 >
@@ -642,14 +642,14 @@ const ShowroomPage = ({
               <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 xl:grid-cols-4">
                 {Array.from({ length: 8 }).map((_, index) => (
                   <div key={index}>
-                    <div className="aqua-shimmer-block aspect-[4/5] rounded-[14px]" />
+                    <div className="aqua-shimmer-block aspect-[4/5] rounded-2xl" />
                     <div className="aqua-shimmer-block mt-3 h-3 w-1/2 rounded" />
                     <div className="aqua-shimmer-block mt-2 h-4 w-4/5 rounded" />
                   </div>
                 ))}
               </div>
             ) : error ? (
-              <div className="flex min-h-[40vh] flex-col items-center justify-center rounded-[18px] bg-[var(--aq-paper)] p-8 text-center">
+              <div className="flex min-h-[40vh] flex-col items-center justify-center rounded-2xl bg-[var(--aq-paper)] p-8 text-center">
                 <h2 className="font-[family-name:var(--font-bricolage)] text-[22px] font-semibold">
                   The showroom needs a moment
                 </h2>
@@ -726,7 +726,7 @@ const ShowroomPage = ({
                 </motion.ul>
               </AnimatePresence>
             ) : (
-              <div className="flex min-h-[36vh] flex-col items-center justify-center rounded-[18px] bg-[var(--aq-paper)] p-8 text-center">
+              <div className="flex min-h-[36vh] flex-col items-center justify-center rounded-2xl bg-[var(--aq-paper)] p-8 text-center">
                 <h3 className="font-[family-name:var(--font-bricolage)] text-[20px] font-semibold">
                   Nothing matches yet
                 </h3>

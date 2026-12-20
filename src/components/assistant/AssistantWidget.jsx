@@ -787,13 +787,13 @@ const AssistantWidget = ({ pathname = "" }) => {
             animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
             exit={panelHidden}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className={`fixed inset-x-2 bottom-[calc(env(safe-area-inset-bottom)+8px)] top-[calc(env(safe-area-inset-top)+8px)] z-[95] flex flex-col overflow-hidden rounded-[1.5rem] border border-white/80 bg-[linear-gradient(180deg,#f3fbf8_0%,#f8fafc_55%,#eef4ff_100%)] shadow-[0_24px_70px_rgba(15,23,42,0.3)] ring-1 ring-slate-900/5 print:hidden ${
+            className={`fixed inset-x-2 bottom-[calc(env(safe-area-inset-bottom)+8px)] top-[calc(env(safe-area-inset-top)+8px)] z-[95] flex flex-col overflow-hidden rounded-3xl border border-white/80 bg-[linear-gradient(180deg,#f3fbf8_0%,#f8fafc_55%,#eef4ff_100%)] shadow-[0_24px_70px_rgba(15,23,42,0.3)] ring-1 ring-slate-900/5 print:hidden ${
               // Floating, never edge to edge: a card inset from the
               // window (the page shows around it), full height for a page
               // with context like an invoice.
               drawer
-                ? "sm:inset-auto sm:bottom-4 sm:right-4 sm:top-4 sm:w-[440px] sm:rounded-[1.75rem] sm:border sm:border-white/80 sm:shadow-[0_30px_90px_rgba(15,23,42,0.28)] sm:ring-1 sm:ring-slate-900/5"
-                : "sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(640px,calc(100dvh-3rem))] sm:w-[400px] sm:rounded-[1.75rem] sm:border sm:border-white/80 sm:shadow-[0_30px_90px_rgba(15,23,42,0.28)] sm:ring-1 sm:ring-slate-900/5"
+                ? "sm:inset-auto sm:bottom-4 sm:right-4 sm:top-4 sm:w-[440px] sm:rounded-3xl sm:border sm:border-white/80 sm:shadow-[0_30px_90px_rgba(15,23,42,0.28)] sm:ring-1 sm:ring-slate-900/5"
+                : "sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(640px,calc(100dvh-3rem))] sm:w-[400px] sm:rounded-3xl sm:border sm:border-white/80 sm:shadow-[0_30px_90px_rgba(15,23,42,0.28)] sm:ring-1 sm:ring-slate-900/5"
             }`}
           >
             {/* header */}
@@ -1104,7 +1104,7 @@ const AssistantWidget = ({ pathname = "" }) => {
                   )}
                 </div>
               )}
-              <div className="flex items-end gap-2 rounded-[1.35rem] border border-slate-200 bg-white p-1.5 pl-3.5 shadow-sm transition focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-400/15">
+              <div className="flex items-end gap-2 rounded-3xl border border-slate-200 bg-white p-1.5 pl-3.5 shadow-sm transition focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-400/15">
                 <label htmlFor={`${panelId}-input`} className="sr-only">
                   Message the AquaKart assistant
                 </label>

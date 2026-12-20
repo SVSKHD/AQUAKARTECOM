@@ -32,8 +32,8 @@ import {
 const STATUS_TONES = {
   delivered: "bg-emerald-100 text-emerald-700 ring-emerald-200",
   completed: "bg-emerald-100 text-emerald-700 ring-emerald-200",
-  processing: "bg-indigo-100 text-indigo-700 ring-indigo-200",
-  packed: "bg-indigo-100 text-indigo-700 ring-indigo-200",
+  processing: "bg-emerald-100 text-emerald-700 ring-emerald-200",
+  packed: "bg-emerald-100 text-emerald-700 ring-emerald-200",
   shipped: "bg-sky-100 text-sky-700 ring-sky-200",
   dispatched: "bg-sky-100 text-sky-700 ring-sky-200",
   pending: "bg-amber-100 text-amber-700 ring-amber-200",
@@ -448,7 +448,7 @@ const AquaOrdersPageComponent = () => {
       label: "Online payments",
       value: resolvedOnlineOrders.length,
       icon: Wallet,
-      tone: "bg-indigo-100 text-indigo-700",
+      tone: "bg-emerald-100 text-emerald-700",
     },
     {
       label: "Payment pending",
@@ -479,7 +479,7 @@ const AquaOrdersPageComponent = () => {
   return (
     <AquaUserDashbordLayout>
       <div className="space-y-8">
-        <section className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-gradient-to-br from-white via-emerald-50/80 to-white p-5 shadow-sm sm:p-6">
+        <section className="relative overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-br from-white via-emerald-50/80 to-white p-5 shadow-sm sm:p-6">
           <div className="absolute -right-12 -top-14 h-40 w-40 rounded-full bg-emerald-200/30 blur-3xl" />
           <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl">
@@ -487,7 +487,7 @@ const AquaOrdersPageComponent = () => {
                 <PackageCheck className="h-3.5 w-3.5" />
                 Order centre
               </span>
-              <h1 className="mt-4 text-2xl font-bold text-slate-950 sm:text-3xl">
+              <h1 className="ak-title mt-4">
                 Your orders, invoices & tracking
               </h1>
               <p className="mt-2 text-sm leading-6 text-slate-500">
@@ -518,7 +518,7 @@ const AquaOrdersPageComponent = () => {
         </section>
 
         {serviceReminders.length > 0 && (
-          <section className="rounded-[1.75rem] border border-emerald-100 bg-emerald-50/60 p-5 sm:p-6">
+          <section className="rounded-3xl border border-emerald-100 bg-emerald-50/60 p-5 sm:p-6">
             <div className="flex items-start gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white">
                 <CalendarClock className="h-5 w-5" />
@@ -606,7 +606,7 @@ const AquaOrdersPageComponent = () => {
             {Array.from({ length: 4 }).map((_, index) => (
               <div
                 key={index}
-                className="h-72 animate-pulse rounded-[1.75rem] border border-slate-100 bg-white/60"
+                className="h-72 animate-pulse rounded-3xl border border-slate-100 bg-white/60"
               />
             ))}
           </div>
@@ -698,7 +698,7 @@ const AquaOrdersPageComponent = () => {
                     return (
                       <article
                         key={orderKey}
-                        className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-sm ring-1 ring-white/80 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl"
+                        className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm ring-1 ring-white/80 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl"
                       >
                         <header className="bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-5 text-white">
                           <div className="flex items-start justify-between gap-4">
@@ -894,7 +894,7 @@ const AquaOrdersPageComponent = () => {
 
       {trackingOrder ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 px-4 pb-6 pt-10 backdrop-blur-sm sm:items-center">
-          <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] bg-white shadow-2xl">
+          <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl">
             <button
               type="button"
               onClick={() => setTrackingOrder(null)}

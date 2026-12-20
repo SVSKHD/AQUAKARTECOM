@@ -87,7 +87,7 @@ const AquaRelatedProductCard = ({ product }) => {
   };
 
   return (
-    <article className="group flex h-full min-h-[30rem] w-full flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-none transition-colors hover:border-emerald-300 focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-300 focus-within:ring-offset-2">
+    <article className="group flex h-full min-h-[30rem] w-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-none transition-colors hover:border-emerald-300 focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-300 focus-within:ring-offset-2">
       <div className="relative aspect-[4/3] overflow-hidden bg-[radial-gradient(circle_at_50%_35%,#ffffff_0%,#ecfeff_48%,#d1fae5_100%)]">
         {/* Embla Carousel */}
         <div className="h-full overflow-hidden" ref={emblaRef}>

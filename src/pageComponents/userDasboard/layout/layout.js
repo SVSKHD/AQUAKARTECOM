@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { LockKeyhole } from "lucide-react";
 import AquaCartAddressDialog from "@/components/common/commonDialogs/cartAddress";
 import AquaUserAuthDialog from "@/components/common/commonDialogs/authDialog";
+import AquaLayout from "@/components/Layout/Layout";
 import { useAuth } from "@/context/AuthContext";
 import useDialog from "@/utils/dialog";
 import { DashboardMobileNav, DashboardSidebar } from "./header";
@@ -95,10 +96,20 @@ const AquaUserDashbordLayout = ({ children, title, subtitle, actions }) => {
     fav: ensureArray(favData).length,
   };
 
-  let content;
-  if (!rehydrated) content = <ContentSkeleton />;
-  else if (!user) content = <SignInPrompt onSignIn={openAuthDialog} />;
-  else content = children;
+  // Signed out there is no account sidebar to navigate with, so the prompt
+  // sits in the storefront shell (header, bottom nav, footer) like every
+  // other page instead of on a bare screen with no way back.
+  if (rehydrated && !user) {
+    return (
+      <AquaLayout>
+        <div className="ak-container pb-16">
+          <SignInPrompt onSignIn={openAuthDialog} />
+        </div>
+      </AquaLayout>
+    );
+  }
+
+  const content = !rehydrated ? <ContentSkeleton /> : children;
 
   return (
     <div data-dashboard-shell className="min-h-screen bg-slate-50">

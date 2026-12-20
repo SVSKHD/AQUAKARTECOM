@@ -111,7 +111,7 @@ const AquaDynamicCategoryComponent = ({
     <AquaLayout categoryData={seo} productListData={related}>
       <div className="fixed inset-0 bg-slate-50 z-[-1]">
         <div className="absolute top-[-10%] right-[-5%] w-[40%] h-[40%] rounded-full bg-emerald-300/20 blur-[100px]" />
-        <div className="absolute bottom-[10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-indigo-300/20 blur-[100px]" />
+        <div className="absolute bottom-[10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-emerald-300/20 blur-[100px]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 lg:px-8">
@@ -135,14 +135,12 @@ const AquaDynamicCategoryComponent = ({
         ) : (
           <div className="space-y-16">
             <section className="grid gap-8 lg:grid-cols-2">
-              <div className="flex flex-col justify-center rounded-[2rem] border border-white/60 bg-white/60 p-8 shadow-xl backdrop-blur-xl lg:p-12">
+              <div className="flex flex-col justify-center rounded-3xl border border-white/60 bg-white/60 p-8 shadow-xl backdrop-blur-xl lg:p-12">
                 <div className="mb-6 inline-flex self-start rounded-full bg-emerald-100/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700 border border-emerald-200/50">
                   <SparklesIcon className="mr-1.5 h-3.5 w-3.5 inline-block" />{" "}
                   Collection
                 </div>
-                <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl mb-6">
-                  {category?.title}
-                </h1>
+                <h1 className="ak-title mb-6">{category?.title}</h1>
                 <p className="text-lg leading-relaxed text-slate-600 mb-8">
                   {category?.description ||
                     "Explore our premium selection specifically curated for your needs."}
@@ -167,7 +165,7 @@ const AquaDynamicCategoryComponent = ({
                 </div>
               </div>
 
-              <div className="relative min-h-[300px] overflow-hidden rounded-[2rem] border border-white/40 shadow-2xl group">
+              <div className="relative min-h-[300px] overflow-hidden rounded-3xl border border-white/40 shadow-2xl group">
                 {category?.photos?.[0]?.secure_url ? (
                   <AquaImage
                     src={category.photos[0].secure_url}
@@ -229,7 +227,7 @@ const AquaDynamicCategoryComponent = ({
                   ))}
                 </Swiper>
               ) : (
-                <div className="rounded-[2rem] border-2 border-dashed border-slate-300 bg-white/30 p-12 text-center">
+                <div className="rounded-3xl border-2 border-dashed border-slate-300 bg-white/30 p-12 text-center">
                   <ShoppingBagIcon className="mx-auto h-12 w-12 text-slate-300 mb-4" />
                   <h3 className="text-lg font-medium text-slate-900">
                     No products found
