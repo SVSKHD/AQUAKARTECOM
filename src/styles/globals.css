@@ -915,3 +915,77 @@ body:has([data-invoice-mobile-bar]) .aq-assist-fab {
     opacity: 0.8;
   }
 }
+
+/* ── Overlay sheets (components/reusables/AquaSheet.jsx) ─────────────────
+   svh = the viewport with browser toolbars shown: it doesn't change while a
+   sheet is open, unlike dvh, so the panel never resizes mid-animation on iOS.
+   vh lines are the fallback for browsers without svh. */
+.aqua-sheet-bottom {
+  max-height: calc(100vh - 0.75rem);
+  max-height: calc(100svh - 0.75rem - env(safe-area-inset-top));
+}
+.aqua-sheet-center {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100svh - 2rem);
+}
+.aqua-sheet-side {
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100svh - 1.5rem);
+}
+
+/* Shop showroom (/shop): ivory, deep navy, Aquakart teal and a
+   champagne-gold accent. Gold is decorative (stars, rules); text that needs
+   contrast uses --aq-gold-ink (4.8:1 on ivory). */
+.aq-showroom {
+  --aq-ivory: #f7f4ee;
+  --aq-paper: #fbfaf7;
+  --aq-frame: #efeae1;
+  --aq-line: rgba(14, 27, 46, 0.09);
+  --aq-navy: #0e1b2e;
+  --aq-ink-2: #4b5567;
+  --aq-ink-3: #6b7384;
+  --aq-teal: #0f766e;
+  --aq-teal-ink: #0b5f58;
+  --aq-teal-soft: #e2f0ec;
+  --aq-gold: #c4a46a;
+  --aq-gold-ink: #85662f;
+  background: var(--aq-ivory);
+  color: var(--aq-navy);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+/* Sheets render in a portal outside .aq-showroom; give them the same tokens. */
+[data-aqua-sheet] {
+  --aq-ivory: #f7f4ee;
+  --aq-paper: #fbfaf7;
+  --aq-frame: #efeae1;
+  --aq-line: rgba(14, 27, 46, 0.09);
+  --aq-navy: #0e1b2e;
+  --aq-ink-2: #4b5567;
+  --aq-ink-3: #6b7384;
+  --aq-teal: #0f766e;
+  --aq-teal-ink: #0b5f58;
+  --aq-teal-soft: #e2f0ec;
+  --aq-gold: #c4a46a;
+  --aq-gold-ink: #85662f;
+}
+.aq-toolbar {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-aqua-header="hidden"] .aq-toolbar {
+  transform: translateY(-64px);
+}
+@media (min-width: 640px) {
+  html[data-aqua-header="hidden"] .aq-toolbar {
+    transform: translateY(-78px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aq-toolbar {
+    transition: none;
+  }
+}
+/* The showroom offers Ask Aqua from its toolbar, grid and quick view, so the
+   floating launcher (which would sit over product buttons) is tucked away. */
+html[data-aqua-launcher="page"] .aq-assist-fab {
+  display: none;
+}
