@@ -17,13 +17,15 @@ import {
   X,
 } from "lucide-react";
 import AquaLayout from "@/components/Layout/Layout";
-import AquaReuseDrawer from "@/components/reusables/drawer";
 import { AquaSkeletonGrid } from "@/components/loaders/AquaCardSkeleton";
 import ProductServiceOperations from "@/services/products";
 import { getProductReviewStats } from "@/utils/reviewStats";
 import ProductGrid from "./productGrid";
 import ShopFiltersPanel from "./shopFilter";
-import RecentlyBought from "@/components/demand/RecentlyBought";
+import { useDemandFeed } from "@/components/demand/useDemandFeed";
+import MostPurchasedPanel from "./MostPurchasedPanel";
+import { FilterDock, FilterSheet } from "./FilterSheet";
+import { latestInvoiceRows, mostPurchasedRows } from "./mostPurchased";
 import { CategoryRail, CouponStrip, QuickFilters } from "./shopQuickFilters";
 
 const defaultFilters = {
@@ -428,25 +430,32 @@ const AquaShopPageComponent = ({
   const schemaProducts = initialProducts.length ? initialProducts : products;
   const priceValue = filters.price ?? derivedMeta.priceRange.max;
 
-  const drawerFooter = (
-    <div className="grid grid-cols-[0.75fr_1.25fr] gap-2.5">
-      <button
-        type="button"
-        onClick={clearAllFilters}
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white text-xs font-black text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
-      >
-        <RotateCcw size={15} /> Reset
-      </button>
-      <button
-        type="button"
-        onClick={() => setShowFilters(false)}
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-slate-950 bg-slate-950 px-4 text-xs font-black text-white transition hover:border-emerald-700 hover:bg-emerald-700"
-      >
-        View {filteredAndSortedProducts.length} products{" "}
-        <ArrowRight size={15} />
-      </button>
-    </div>
+  // Most purchased: the public demand feed (orders and latest invoice date per
+  // product), joined to the catalogue for photo, price and link.
+  const PURCHASE_DAYS = 90;
+  const demand = useDemandFeed({ limit: 20, days: PURCHASE_DAYS });
+  const purchaseRows = useMemo(
+    () => mostPurchasedRows(demand.result?.feed, products),
+    [demand.result, products],
   );
+  const invoiceRows = useMemo(
+    () => latestInvoiceRows(demand.result?.feed, products),
+    [demand.result, products],
+  );
+  // "x days ago" needs the clock. The feed only loads after mount, so reading
+  // it when the feed arrives keeps server and client HTML identical.
+  const now = useMemo(
+    // eslint-disable-next-line react-hooks/purity -- client-only, see above
+    () => (demand.result ? Date.now() : null),
+    [demand.result],
+  );
+  const purchasePanelProps = {
+    status: demand.status,
+    days: demand.result?.feed?.days || PURCHASE_DAYS,
+    rows: purchaseRows,
+    invoices: invoiceRows,
+    now,
+  };
 
   return (
     <AquaLayout path="shop" productListData={schemaProducts} allowPageSticky>
@@ -504,12 +513,9 @@ const AquaShopPageComponent = ({
         ) : (
           <div
             data-aqua-preserve-surface
-            className="relative min-h-screen overflow-x-clip px-3 pb-16 pt-0 sm:px-5 sm:pt-1 lg:h-[calc(100dvh-96px)] lg:min-h-[640px] lg:overflow-hidden lg:px-7 lg:pb-0"
+            className="relative min-h-screen overflow-x-clip px-3 pb-32 pt-0 sm:px-5 sm:pt-1 lg:px-7"
           >
-            {/* Desktop is an app-style workspace: header and controls hold still,
-              filters scroll in their own column and the results column owns the
-              only long scroll. Phones and tablets keep normal page scrolling. */}
-            <div className="relative mx-auto flex max-w-[1480px] flex-col lg:h-full">
+            <div className="relative mx-auto max-w-[1480px]">
               <header className="mb-4 mt-3 flex shrink-0 flex-col gap-4 rounded-[1.75rem] border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-sky-50 px-5 py-5 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-4">
                 <div className="min-w-0 max-w-3xl">
                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700">
@@ -532,65 +538,16 @@ const AquaShopPageComponent = ({
                 </a>
               </header>
 
-              <section
-                id="shop-products"
-                className="scroll-mt-28 lg:min-h-0 lg:flex-1"
-              >
-                <div className="grid items-start gap-6 lg:h-full lg:grid-cols-[280px_minmax(0,1fr)] lg:items-stretch xl:grid-cols-[310px_minmax(0,1fr)]">
-                  <aside className="hidden lg:block lg:min-h-0">
-                    <div className="h-full overflow-y-auto overscroll-contain rounded-[1.75rem] border border-slate-200 bg-white p-4">
-                      <div className="mb-4 flex items-center justify-between border-b border-slate-200/70 pb-4">
-                        <div>
-                          <span className="text-[9px] font-black uppercase tracking-[0.18em] text-emerald-700">
-                            Refine products
-                          </span>
-                          <h2 className="mt-1 text-xl font-black tracking-[-0.05em] text-slate-950">
-                            Filters
-                          </h2>
-                        </div>
-                        {activeFilterChips.length ? (
-                          <button
-                            type="button"
-                            onClick={clearAllFilters}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-slate-100 px-3 text-[10px] font-black text-slate-600 transition hover:bg-rose-50 hover:text-rose-600"
-                          >
-                            <RotateCcw size={12} /> Reset
-                          </button>
-                        ) : null}
-                      </div>
-                      <ShopFiltersPanel
-                        filters={filters}
-                        onFilterChange={handleFilterChange}
-                        categoryOptions={derivedMeta.categories}
-                        subcategoryOptions={derivedMeta.subcategories}
-                        brandOptions={derivedMeta.brands}
-                        priceRange={{
-                          min: derivedMeta.priceRange.min,
-                          max: derivedMeta.priceRange.max,
-                          value: priceValue,
-                        }}
-                      />
-                    </div>
+              <section id="shop-products" className="scroll-mt-28">
+                <div className="grid items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[330px_minmax(0,1fr)]">
+                  <aside className="hidden lg:sticky lg:top-[92px] lg:block lg:max-h-[calc(100dvh-108px)] lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:thin]">
+                    <MostPurchasedPanel {...purchasePanelProps} />
                   </aside>
 
-                  <div className="min-w-0 lg:flex lg:min-h-0 lg:flex-col">
-                    {/* 1. Find: search, sort and layout. Sticks on phones. */}
-                    <div className="sticky top-[76px] z-30 mb-3 shrink-0 rounded-[1.65rem] border border-slate-200 bg-white p-2.5 sm:top-[92px] sm:p-3 lg:static">
+                  <div className="min-w-0">
+                    {/* 1. Find: search, sort and layout. Stays in reach while scrolling. */}
+                    <div className="sticky top-[76px] z-30 mb-3 shrink-0 rounded-[1.65rem] border border-slate-200 bg-white p-2.5 sm:top-[92px] sm:p-3">
                       <div className="flex items-center gap-2.5">
-                        <button
-                          type="button"
-                          onClick={() => setShowFilters(true)}
-                          className="relative inline-flex h-12 shrink-0 items-center gap-2 rounded-2xl border border-slate-950 bg-slate-950 px-4 text-xs font-black text-white transition hover:border-emerald-700 hover:bg-emerald-700 active:scale-[0.98] lg:hidden"
-                        >
-                          <SlidersHorizontal size={17} />
-                          <span className="hidden sm:inline">Tune filters</span>
-                          {activeFilterChips.length ? (
-                            <span className="grid h-5 min-w-5 place-items-center rounded-full bg-emerald-400 px-1 text-[9px] text-slate-950">
-                              {activeFilterChips.length}
-                            </span>
-                          ) : null}
-                        </button>
-
                         <label className="relative min-w-0 flex-1">
                           <Search
                             size={17}
@@ -790,12 +747,17 @@ const AquaShopPageComponent = ({
                       </AnimatePresence>
                     </div>
 
-                    {/* 4. The feed: offers and live demand lead into the products.
-                      On desktop this is the only region that scrolls. */}
-                    <div className="mt-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overflow-x-hidden lg:overscroll-contain lg:pb-4 lg:pr-1 lg:[scrollbar-gutter:stable]">
+                    {/* 4. The feed: offers, most purchased (phones and tablets;
+                        desktop has it in the left column), then products. */}
+                    <div className="mt-4">
                       <CouponStrip />
 
-                      <RecentlyBought products={products} />
+                      <div className="lg:hidden">
+                        <MostPurchasedPanel
+                          {...purchasePanelProps}
+                          variant="rail"
+                        />
+                      </div>
 
                       {hasAnyProducts && hasFilteredProducts ? (
                         <ProductGrid
@@ -837,14 +799,18 @@ const AquaShopPageComponent = ({
               </section>
             </div>
 
-            <AquaReuseDrawer
+            <FilterDock
               open={showFilters}
-              close={() => setShowFilters(false)}
-              title="Tune your water solution"
-              description="Every choice updates the collection instantly. Refine only what matters to your home."
-              eyebrow="Smart catalogue"
-              size="lg"
-              footer={drawerFooter}
+              onOpen={() => setShowFilters(true)}
+              onClear={clearAllFilters}
+              activeCount={activeFilterChips.length}
+              resultCount={filteredAndSortedProducts.length}
+            />
+            <FilterSheet
+              open={showFilters}
+              onClose={() => setShowFilters(false)}
+              onReset={clearAllFilters}
+              resultCount={filteredAndSortedProducts.length}
             >
               <ShopFiltersPanel
                 filters={filters}
@@ -858,7 +824,7 @@ const AquaShopPageComponent = ({
                   value: priceValue,
                 }}
               />
-            </AquaReuseDrawer>
+            </FilterSheet>
           </div>
         )}
       </MotionConfig>
