@@ -34,6 +34,7 @@ import {
   type AiChatSummary,
 } from "./recentChats";
 import styles from "./invoiceDrawer.module.css";
+import { lockScroll } from "@/utils/scrollLock";
 
 type InvoiceLine = {
   id: string;
@@ -687,9 +688,12 @@ export default function InvoiceDrawer({
   useEffect(() => {
     if (!open) return;
     const before = document.activeElement as HTMLElement | null;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const t = setTimeout(() => closeRef.current?.focus(), 60);
+    // Shared lock: the page behind keeps its exact scroll position.
+    const unlock = lockScroll(panelRef.current, { inertApp: false });
+    const t = setTimeout(
+      () => closeRef.current?.focus({ preventScroll: true }),
+      60,
+    );
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key !== "Tab" || !panelRef.current) return;
@@ -711,8 +715,8 @@ export default function InvoiceDrawer({
     return () => {
       clearTimeout(t);
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-      before?.focus?.();
+      unlock();
+      before?.focus?.({ preventScroll: true });
     };
   }, [open, onClose]);
 

@@ -23,6 +23,7 @@ import { useSelector } from "react-redux";
 import LW from "@/assests/logo.png";
 import useCartDrawer from "@/utils/drawer";
 import useDialog from "@/utils/dialog";
+import { isScrollLocked } from "@/utils/scrollLock";
 import { getFestivalWish } from "@/utils/festival";
 import { getUserDisplayName } from "@/utils/user";
 import { useAuth } from "@/context/AuthContext";
@@ -96,6 +97,14 @@ const AquaHeader = () => {
       requestAnimationFrame(() => {
         const current = window.scrollY;
         const last = lastScrollYRef.current;
+
+        // A sheet or dialog is open: the page isn't being scrolled by the
+        // shopper, so keep the header exactly as it is.
+        if (isScrollLocked()) {
+          lastScrollYRef.current = current;
+          tickingRef.current = false;
+          return;
+        }
 
         const nextVisible = current < 10 || current < last;
 

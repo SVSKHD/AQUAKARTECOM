@@ -915,3 +915,20 @@ body:has([data-invoice-mobile-bar]) .aq-assist-fab {
     opacity: 0.8;
   }
 }
+
+/* ── Overlay sheets (components/reusables/AquaSheet.jsx) ─────────────────
+   svh = the viewport with browser toolbars shown: it doesn't change while a
+   sheet is open, unlike dvh, so the panel never resizes mid-animation on iOS.
+   vh lines are the fallback for browsers without svh. */
+.aqua-sheet-bottom {
+  max-height: calc(100vh - 0.75rem);
+  max-height: calc(100svh - 0.75rem - env(safe-area-inset-top));
+}
+.aqua-sheet-center {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100svh - 2rem);
+}
+.aqua-sheet-side {
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100svh - 1.5rem);
+}

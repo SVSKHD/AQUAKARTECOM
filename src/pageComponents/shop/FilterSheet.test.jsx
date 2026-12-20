@@ -30,9 +30,7 @@ const Harness = ({ onReset = () => {}, onClear = () => {}, active = 0 }) => {
   );
 };
 
-// jsdom has no layout, so the shared glass morph never settles there and the
-// closing sheet stays mounted: these tests check the open state instead (the
-// unmount itself was checked in a real browser).
+// Animations are skipped so open/close settle immediately in jsdom.
 beforeAll(() => {
   MotionGlobalConfig.skipAnimations = true;
 });

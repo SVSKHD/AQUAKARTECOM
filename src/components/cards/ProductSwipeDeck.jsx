@@ -25,6 +25,7 @@ import useCurrency from "@/utils/currency";
 import useProduct from "@/utils/product";
 import useDrawer from "@/utils/drawer";
 import { FALLBACK_IMAGE } from "@/constants/images";
+import { lockScroll } from "@/utils/scrollLock";
 
 // Past this many pixels (or a quick flick) a released card leaves the deck.
 const SWIPE_PX = 110;
@@ -321,12 +322,12 @@ export default function ProductSwipeDeck({ products, open, onClose }) {
       else if (event.key === "Backspace") k.undo();
     };
     window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialogRef.current?.focus();
+    // Shared lock: the page behind keeps its exact scroll position.
+    const unlock = lockScroll(dialogRef.current, { inertApp: false });
+    dialogRef.current?.focus({ preventScroll: true });
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      unlock();
     };
   }, [open]);
 

@@ -36,6 +36,7 @@ import {
   validatePrompt,
   writeThinkingPref,
 } from "@/services/ai";
+import { lockScroll } from "@/utils/scrollLock";
 
 const STORAGE_KEY = "aquakart.assistant.v1";
 const SESSION_KEY = "aquakart.assistant.session";
@@ -515,11 +516,8 @@ const AssistantWidget = ({ pathname = "" }) => {
   const modal = isSmall || drawer;
   useEffect(() => {
     if (!open || !modal) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
+    // Shared lock: the page behind keeps its exact scroll position.
+    return lockScroll(panelRef.current, { inertApp: false });
   }, [open, modal]);
 
   useEffect(() => {

@@ -13,6 +13,7 @@ import styles from "@/styles/knowledge.module.css";
 import BlogImage from "./BlogImage";
 import { BlogMeta } from "./BlogCard";
 import { blogHref } from "./library";
+import { lockScroll } from "@/utils/scrollLock";
 
 // Side panel (bottom sheet on phones) with a guide's summary and key points.
 // Esc closes, ←/→ step through the list it was opened from, focus moves into
@@ -27,12 +28,12 @@ export default function QuickView({ cards, index, onIndex, onClose }) {
   useEffect(() => {
     if (!open) return undefined;
     opener.current = document.activeElement;
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-    panel.current?.focus();
+    // Shared lock: the page behind keeps its exact scroll position.
+    const unlock = lockScroll(panel.current, { inertApp: false });
+    panel.current?.focus({ preventScroll: true });
     return () => {
-      document.body.style.overflow = overflow;
-      opener.current?.focus?.();
+      unlock();
+      opener.current?.focus?.({ preventScroll: true });
     };
   }, [open]);
 
