@@ -119,6 +119,16 @@ const AquaHeader = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Lets sticky page toolbars sit under the header while it shows and move up
+  // into its place when it hides (html[data-aqua-header="hidden"]).
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.aquaHeader = isVisible ? "shown" : "hidden";
+    return () => {
+      delete root.dataset.aquaHeader;
+    };
+  }, [isVisible]);
+
   return (
     <Disclosure
       as="nav"
