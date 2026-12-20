@@ -1,5 +1,5 @@
 import AquaLayout from "@/components/Layout/Layout";
-import AquaProductCard from "@/components/cards/ProductCardTwo";
+import StoreProductCard from "@/components/cards/StoreProductCard";
 import { collectionSeo } from "@/utils/catalogSeo";
 import SubCategoryServiceOperations from "@/services/subcategory";
 import Link from "next/link";
@@ -111,10 +111,7 @@ const AquaDynamicSubCategoryComponent = ({
 
   return (
     <AquaLayout subcategoryData={seo} productListData={related}>
-      <div className="fixed inset-0 bg-slate-50 z-[-1]">
-        <div className="absolute top-[10%] left-[20%] w-[30%] h-[30%] rounded-full bg-cyan-200/20 blur-[90px]" />
-        <div className="absolute bottom-[20%] right-[10%] w-[40%] h-[40%] rounded-full bg-blue-200/20 blur-[100px]" />
-      </div>
+      <div className="fixed inset-0 bg-slate-50 z-[-1]"></div>
 
       <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 lg:px-8">
         <div className="mb-8">
@@ -196,11 +193,11 @@ const AquaDynamicSubCategoryComponent = ({
               {related?.length > 0 ? (
                 <Swiper
                   modules={[Autoplay]}
-                  spaceBetween={24}
-                  slidesPerView={1}
+                  spaceBetween={12}
+                  slidesPerView={1.6}
                   autoplay={{
                     delay: 3500,
-                    disableOnInteraction: false,
+                    disableOnInteraction: true,
                     pauseOnMouseEnter: true,
                   }}
                   breakpoints={{
@@ -215,7 +212,7 @@ const AquaDynamicSubCategoryComponent = ({
                       className="!h-auto flex pt-4 pb-4 px-1"
                     >
                       <div className="h-full flex-1 group relative">
-                        <AquaProductCard product={product} />
+                        <StoreProductCard product={product} />
                       </div>
                     </SwiperSlide>
                   ))}

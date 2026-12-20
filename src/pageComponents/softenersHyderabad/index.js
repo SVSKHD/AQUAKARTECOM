@@ -122,11 +122,7 @@ const AquaSoftenerHyderabadComponent = ({
     <AquaLayout>
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-white py-12 sm:py-24 text-slate-900 overflow-hidden relative selection:bg-emerald-100 selection:text-emerald-900">
         {/* iOS 26 Aurora Background - Light Version */}
-        <div className="fixed inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-blue-200/40 rounded-full mix-blend-multiply filter blur-[120px] animate-pulse" />
-          <div className="absolute top-[20%] right-[-10%] w-[40vw] h-[40vw] bg-emerald-200/40 rounded-full mix-blend-multiply filter blur-[120px] animate-pulse delay-1000" />
-          <div className="absolute bottom-[-10%] left-[20%] w-[60vw] h-[60vw] bg-emerald-100/40 rounded-full mix-blend-multiply filter blur-[120px] animate-pulse delay-2000" />
-        </div>
+        <div className="fixed inset-0 overflow-hidden pointer-events-none"></div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 z-10">
           {/* Header */}
@@ -232,8 +228,6 @@ const AquaSoftenerHyderabadComponent = ({
 
                   {/* CTA Card */}
                   <div className="relative overflow-hidden rounded-3xl bg-slate-950 p-8 text-white shadow-xl border border-white/10 group">
-                    <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white/20 rounded-full blur-3xl group-hover:blur-2xl transition-all duration-700" />
-
                     <h2 className="text-2xl font-bold relative z-10">
                       Request Site Visit
                     </h2>
@@ -253,7 +247,6 @@ const AquaSoftenerHyderabadComponent = ({
 
                 {/* Pet household backlink */}
                 <section className="relative overflow-hidden rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-cyan-50 p-8 shadow-sm sm:p-10">
-                  <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-emerald-200/30 blur-3xl" />
                   <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                     <div className="max-w-3xl">
                       <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 shadow-sm ring-1 ring-emerald-100">

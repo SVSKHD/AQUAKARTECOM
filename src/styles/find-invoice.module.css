@@ -1,8 +1,8 @@
 .page {
-  --ink: #071a25;
-  --muted: #62767d;
+  --ink: var(--ak-ink);
+  --muted: var(--ak-ink-3);
   --line: rgba(183, 211, 204, 0.72);
-  --green: #008b68;
+  --green: var(--ak-accent);
   min-height: 76vh;
   overflow: hidden;
   background:

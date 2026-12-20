@@ -71,10 +71,7 @@ const AquaAbout = ({ storefrontStats = null }) => {
   return (
     <AquaLayout>
       {/* Global Background */}
-      <div className="fixed inset-0 bg-slate-50 z-[-1]">
-        <div className="absolute top-0 left-[20%] w-[50%] h-[50%] rounded-full bg-emerald-100/40 blur-[120px]" />
-        <div className="absolute bottom-0 right-[20%] w-[50%] h-[50%] rounded-full bg-emerald-100/40 blur-[120px]" />
-      </div>
+      <div className="fixed inset-0 bg-slate-50 z-[-1]"></div>
 
       <div className="relative isolate pt-14 pb-24 sm:pb-32">
         {/* Hero Section */}

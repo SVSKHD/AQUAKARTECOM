@@ -3,13 +3,13 @@
    here, scoped under .page. Values mirror aqua.css. */
 
 .page {
-  --aq-ink: #071a25;
-  --aq-mut: #5f6f78;
+  --aq-ink: var(--ak-ink);
+  --aq-mut: var(--ak-ink-3);
   --aq-mut2: #8a989f;
-  --aq-body: #3d4f58;
+  --aq-body: var(--ak-ink-2);
   --aq-mint: #e5f8f2;
   --aq-mintbd: #bfe6da;
-  --aq-mintink: #006e53;
+  --aq-mintink: var(--ak-accent);
   --aq-bd: #dfe9e7;
   --aq-tint: #f3f8f7;
   --aq-surf: #fff;
@@ -18,7 +18,7 @@
   --aq-ln: 7, 26, 37;
   --pay-brand: #1565c0;
   --pay-teal: #10bfa4;
-  --pay-green: #008b68;
+  --pay-green: var(--ak-accent);
 
   position: relative;
   min-height: 100vh;
@@ -382,23 +382,7 @@
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(
-    90deg,
-    var(--pay-brand),
-    var(--pay-green),
-    var(--pay-teal),
-    var(--pay-brand)
-  );
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: sheen 6s linear infinite;
-}
-@keyframes sheen {
-  to {
-    background-position: 300% 0;
-  }
+  color: var(--ak-accent);
 }
 .chips {
   display: flex;
@@ -1118,7 +1102,7 @@
 }
 .statusOk {
   color: #fff;
-  background: linear-gradient(135deg, #10bfa4, #008b68);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent));
   box-shadow:
     0 0 0 8px rgba(16, 191, 164, 0.14),
     0 14px 30px -10px rgba(0, 139, 104, 0.6);
@@ -1300,7 +1284,7 @@
   cursor: not-allowed;
 }
 .page :global(.aq-btn-primary) {
-  background: #008b68;
+  background: var(--ak-accent);
   color: #fff;
   box-shadow: 0 10px 24px rgba(0, 139, 104, 0.28);
 }

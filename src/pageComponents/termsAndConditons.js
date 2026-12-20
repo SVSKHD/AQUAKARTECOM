@@ -83,10 +83,7 @@ export default function AquaTermsAndConditionsComponent() {
   return (
     <AquaLayout seo={seo}>
       {/* Global Background */}
-      <div className="fixed inset-0 bg-slate-50 z-[-1]">
-        <div className="absolute top-[30%] left-[20%] w-[40%] h-[40%] rounded-full bg-emerald-100/40 blur-[120px]" />
-        <div className="absolute bottom-[20%] right-[30%] w-[40%] h-[40%] rounded-full bg-cyan-100/40 blur-[120px]" />
-      </div>
+      <div className="fixed inset-0 bg-slate-50 z-[-1]"></div>
 
       <div className="relative isolate py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">

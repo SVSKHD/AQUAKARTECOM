@@ -68,8 +68,6 @@ const AquaFooter = ({ categories = [], subcategories = [] }) => {
     >
       <div className="relative overflow-hidden rounded-3xl bg-slate-950 px-6 pb-8 pt-16 sm:px-12 lg:px-16">
         {/* Ambient Background Effects */}
-        <div className="absolute top-0 left-1/2 -ml-[40rem] h-[30rem] w-[50rem] rounded-full bg-emerald-900/20 blur-[100px]" />
-        <div className="absolute bottom-0 right-0 -mr-20 h-[30rem] w-[40rem] rounded-full bg-blue-900/10 blur-[80px]" />
 
         {/* Glass Grid Texture */}
         <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-20 brightness-100 contrast-125"></div>

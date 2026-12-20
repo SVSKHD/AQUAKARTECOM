@@ -64,10 +64,7 @@ export default function AquaPrivacyPolicyComponent() {
   return (
     <AquaLayout>
       {/* Global Background */}
-      <div className="fixed inset-0 bg-slate-50 z-[-1]">
-        <div className="absolute top-[10%] right-[10%] w-[50%] h-[50%] rounded-full bg-emerald-100/40 blur-[120px]" />
-        <div className="absolute bottom-[10%] left-[10%] w-[50%] h-[50%] rounded-full bg-emerald-100/40 blur-[120px]" />
-      </div>
+      <div className="fixed inset-0 bg-slate-50 z-[-1]"></div>
 
       <div className="relative isolate py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">

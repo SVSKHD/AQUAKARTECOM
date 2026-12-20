@@ -997,10 +997,10 @@ body:has([data-invoice-mobile-bar]) .aq-assist-fab {
   max-height: calc(100svh - 1.5rem);
 }
 
-/* Shop showroom (/shop): ivory, deep navy, Aquakart teal and a
-   champagne-gold accent. Gold is decorative (stars, rules); text that needs
-   contrast uses --aq-gold-ink (4.8:1 on ivory). */
-.aq-showroom {
+/* Product card / quick view aliases (pageComponents/showroom, used on every
+   page that lists products). They point at the shared tokens. Gold is
+   decorative (stars); text that needs contrast uses --aq-gold-ink. */
+:root {
   --aq-ivory: var(--ak-canvas);
   --aq-paper: var(--ak-surface);
   --aq-frame: var(--ak-surface-2);
@@ -1013,25 +1013,12 @@ body:has([data-invoice-mobile-bar]) .aq-assist-fab {
   --aq-teal-soft: var(--ak-accent-soft);
   --aq-gold: #d4a63a;
   --aq-gold-ink: var(--ak-highlight);
+}
+.aq-showroom {
   /* Same page canvas as every other route (body background). */
   background: transparent;
   color: var(--aq-navy);
   font-family: var(--font-jakarta), system-ui, sans-serif;
-}
-/* Sheets render in a portal outside .aq-showroom; give them the same tokens. */
-[data-aqua-sheet] {
-  --aq-ivory: var(--ak-canvas);
-  --aq-paper: var(--ak-surface);
-  --aq-frame: var(--ak-surface-2);
-  --aq-line: var(--ak-line);
-  --aq-navy: var(--ak-ink);
-  --aq-ink-2: var(--ak-ink-2);
-  --aq-ink-3: var(--ak-ink-3);
-  --aq-teal: var(--ak-accent);
-  --aq-teal-ink: var(--ak-accent-strong);
-  --aq-teal-soft: var(--ak-accent-soft);
-  --aq-gold: #d4a63a;
-  --aq-gold-ink: var(--ak-highlight);
 }
 .aq-toolbar {
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);

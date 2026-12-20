@@ -1,11 +1,11 @@
 /* /blogs knowledge library */
 
 .page {
-  --ink: #071a25;
+  --ink: var(--ak-ink);
   --ink-2: #13303d;
-  --muted: #5d6f77;
+  --muted: var(--ak-ink-3);
   --line: #e1eae8;
-  --green: #008b68;
+  --green: var(--ak-accent);
   --green-bright: #5fe0c2;
   --mint: #e8f8f3;
   --soft: #f4f8f7;

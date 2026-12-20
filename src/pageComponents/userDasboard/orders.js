@@ -480,7 +480,6 @@ const AquaOrdersPageComponent = () => {
     <AquaUserDashbordLayout>
       <div className="space-y-8">
         <section className="relative overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-br from-white via-emerald-50/80 to-white p-5 shadow-sm sm:p-6">
-          <div className="absolute -right-12 -top-14 h-40 w-40 rounded-full bg-emerald-200/30 blur-3xl" />
           <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl">
               <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-[0.22em] text-emerald-700">

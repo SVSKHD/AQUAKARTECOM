@@ -22,14 +22,14 @@
   margin: 0 auto 22px;
   border-radius: 18px;
   background: #eaf8f3;
-  color: #008b68;
+  color: var(--ak-accent);
 }
 .statusIcon svg {
   width: 28px;
   height: 28px;
 }
 .eyebrow {
-  color: #008b68;
+  color: var(--ak-accent);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.16em;
@@ -101,10 +101,10 @@
   place-items: center;
   border-radius: 15px;
   background: #eaf8f3;
-  color: #008b68;
+  color: var(--ak-accent);
 }
 .invoiceInfo > span {
-  color: #008b68;
+  color: var(--ak-accent);
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.04em;
@@ -170,7 +170,7 @@
   color: #63747c;
 }
 .empty > svg {
-  color: #008b68;
+  color: var(--ak-accent);
 }
 .empty h2 {
   margin: 14px 0 0;

@@ -13,7 +13,7 @@ import {
 } from "react-icons/fa";
 import AquaLayout from "@/components/Layout/Layout";
 import AquaAppLoader from "@/components/common/AquaAppLoader";
-import ReusableProductCard from "@/components/cards/ProductCardTwo";
+import StoreProductCard from "@/components/cards/StoreProductCard";
 import AquaEnquireForm from "@/components/common/commonDialogs/enquireForm";
 import { useAuth } from "@/context/AuthContext";
 import ProductServiceOperations from "@/services/products";
@@ -436,14 +436,11 @@ const AquaSoftenerPlannerComponent = () => {
                 <>
                   <div className="grid gap-6 md:grid-cols-2">
                     {recommendations.map((product, index) => (
-                      <div
-                        key={product._id || product.slug}
-                        className="relative"
-                      >
-                        <span className="absolute left-5 top-5 z-30 rounded-full bg-slate-950 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg">
+                      <div key={product._id || product.slug}>
+                        <p className="mb-2 text-xs font-semibold text-emerald-700">
                           {index === 0 ? "Best match" : "Alternative"}
-                        </span>
-                        <ReusableProductCard product={product} padded />
+                        </p>
+                        <StoreProductCard product={product} />
                       </div>
                     ))}
                   </div>

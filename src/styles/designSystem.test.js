@@ -49,6 +49,14 @@ describe("design system", () => {
     expect(offenders(/\brounded-\[(?:\d*\.?\d+)(?:rem|px)\]/g)).toEqual([]);
   });
 
+  it("uses no blurred glow blobs", () => {
+    expect(
+      offenders(
+        /className="[^"]*\babsolute\b[^"]*\brounded-full\b[^"]*\bblur-(?:2xl|3xl|\[\d+px\])[^"]*"\s*\/>/g,
+      ),
+    ).toEqual([]);
+  });
+
   it("loads no remote decorative textures", () => {
     expect(offenders(/transparenttextures\.com/g)).toEqual([]);
   });

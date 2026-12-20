@@ -902,10 +902,11 @@ export default function Conversation(p: Props) {
                 className="aq-display"
                 style={{
                   margin: 0,
-                  fontSize: p.isMobile ? 26 : "clamp(30px, 3.4vw, 40px)",
-                  lineHeight: 1.15,
-                  fontWeight: 700,
-                  letterSpacing: "-0.03em",
+                  // Same page-title scale as the storefront (styles/tokens.css).
+                  fontSize: "var(--ak-title)",
+                  lineHeight: 1.1,
+                  fontWeight: "var(--ak-title-weight)" as unknown as number,
+                  letterSpacing: "var(--ak-title-tracking)",
                   textWrap: "balance",
                 }}
               >

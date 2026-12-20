@@ -1,10 +1,10 @@
 .profilePage {
-  --profile-ink: #071a25;
-  --profile-muted: #62727a;
+  --profile-ink: var(--ak-ink);
+  --profile-muted: var(--ak-ink-3);
   --profile-line: #dfe9e7;
   --profile-soft: #f4f8f7;
   --profile-mint: #e5f8f2;
-  --profile-green: #008b68;
+  --profile-green: var(--ak-accent);
   display: flex;
   flex-direction: column;
   gap: 24px;

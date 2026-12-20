@@ -50,7 +50,7 @@ import useAssistant, { productAssistantPrompt } from "@/utils/assistant";
 import { cleanTitle } from "@/utils/catalogSeo";
 
 const AquaRelatedProductCard = React.lazy(
-  () => import("@/components/cards/RelatedProductCard"),
+  () => import("@/components/cards/StoreProductCard"),
 );
 
 const DEFAULT_FALLBACK_IMAGE =
@@ -385,7 +385,6 @@ const StoryPanel = ({
     className="scroll-mt-36 py-2 sm:py-4 lg:flex lg:min-h-[78svh] lg:items-center lg:py-10"
   >
     <div className="relative w-full overflow-hidden rounded-3xl border border-white/75 bg-white/82 p-4 shadow-[0_24px_70px_rgba(15,23,42,0.08)] backdrop-blur-2xl sm:rounded-3xl sm:p-7 lg:rounded-3xl lg:p-9">
-      <div className="absolute -right-16 -top-20 h-44 w-44 rounded-full bg-gradient-to-br from-cyan-200/35 to-emerald-200/25 blur-3xl" />
       <div className="relative flex items-center gap-3">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-[10px] font-black text-white sm:h-9 sm:w-9 sm:text-xs">
           {number}
@@ -527,7 +526,6 @@ const MobileScrollIdentity = ({ image, title, price }) => {
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none fixed left-0 top-[34%] z-[85] w-[10.5rem] overflow-hidden rounded-r-3xl border border-l-0 border-white/15 bg-slate-950/94 p-2.5 text-white shadow-[0_20px_65px_rgba(2,6,23,0.38)] backdrop-blur-2xl lg:hidden"
         >
-          <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-400/20 blur-2xl" />
           <div className="relative flex items-center gap-2.5">
             <div className="relative h-10 w-10 flex-none overflow-hidden rounded-xl bg-white ring-1 ring-white/20">
               <LazyImage
@@ -644,8 +642,6 @@ const ScrollProductStage = ({
       className="relative isolate h-[66svh] min-h-[500px] max-h-[620px] touch-pan-y overflow-hidden rounded-3xl border border-white/70 bg-[radial-gradient(circle_at_50%_25%,rgba(255,255,255,1),rgba(224,242,254,0.78)_44%,rgba(209,250,229,0.72)_100%)] shadow-[0_28px_80px_rgba(15,23,42,0.14)] sm:rounded-3xl lg:h-[calc(100svh-7.5rem)] lg:max-h-none lg:min-h-[650px] lg:rounded-3xl lg:shadow-[0_36px_120px_rgba(15,23,42,0.15)]"
     >
       <div className="absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(15,23,42,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.035)_1px,transparent_1px)] [background-size:36px_36px]" />
-      <div className="absolute -left-24 top-1/3 h-64 w-64 rounded-full bg-cyan-300/25 blur-3xl" />
-      <div className="absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-emerald-300/25 blur-3xl" />
       <motion.div
         aria-hidden="true"
         animate={shouldReduceMotion ? undefined : { rotate: 360 }}
@@ -672,7 +668,6 @@ const ScrollProductStage = ({
         }}
         className="absolute bottom-16 left-5 z-40 min-w-[10.5rem] overflow-hidden rounded-3xl border border-white/15 bg-[linear-gradient(145deg,#020617_0%,#0f172a_58%,#064e3b_140%)] px-4 py-4 text-white shadow-[0_24px_70px_rgba(2,6,23,0.4)] ring-1 ring-slate-950/10 sm:left-7 sm:min-w-[12rem] sm:px-5 lg:bottom-24 lg:left-8 lg:min-w-[14rem] lg:rounded-3xl lg:px-6 lg:py-5"
       >
-        <div className="absolute -right-7 -top-7 h-24 w-24 rounded-full bg-emerald-400/20 blur-2xl" />
         <div className="relative flex items-center justify-between gap-3">
           <p className="text-[9px] font-black uppercase tracking-[0.2em] text-emerald-300 sm:text-[10px]">
             Online price
@@ -1235,7 +1230,6 @@ function AquaProductRevamp({
                 </div>
 
                 <div className="relative mt-6 overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#020617_0%,#0f172a_62%,#064e3b_145%)] p-5 text-white shadow-[0_22px_60px_rgba(15,23,42,0.2)] sm:p-6">
-                  <div className="absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/20 blur-3xl" />
                   <div className="relative flex items-end justify-between gap-4">
                     <div>
                       <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">
@@ -1510,7 +1504,7 @@ function AquaProductRevamp({
                       {relatedProducts.map((item) => (
                         <div
                           key={item._id}
-                          className="box-border min-w-0 flex-[0_0_88%] pr-3 sm:flex-[0_0_48%] sm:pr-5 lg:flex-[0_0_31%]"
+                          className="box-border min-w-0 flex-[0_0_62%] pr-3 sm:flex-[0_0_48%] sm:pr-5 lg:flex-[0_0_31%]"
                         >
                           <AquaRelatedProductCard product={item} />
                         </div>

@@ -32,21 +32,31 @@ differs.
 | Signed-in dashboard | Its own sidebar / mobile nav (`src/pageComponents/userDasboard/layout`).                                                                                                                       |
 | App Router          | `/` (Aqua workspace, own theme in `aqua.css`), `/payment-return`, and `not-found.tsx` (all unknown URLs).                                                                                      |
 
+## Exceptions
+
+- The assistant launcher's "Slide to ask" shimmer (`.aq-launch-text`) is
+  animated gradient text on purpose: it shows the slide gesture. It stops
+  under reduced motion.
+- Seasonal festival data (`src/utils/festival.js`) keeps its colours; the
+  header and footer render it as solid text.
+- The Aqua home (`/`) keeps its sky backdrop, dark mode and workspace header;
+  its light-mode ink, greys, accent and title read the shared tokens.
+
 ## Migration status
 
 Status: Not started → Redesigned → Implemented → Tested → Verified.
 
-| Surface                                         | Status      | Notes                                                                  |
-| ----------------------------------------------- | ----------- | ---------------------------------------------------------------------- |
-| Tokens + guard test                             | Tested      |                                                                        |
-| Header, footer, festival badge                  | Implemented | Indigo accents → emerald; badge is solid, no gradient text.            |
-| Page titles (20 pages)                          | Tested      | `.ak-title` everywhere.                                                |
-| Palette sweep (33 files)                        | Tested      | 202 indigo/purple/violet classes → emerald.                            |
-| Radius sweep                                    | Tested      | 100+ arbitrary radii → scale.                                          |
-| Shop showroom                                   | Implemented | Ivory/gold palette mapped onto shared tokens; 1280 container.          |
-| Unknown-URL 404                                 | Implemented | Was Next's unstyled default.                                           |
-| Signed-out dashboard                            | Implemented | Now inside the storefront shell.                                       |
-| Aqua home (`/`)                                 | Not started | Separate theme (`aqua.css`, light/dark); align header and accent next. |
-| Payment / invoice pages (CSS modules)           | Not started | Titles use tokens; surfaces still module-specific.                     |
-| Product cards (`ProductCardTwo`, showroom card) | Not started | Two card designs still exist.                                          |
-| Dark hero blocks (compare, planner)             | Not started | Decide one dark-surface pattern.                                       |
+| Surface                                             | Status      | Notes                                                                                                                                                                                           |
+| --------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tokens + guard test                                 | Tested      | Guard covers palette, gradient text, radii, remote textures, glow blobs.                                                                                                                        |
+| Header, footer, festival badge                      | Implemented | Indigo accents → emerald; badge is solid.                                                                                                                                                       |
+| Page titles (21 pages incl. home)                   | Tested      | `.ak-title` / `--ak-title` everywhere.                                                                                                                                                          |
+| Palette + radius sweeps                             | Tested      | 202 colour classes, 100+ radii.                                                                                                                                                                 |
+| Product card                                        | Tested      | One card (`StoreProductCard` → showroom card + quick view) on shop, category, subcategory, product "similar", planner, blog, softeners page. `ProductCardTwo` and `RelatedProductCard` removed. |
+| Ask launcher on phones                              | Tested      | Shrinks to the avatar on first scroll (80 px) or after 7 s.                                                                                                                                     |
+| Aqua home (`/`)                                     | Implemented | Light theme on tokens, accent `#008b68` → `--ak-accent` (AA).                                                                                                                                   |
+| Payment / invoice / knowledge / profile CSS modules | Implemented | Ink, greys and accent read tokens; gradient text removed.                                                                                                                                       |
+| Dark surfaces                                       | Implemented | Contained cards only; compare hero converted.                                                                                                                                                   |
+| Decorative glow blobs                               | Tested      | 38 removed.                                                                                                                                                                                     |
+| Unknown-URL 404, signed-out dashboard               | Implemented |                                                                                                                                                                                                 |
+| Real-device check (iOS Safari, Android Chrome)      | Not started | Needs a phone; sandbox only has desktop Chromium.                                                                                                                                               |

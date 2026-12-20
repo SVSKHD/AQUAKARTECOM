@@ -31,11 +31,7 @@ const AquaError = ({ statusCode }) => {
       <AquaSeo seo={seo} />
       <main className="relative min-h-screen w-full overflow-hidden bg-slate-50 selection:bg-emerald-200 selection:text-emerald-900 flex items-center justify-center p-4">
         {/* Dynamic Background */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-rose-200/20 blur-[120px] animate-pulse" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-orange-200/20 blur-[120px] animate-pulse delay-1000" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] rounded-full bg-white/40 blur-[100px]" />
-        </div>
+        <div className="absolute inset-0 pointer-events-none"></div>
 
         {/* Content Card */}
         <motion.div

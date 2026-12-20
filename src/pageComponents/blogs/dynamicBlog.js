@@ -34,7 +34,7 @@ import {
   ChevronRightIcon as ArrowNextIcon,
 } from "@heroicons/react/20/solid";
 import useEmblaCarousel from "embla-carousel-react";
-import ReusableProductCard from "@/components/cards/ProductCardTwo";
+import StoreProductCard from "@/components/cards/StoreProductCard";
 import ProductSwipeDeck from "@/components/cards/ProductSwipeDeck.jsx";
 import Link from "next/link";
 import AquaImage from "@/components/images/AquaImage";
@@ -80,10 +80,10 @@ const ProductCarousel = ({ products }) => {
           {products.map((item, idx) => (
             <div
               key={item?._id || idx}
-              className="flex min-w-0 shrink-0 grow-0 basis-[85%] pl-4 sm:basis-1/2 xl:basis-1/3"
+              className="flex min-w-0 shrink-0 grow-0 basis-[62%] pl-4 sm:basis-1/2 xl:basis-1/3"
             >
               <div className="w-full">
-                <ReusableProductCard product={item} variant="standard" />
+                <StoreProductCard product={item} />
               </div>
             </div>
           ))}
@@ -1919,10 +1919,9 @@ const AquaDynamicBlogComponent = ({
                       </div>
                       <div className="grid gap-4 sm:grid-cols-2">
                         {initialAttached.map((product) => (
-                          <ReusableProductCard
+                          <StoreProductCard
                             key={product._id}
                             product={product}
-                            variant="standard"
                           />
                         ))}
                       </div>
