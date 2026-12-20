@@ -19,6 +19,8 @@ import {
   MotionConfig,
   motion,
   useReducedMotion,
+  useScroll,
+  useSpring,
 } from "framer-motion";
 import {
   BellRing,
@@ -61,6 +63,7 @@ import {
   visibleSpecs,
 } from "@/utils/catalogContent";
 import ProductGallery from "./ProductGallery";
+import { flyToCart } from "@/pageComponents/showroom/flyToCart";
 import {
   Breadcrumbs,
   EASE,
@@ -93,6 +96,24 @@ const SECTIONS = [
 ];
 
 /** In-page section tabs; the highlight follows the section in view. */
+/** A hairline under the section tabs that fills as the page is read. */
+const ReadingProgress = () => {
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 40,
+    restDelta: 0.001,
+  });
+  return (
+    <motion.span
+      aria-hidden="true"
+      style={{ scaleX: reduced ? scrollYProgress : scaleX }}
+      className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[var(--aq-teal)]"
+    />
+  );
+};
+
 const SectionTabs = ({ sections }) => {
   const [active, setActive] = useState(sections[0]?.[0]);
   useEffect(() => {
@@ -138,6 +159,7 @@ const SectionTabs = ({ sections }) => {
           ))}
         </ul>
       </LayoutGroup>
+      <ReadingProgress />
     </nav>
   );
 };
@@ -376,7 +398,22 @@ const ProductPage = ({
     .filter((p) => (p?.slug || p?._id) && p._id !== productId)
     .slice(0, 8);
 
-  const toggleCart = () => actions.toggleCart(product);
+  const galleryRef = useRef(null);
+  // Adding sends a copy of the photo to the cart button (removing does not).
+  // From the gallery when it is on screen; otherwise (phones, scrolled) from
+  // the button that was pressed, carrying the product photo.
+  const toggleCart = (event) => {
+    if (!inCart) {
+      const stage = galleryRef.current?.querySelector("[data-gallery-stage]");
+      const rect = stage?.getBoundingClientRect();
+      const onScreen =
+        rect && rect.bottom > 80 && rect.top < window.innerHeight;
+      flyToCart(onScreen ? stage : event?.currentTarget, {
+        imageSrc: images[0],
+      });
+    }
+    actions.toggleCart(product);
+  };
   const buyNow = () => {
     if (!inCart) actions.toggleCart(product);
     router.push("/checkout");
@@ -448,7 +485,7 @@ const ProductPage = ({
           <Breadcrumbs items={crumbs} />
 
           <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
-            <div className="lg:sticky lg:top-28 lg:self-start">
+            <div ref={galleryRef} className="lg:sticky lg:top-28 lg:self-start">
               <ProductGallery images={images} alt={title} />
             </div>
 

@@ -1,4 +1,5 @@
 import "@/styles/globals.css";
+import { installPageTransitions } from "@/utils/pageTransition";
 import "@/styles/aqua-loader.css";
 import "@/styles/mobile-viewport.css";
 import "@/styles/product-loader-fixes.css";
@@ -158,6 +159,10 @@ export default function App({ Component, pageProps }) {
   useEffect(() => {
     if (typeof window !== "undefined") persistor.persist();
   }, []);
+
+  // Content slides in on page changes (direction-aware; see utils/pageTransition).
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- install once per router
+  useEffect(() => installPageTransitions(router), [router.events]);
   const shouldShowLoader = !appReady || routeLoading;
 
   return (

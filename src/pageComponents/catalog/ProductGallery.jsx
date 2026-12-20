@@ -325,7 +325,10 @@ const ProductGallery = ({ images = [], alt = "", badge = null }) => {
 
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden rounded-ak-card bg-[var(--aq-frame)] sm:aspect-[5/4] lg:aspect-square">
+      <div
+        data-gallery-stage
+        className="relative aspect-square overflow-hidden rounded-ak-card bg-[var(--aq-frame)] sm:aspect-[5/4] lg:aspect-square"
+      >
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={index}

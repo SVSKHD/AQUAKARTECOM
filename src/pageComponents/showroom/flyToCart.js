@@ -25,7 +25,7 @@ const findCartTarget = () => {
   return null;
 };
 
-export function flyToCart(sourceElement) {
+export function flyToCart(sourceElement, { imageSrc = "" } = {}) {
   if (typeof window === "undefined" || !sourceElement) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const from = visible(sourceElement);
@@ -42,16 +42,17 @@ export function flyToCart(sourceElement) {
     width: `${size}px`,
     height: `${size}px`,
     borderRadius: "14px",
-    background: "#f1ede6",
+    background: "var(--ak-surface-2, #f1f6f5)",
     boxShadow: "0 12px 30px -12px rgba(14,27,46,0.45)",
     pointerEvents: "none",
     zIndex: "120",
     overflow: "hidden",
     willChange: "transform, opacity",
   });
-  if (img?.currentSrc || img?.src) {
+  const photo = img?.currentSrc || img?.src || imageSrc;
+  if (photo) {
     const copy = document.createElement("img");
-    copy.src = img.currentSrc || img.src;
+    copy.src = photo;
     copy.alt = "";
     Object.assign(copy.style, {
       width: "100%",
