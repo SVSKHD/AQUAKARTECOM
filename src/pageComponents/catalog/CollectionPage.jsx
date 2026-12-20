@@ -2,7 +2,7 @@
 // derived from the live catalogue: the collection's own copy and photo, its
 // products and their specifications, and the blogs the backend links to it.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -10,6 +10,8 @@ import {
   MotionConfig,
   motion,
   useReducedMotion,
+  useScroll,
+  useTransform,
 } from "framer-motion";
 import {
   ArrowDown,
@@ -149,6 +151,38 @@ const Chip = ({ active, onClick, children, count }) => (
     ) : null}
   </button>
 );
+
+/**
+ * The hero photo drifts a few pixels against the scroll, inside its frame,
+ * so the frame reads as a window. Its own wrapper owns the transform; off
+ * under reduced motion.
+ */
+const HeroPhoto = ({ src, alt }) => {
+  const ref = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+  return (
+    <motion.div
+      ref={ref}
+      style={{ y: reduced ? 0 : y }}
+      className="absolute -inset-y-6 inset-x-0"
+    >
+      <LazyImage
+        src={src}
+        alt={alt}
+        fill
+        priority
+        sizes="(min-width:1024px) 640px, 100vw"
+        className="absolute inset-0"
+        imgClassName="object-cover"
+      />
+    </motion.div>
+  );
+};
 
 const CollectionPage = ({
   type = "category",
@@ -466,15 +500,7 @@ const CollectionPage = ({
                   className="relative aspect-[4/3] overflow-hidden rounded-ak-card bg-[var(--aq-frame)]"
                 >
                   {heroPhoto ? (
-                    <LazyImage
-                      src={heroPhoto}
-                      alt={`${name} at Aquakart`}
-                      fill
-                      priority
-                      sizes="(min-width:1024px) 640px, 100vw"
-                      className="absolute inset-0"
-                      imgClassName="object-cover"
-                    />
+                    <HeroPhoto src={heroPhoto} alt={`${name} at Aquakart`} />
                   ) : null}
                   {showcase.length ? (
                     <ul className="absolute inset-x-3 bottom-3 flex gap-2 sm:inset-x-4 sm:bottom-4">

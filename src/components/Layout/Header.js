@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import CountBadge from "@/components/motion/CountBadge";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import {
@@ -227,11 +228,11 @@ const AquaHeader = () => {
                 >
                   <span className="sr-only">Open favourites</span>
                   <HeartIcon className="h-6 w-6" aria-hidden="true" />
-                  {favCount > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white ring-2 ring-white shadow-sm animate-bounce">
-                      {favCount}
-                    </span>
-                  )}
+                  <CountBadge
+                    count={favCount}
+                    max={9}
+                    className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-0.5 text-[10px] font-bold text-white ring-2 ring-white shadow-sm"
+                  />
                 </button>
 
                 <button
@@ -243,11 +244,11 @@ const AquaHeader = () => {
                 >
                   <span className="sr-only">Open cart</span>
                   <ShoppingCartIcon className="h-6 w-6" aria-hidden="true" />
-                  {cartCount > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[10px] font-bold text-white ring-2 ring-white shadow-sm animate-bounce">
-                      {cartCount}
-                    </span>
-                  )}
+                  <CountBadge
+                    count={cartCount}
+                    max={9}
+                    className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-500 px-0.5 text-[10px] font-bold text-white ring-2 ring-white shadow-sm"
+                  />
                 </button>
 
                 {/* Profile Dropdown */}

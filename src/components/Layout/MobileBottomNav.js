@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import CountBadge from "@/components/motion/CountBadge";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useSelector } from "react-redux";
@@ -114,11 +115,12 @@ const MobileBottomNav = () => {
                   }`}
                 >
                   <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
-                  {item.badge > 0 && (
-                    <span aria-hidden="true" className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-0.5 text-[9px] font-bold text-white ring-2 ring-white shadow-sm">
-                      {item.badge > 9 ? "9+" : item.badge}
-                    </span>
-                  )}
+                  <CountBadge
+                    aria-hidden="true"
+                    count={item.badge || 0}
+                    max={9}
+                    className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-0.5 text-[9px] font-bold text-white ring-2 ring-white shadow-sm"
+                  />
                 </div>
                 <span
                   className={`text-[10px] font-semibold leading-none transition-colors ${
