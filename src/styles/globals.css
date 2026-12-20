@@ -475,87 +475,23 @@ body {
   }
 }
 
-/* ── Shop desktop: fixed search, product-only scrolling ────────────────
-   Desktop Shop is a viewport-height workspace. The left filters and the
-   search/sort toolbar stay fixed. Only the final product-results block owns
-   vertical scrolling, so the search control never moves with the catalogue.
-*/
-@media (min-width: 1024px) {
-  [data-aqua-preserve-surface] {
-    height: calc(100vh - 96px);
-    min-height: 0 !important;
-    overflow: hidden !important;
-    padding-bottom: 0 !important;
+/* ── Liquid glass (shop filter dock + sheet) ─────────────
+   Without backdrop-filter, or when the shopper asks for less transparency,
+   the glass becomes a near-solid surface so text contrast never depends on
+   whatever is scrolling underneath. */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .aqua-liquid-glass {
+    background-color: rgba(248, 252, 251, 0.97) !important;
   }
+}
 
-  [data-aqua-preserve-surface] > div.relative.mx-auto,
-  [data-aqua-preserve-surface] #shop-products,
-  [data-aqua-preserve-surface] #shop-products > div {
-    height: 100%;
-    min-height: 0;
-  }
-
-  [data-aqua-preserve-surface] #shop-products > div {
-    align-items: stretch !important;
-  }
-
-  [data-aqua-preserve-surface] #shop-products > div > aside {
-    position: static !important;
-    align-self: stretch !important;
-    height: 100%;
-    max-height: none !important;
-    overflow: hidden !important;
-  }
-
-  [data-aqua-preserve-surface] #shop-products > div > aside > div {
-    position: static !important;
-    top: auto !important;
-    height: 100%;
-    max-height: none !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
-  }
-
-  [data-aqua-preserve-surface] #shop-products > div > div.min-w-0 {
-    display: flex;
-    min-height: 0;
-    height: 100%;
-    flex-direction: column;
-    overflow: hidden !important;
-  }
-
-  /* Search + sort + view controls stay outside the scroll region. */
-  [data-aqua-preserve-surface] #shop-products > div > div.min-w-0 > div.sticky {
-    position: relative !important;
-    top: auto !important;
-    z-index: 40;
-    flex: 0 0 auto;
-  }
-
-  /* Active chips and collection heading also remain stationary. */
-  [data-aqua-preserve-surface]
-    #shop-products
-    > div
-    > div.min-w-0
-    > div.sticky
-    ~ *:not(:last-child) {
-    flex: 0 0 auto;
-  }
-
-  /* Only the product grid / result state scrolls. */
-  [data-aqua-preserve-surface]
-    #shop-products
-    > div
-    > div.min-w-0
-    > :last-child {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto !important;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    padding-right: 0.25rem;
-    padding-bottom: 1rem;
+@media (prefers-reduced-transparency: reduce) {
+  .aqua-liquid-glass {
+    background-color: rgba(248, 252, 251, 0.98) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   ArrowRight,
   BadgeCheck,
@@ -17,13 +17,15 @@ import {
   X,
 } from "lucide-react";
 import AquaLayout from "@/components/Layout/Layout";
-import AquaReuseDrawer from "@/components/reusables/drawer";
 import { AquaSkeletonGrid } from "@/components/loaders/AquaCardSkeleton";
 import ProductServiceOperations from "@/services/products";
 import { getProductReviewStats } from "@/utils/reviewStats";
 import ProductGrid from "./productGrid";
 import ShopFiltersPanel from "./shopFilter";
-import RecentlyBought from "@/components/demand/RecentlyBought";
+import { useDemandFeed } from "@/components/demand/useDemandFeed";
+import MostPurchasedPanel from "./MostPurchasedPanel";
+import { FilterDock, FilterSheet } from "./FilterSheet";
+import { latestInvoiceRows, mostPurchasedRows } from "./mostPurchased";
 import { CategoryRail, CouponStrip, QuickFilters } from "./shopQuickFilters";
 
 const defaultFilters = {
@@ -428,100 +430,101 @@ const AquaShopPageComponent = ({
   const schemaProducts = initialProducts.length ? initialProducts : products;
   const priceValue = filters.price ?? derivedMeta.priceRange.max;
 
-  const drawerFooter = (
-    <div className="grid grid-cols-[0.75fr_1.25fr] gap-2.5">
-      <button
-        type="button"
-        onClick={clearAllFilters}
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white text-xs font-black text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
-      >
-        <RotateCcw size={15} /> Reset
-      </button>
-      <button
-        type="button"
-        onClick={() => setShowFilters(false)}
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-slate-950 bg-slate-950 px-4 text-xs font-black text-white transition hover:border-emerald-700 hover:bg-emerald-700"
-      >
-        View {filteredAndSortedProducts.length} products{" "}
-        <ArrowRight size={15} />
-      </button>
-    </div>
+  // Most purchased: the public demand feed (orders and latest invoice date per
+  // product), joined to the catalogue for photo, price and link.
+  const PURCHASE_DAYS = 90;
+  const demand = useDemandFeed({ limit: 20, days: PURCHASE_DAYS });
+  const purchaseRows = useMemo(
+    () => mostPurchasedRows(demand.result?.feed, products),
+    [demand.result, products],
   );
+  const invoiceRows = useMemo(
+    () => latestInvoiceRows(demand.result?.feed, products),
+    [demand.result, products],
+  );
+  // "x days ago" needs the clock. The feed only loads after mount, so reading
+  // it when the feed arrives keeps server and client HTML identical.
+  const now = useMemo(
+    // eslint-disable-next-line react-hooks/purity -- client-only, see above
+    () => (demand.result ? Date.now() : null),
+    [demand.result],
+  );
+  const purchasePanelProps = {
+    status: demand.status,
+    days: demand.result?.feed?.days || PURCHASE_DAYS,
+    rows: purchaseRows,
+    invoices: invoiceRows,
+    now,
+  };
 
   return (
     <AquaLayout path="shop" productListData={schemaProducts} allowPageSticky>
-      {loading ? (
-        <div className="relative min-h-screen overflow-x-clip px-3 pb-16 pt-6 sm:px-5 lg:px-7">
-          <div className="mx-auto max-w-[1480px]">
-            <div className="mb-7 flex items-end justify-between gap-4">
-              <div className="space-y-3">
-                <div className="aqua-shimmer-block h-3 w-28 rounded-full" />
-                <div className="aqua-shimmer-block h-9 w-72 max-w-[75vw] rounded-2xl" />
-              </div>
-              <div className="aqua-shimmer-block hidden h-10 w-40 rounded-full sm:block" />
-            </div>
-            <div className="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)]">
-              <aside className="hidden lg:block">
-                <div className="aqua-skeleton-card rounded-[1.75rem] border border-slate-200 bg-white p-4">
-                  <div className="aqua-shimmer-block h-10 rounded-xl" />
-                  <div className="mt-5 space-y-3">
-                    {Array.from({ length: 7 }).map((_, index) => (
-                      <div
-                        key={index}
-                        className="aqua-shimmer-block h-9 rounded-xl"
-                      />
-                    ))}
-                  </div>
+      <MotionConfig reducedMotion="user">
+        {loading ? (
+          <div className="relative min-h-screen overflow-x-clip px-3 pb-16 pt-6 sm:px-5 lg:px-7">
+            <div className="mx-auto max-w-[1480px]">
+              <div className="mb-7 flex items-end justify-between gap-4">
+                <div className="space-y-3">
+                  <div className="aqua-shimmer-block h-3 w-28 rounded-full" />
+                  <div className="aqua-shimmer-block h-9 w-72 max-w-[75vw] rounded-2xl" />
                 </div>
-              </aside>
-              <AquaSkeletonGrid count={8} viewMode={viewMode} />
+                <div className="aqua-shimmer-block hidden h-10 w-40 rounded-full sm:block" />
+              </div>
+              <div className="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)]">
+                <aside className="hidden lg:block">
+                  <div className="aqua-skeleton-card rounded-[1.75rem] border border-slate-200 bg-white p-4">
+                    <div className="aqua-shimmer-block h-10 rounded-xl" />
+                    <div className="mt-5 space-y-3">
+                      {Array.from({ length: 7 }).map((_, index) => (
+                        <div
+                          key={index}
+                          className="aqua-shimmer-block h-9 rounded-xl"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </aside>
+                <AquaSkeletonGrid count={8} viewMode={viewMode} />
+              </div>
             </div>
           </div>
-        </div>
-      ) : error ? (
-        <section className="mx-auto my-12 flex min-h-[58vh] w-[calc(100%-2rem)] max-w-3xl flex-col items-center justify-center overflow-hidden rounded-[2.5rem] border border-slate-200 bg-white p-8 text-center">
-          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-rose-50 text-rose-500">
-            <Droplets size={28} />
-          </div>
-          <span className="mt-6 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700">
-            Aquakart catalogue
-          </span>
-          <h1 className="mt-3 text-2xl font-black tracking-[-0.05em] text-slate-950 sm:text-4xl">
-            The water studio needs a moment.
-          </h1>
-          <p className="mt-4 max-w-lg text-sm leading-7 text-slate-500">
-            {error}
-          </p>
-          <button
-            type="button"
-            onClick={fetchProducts}
-            className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full border border-slate-950 bg-slate-950 px-6 text-xs font-black text-white transition hover:border-emerald-700 hover:bg-emerald-700"
+        ) : error ? (
+          <section className="mx-auto my-12 flex min-h-[58vh] w-[calc(100%-2rem)] max-w-3xl flex-col items-center justify-center overflow-hidden rounded-[2.5rem] border border-slate-200 bg-white p-8 text-center">
+            <div className="grid h-16 w-16 place-items-center rounded-2xl bg-rose-50 text-rose-500">
+              <Droplets size={28} />
+            </div>
+            <span className="mt-6 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700">
+              Aquakart catalogue
+            </span>
+            <h1 className="mt-3 text-2xl font-black tracking-[-0.05em] text-slate-950 sm:text-4xl">
+              The water studio needs a moment.
+            </h1>
+            <p className="mt-4 max-w-lg text-sm leading-7 text-slate-500">
+              {error}
+            </p>
+            <button
+              type="button"
+              onClick={fetchProducts}
+              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full border border-slate-950 bg-slate-950 px-6 text-xs font-black text-white transition hover:border-emerald-700 hover:bg-emerald-700"
+            >
+              Refresh catalogue <RotateCcw size={15} />
+            </button>
+          </section>
+        ) : (
+          <div
+            data-aqua-preserve-surface
+            className="relative min-h-screen overflow-x-clip px-3 pb-32 pt-0 sm:px-5 sm:pt-1 lg:px-7"
           >
-            Refresh catalogue <RotateCcw size={15} />
-          </button>
-        </section>
-      ) : (
-        <div
-          data-aqua-preserve-surface
-          className="relative min-h-screen overflow-x-clip px-3 pb-16 pt-0 sm:px-5 sm:pt-1 lg:px-7"
-        >
-          <div className="pointer-events-none absolute left-[-12rem] top-10 h-[30rem] w-[30rem] rounded-full bg-emerald-200/25 blur-[110px]" />
-          <div className="pointer-events-none absolute right-[-12rem] top-[36rem] h-[30rem] w-[30rem] rounded-full bg-sky-200/20 blur-[120px]" />
-
-          <div className="relative mx-auto max-w-[1480px]">
-            <header className="relative mb-5 mt-3 overflow-hidden rounded-[2rem] border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-sky-50 px-5 py-6 sm:px-8 sm:py-8">
-              <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-emerald-200/40 blur-3xl" />
-              {/* Stacked until desktop: on tablets a side-by-side button squeezed
-                  the heading into three lines beside an empty gap. */}
-              <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-                <div className="max-w-3xl">
+            <div className="relative mx-auto max-w-[1480px]">
+              <header className="mb-4 mt-3 flex shrink-0 flex-col gap-4 rounded-[1.75rem] border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-sky-50 px-5 py-5 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-4">
+                <div className="min-w-0 max-w-3xl">
                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700">
                     Aquakart shop
                   </span>
-                  <h1 className="mt-2 text-3xl font-black tracking-[-0.06em] text-slate-950 sm:text-5xl">
+                  <h1 className="mt-1.5 text-3xl font-black tracking-[-0.06em] text-slate-950 sm:text-4xl">
                     Softeners, purifiers &amp; filters
                   </h1>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
                     {products.length} products from {derivedMeta.brands.length}{" "}
                     brands. Tap a category or a quick filter to narrow it down;
                     everything updates instantly.
@@ -529,299 +532,302 @@ const AquaShopPageComponent = ({
                 </div>
                 <a
                   href="/"
-                  className="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 lg:self-auto"
+                  className="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 active:scale-[0.98] lg:self-auto"
                 >
                   <Sparkles size={15} /> Not sure? Ask Aqua
                 </a>
-              </div>
-            </header>
+              </header>
 
-            <CouponStrip />
+              <section id="shop-products" className="scroll-mt-28">
+                <div className="grid items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[330px_minmax(0,1fr)]">
+                  <aside className="hidden lg:sticky lg:top-[92px] lg:block lg:max-h-[calc(100dvh-108px)] lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:thin]">
+                    <MostPurchasedPanel {...purchasePanelProps} />
+                  </aside>
 
-            <RecentlyBought products={products} />
+                  <div className="min-w-0">
+                    {/* 1. Find: search, sort and layout. Stays in reach while scrolling. */}
+                    <div className="sticky top-[76px] z-30 mb-3 shrink-0 rounded-[1.65rem] border border-slate-200 bg-white p-2.5 sm:top-[92px] sm:p-3">
+                      <div className="flex items-center gap-2.5">
+                        <label className="relative min-w-0 flex-1">
+                          <Search
+                            size={17}
+                            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                          />
+                          <input
+                            type="search"
+                            value={filters.query}
+                            onChange={(event) =>
+                              handleFilterChange("query", event.target.value)
+                            }
+                            placeholder="Search water solutions…"
+                            className="h-12 w-full rounded-2xl border border-slate-200/80 bg-white/90 pl-10 pr-9 text-xs font-semibold text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100"
+                          />
+                          {filters.query ? (
+                            <button
+                              type="button"
+                              onClick={() => handleFilterChange("query", "")}
+                              className="absolute right-2.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-slate-100 text-slate-500"
+                              aria-label="Clear search"
+                            >
+                              <X size={13} />
+                            </button>
+                          ) : null}
+                        </label>
 
-            <section id="shop-products" className="scroll-mt-28">
-              <div className="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)]">
-                <aside className="hidden lg:block lg:self-stretch">
-                  <div className="sticky top-[92px] max-h-[calc(100vh-108px)] overflow-y-auto rounded-[1.75rem] border border-slate-200 bg-white p-4">
-                    <div className="mb-4 flex items-center justify-between border-b border-slate-200/70 pb-4">
-                      <div>
-                        <span className="text-[9px] font-black uppercase tracking-[0.18em] text-emerald-700">
-                          Refine products
-                        </span>
-                        <h2 className="mt-1 text-xl font-black tracking-[-0.05em] text-slate-950">
-                          Filters
-                        </h2>
-                      </div>
-                      {activeFilterChips.length ? (
-                        <button
-                          type="button"
-                          onClick={clearAllFilters}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-slate-100 px-3 text-[10px] font-black text-slate-600 transition hover:bg-rose-50 hover:text-rose-600"
-                        >
-                          <RotateCcw size={12} /> Reset
-                        </button>
-                      ) : null}
-                    </div>
-                    <ShopFiltersPanel
-                      filters={filters}
-                      onFilterChange={handleFilterChange}
-                      categoryOptions={derivedMeta.categories}
-                      subcategoryOptions={derivedMeta.subcategories}
-                      brandOptions={derivedMeta.brands}
-                      priceRange={{
-                        min: derivedMeta.priceRange.min,
-                        max: derivedMeta.priceRange.max,
-                        value: priceValue,
-                      }}
-                    />
-                  </div>
-                </aside>
-
-                <div className="min-w-0">
-                  <div className="sticky top-[76px] z-30 mb-4 rounded-[1.65rem] border border-slate-200 bg-white p-2.5 sm:top-[92px] sm:p-3">
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setShowFilters(true)}
-                        className="relative inline-flex h-12 shrink-0 items-center gap-2 rounded-2xl border border-slate-950 bg-slate-950 px-4 text-xs font-black text-white transition hover:border-emerald-700 hover:bg-emerald-700 lg:hidden"
-                      >
-                        <SlidersHorizontal size={17} />
-                        <span className="hidden sm:inline">Tune filters</span>
-                        {activeFilterChips.length ? (
-                          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-emerald-400 px-1 text-[9px] text-slate-950">
-                            {activeFilterChips.length}
-                          </span>
-                        ) : null}
-                      </button>
-
-                      <label className="relative min-w-0 flex-1">
-                        <Search
-                          size={17}
-                          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-                        />
-                        <input
-                          type="search"
-                          value={filters.query}
-                          onChange={(event) =>
-                            handleFilterChange("query", event.target.value)
-                          }
-                          placeholder="Search water solutions…"
-                          className="h-12 w-full rounded-2xl border border-slate-200/80 bg-white/90 pl-10 pr-9 text-xs font-semibold text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100"
-                        />
-                        {filters.query ? (
-                          <button
-                            type="button"
-                            onClick={() => handleFilterChange("query", "")}
-                            className="absolute right-2.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-slate-100 text-slate-500"
-                            aria-label="Clear search"
+                        <div className="relative hidden sm:block">
+                          <select
+                            value={sortBy}
+                            onChange={(event) => setSortBy(event.target.value)}
+                            aria-label="Sort products"
+                            className="h-12 appearance-none rounded-2xl border border-slate-200/80 bg-white/90 pl-4 pr-10 text-xs font-black text-slate-700 outline-none transition hover:border-slate-300 focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100"
                           >
-                            <X size={13} />
-                          </button>
-                        ) : null}
-                      </label>
+                            <option value="recommended">Recommended</option>
+                            <option value="price-low">
+                              Price: low to high
+                            </option>
+                            <option value="price-high">
+                              Price: high to low
+                            </option>
+                            <option value="rating">Top rated</option>
+                            <option value="saving">Biggest saving</option>
+                            <option value="name">Name: A to Z</option>
+                          </select>
+                          <ChevronDown
+                            size={14}
+                            className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500"
+                          />
+                        </div>
 
-                      <div className="relative hidden sm:block">
-                        <select
-                          value={sortBy}
-                          onChange={(event) => setSortBy(event.target.value)}
-                          aria-label="Sort products"
-                          className="h-12 appearance-none rounded-2xl border border-slate-200/80 bg-white/90 pl-4 pr-10 text-xs font-black text-slate-700 outline-none transition hover:border-slate-300 focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100"
-                        >
-                          <option value="recommended">Recommended</option>
-                          <option value="price-low">Price: low to high</option>
-                          <option value="price-high">Price: high to low</option>
-                          <option value="rating">Top rated</option>
-                          <option value="saving">Biggest saving</option>
-                          <option value="name">Name: A to Z</option>
-                        </select>
-                        <ChevronDown
-                          size={14}
-                          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500"
-                        />
-                      </div>
-
-                      <div className="hidden h-12 items-center rounded-2xl border border-slate-200/80 bg-white/90 p-1 sm:flex">
-                        <button
-                          type="button"
-                          onClick={() => setViewMode("grid")}
-                          className={`grid h-10 w-10 place-items-center rounded-xl transition ${
-                            viewMode === "grid"
-                              ? "bg-slate-950 text-white"
-                              : "text-slate-500 hover:bg-slate-100"
-                          }`}
-                          aria-label="Grid view"
-                        >
-                          <Grid2X2 size={16} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setViewMode("list")}
-                          className={`grid h-10 w-10 place-items-center rounded-xl transition ${
-                            viewMode === "list"
-                              ? "bg-slate-950 text-white"
-                              : "text-slate-500 hover:bg-slate-100"
-                          }`}
-                          aria-label="List view"
-                        >
-                          <List size={17} />
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="mt-2 flex items-center justify-between gap-3 border-t border-slate-200/70 px-1 pt-2 sm:hidden">
-                      <div className="relative min-w-0 flex-1">
-                        <select
-                          value={sortBy}
-                          onChange={(event) => setSortBy(event.target.value)}
-                          aria-label="Sort products"
-                          className="h-9 w-full appearance-none rounded-xl border-0 bg-slate-100 pl-3 pr-8 text-[10px] font-black text-slate-700 outline-none"
-                        >
-                          <option value="recommended">Recommended</option>
-                          <option value="price-low">Price: low to high</option>
-                          <option value="price-high">Price: high to low</option>
-                          <option value="rating">Top rated</option>
-                          <option value="saving">Biggest saving</option>
-                        </select>
-                        <ChevronDown
-                          size={13}
-                          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"
-                        />
-                      </div>
-                      <span className="shrink-0 text-[10px] font-black text-slate-500">
-                        {filteredAndSortedProducts.length} results
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mb-4 flex flex-col gap-2">
-                    <CategoryRail
-                      categories={derivedMeta.categories}
-                      counts={derivedMeta.categoryCounts}
-                      total={products.length}
-                      value={filters.category}
-                      onChange={(value) =>
-                        handleFilterChange("category", value)
-                      }
-                    />
-                    <QuickFilters
-                      filters={filters}
-                      priceMax={derivedMeta.priceRange.max}
-                      onFilterChange={handleFilterChange}
-                    />
-                  </div>
-
-                  <AnimatePresence mode="popLayout">
-                    {activeFilterChips.length ? (
-                      <motion.div
-                        layout
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="mb-5 overflow-hidden"
-                      >
-                        <div className="flex flex-wrap items-center gap-2 px-1">
-                          {activeFilterChips.map((chip) => (
-                            <FilterChip
-                              key={chip.key}
-                              label={chip.label}
-                              onRemove={() =>
-                                handleFilterChange(chip.key, chip.value)
-                              }
-                            />
+                        <div className="hidden h-12 items-center rounded-2xl border border-slate-200/80 bg-white/90 p-1 sm:flex">
+                          {[
+                            [
+                              "grid",
+                              "Grid view",
+                              <Grid2X2 key="g" size={16} />,
+                            ],
+                            ["list", "List view", <List key="l" size={17} />],
+                          ].map(([mode, label, icon]) => (
+                            <button
+                              key={mode}
+                              type="button"
+                              onClick={() => setViewMode(mode)}
+                              aria-pressed={viewMode === mode}
+                              className={`relative isolate grid h-10 w-10 place-items-center rounded-xl transition-colors ${
+                                viewMode === mode
+                                  ? "text-white"
+                                  : "text-slate-500 hover:bg-slate-100"
+                              }`}
+                              aria-label={label}
+                            >
+                              {viewMode === mode ? (
+                                <motion.span
+                                  layoutId="shop-view-toggle"
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 420,
+                                    damping: 36,
+                                  }}
+                                  aria-hidden="true"
+                                  className="absolute inset-0 -z-10 rounded-xl bg-slate-950"
+                                />
+                              ) : null}
+                              {icon}
+                            </button>
                           ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-2 flex items-center justify-between gap-3 border-t border-slate-200/70 px-1 pt-2 sm:hidden">
+                        <div className="relative min-w-0 flex-1">
+                          <select
+                            value={sortBy}
+                            onChange={(event) => setSortBy(event.target.value)}
+                            aria-label="Sort products"
+                            className="h-9 w-full appearance-none rounded-xl border-0 bg-slate-100 pl-3 pr-8 text-[10px] font-black text-slate-700 outline-none"
+                          >
+                            <option value="recommended">Recommended</option>
+                            <option value="price-low">
+                              Price: low to high
+                            </option>
+                            <option value="price-high">
+                              Price: high to low
+                            </option>
+                            <option value="rating">Top rated</option>
+                            <option value="saving">Biggest saving</option>
+                          </select>
+                          <ChevronDown
+                            size={13}
+                            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"
+                          />
+                        </div>
+                        <span className="shrink-0 text-[10px] font-black tabular-nums text-slate-500">
+                          {filteredAndSortedProducts.length} results
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* 2. Browse: category tabs, then lighter quick refinements. */}
+                    <div className="mb-3 flex shrink-0 flex-col gap-2">
+                      <CategoryRail
+                        categories={derivedMeta.categories}
+                        counts={derivedMeta.categoryCounts}
+                        total={products.length}
+                        value={filters.category}
+                        onChange={(value) =>
+                          handleFilterChange("category", value)
+                        }
+                      />
+                      <QuickFilters
+                        filters={filters}
+                        priceMax={derivedMeta.priceRange.max}
+                        onFilterChange={handleFilterChange}
+                      />
+                    </div>
+
+                    {/* 3. Results: what is showing, and what is narrowing it. */}
+                    <div className="shrink-0 border-t border-slate-200/70 px-1 pt-3 sm:px-2">
+                      <div className="flex items-end justify-between gap-4">
+                        <div className="min-w-0">
+                          <span className="text-[9px] font-black uppercase tracking-[0.18em] text-emerald-700">
+                            Shop with clarity
+                          </span>
+                          <h2 className="mt-0.5 truncate text-2xl font-black tracking-[-0.06em] text-slate-950 sm:text-3xl">
+                            {filters.category === "All"
+                              ? "The complete collection"
+                              : filters.category}
+                          </h2>
+                        </div>
+                        <div
+                          aria-live="polite"
+                          className="hidden shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white/75 px-3 py-2 text-[10px] font-bold text-slate-500 sm:flex"
+                        >
+                          <BadgeCheck size={14} className="text-emerald-600" />
+                          <span className="tabular-nums">
+                            {filteredAndSortedProducts.length}
+                          </span>{" "}
+                          carefully matched
+                        </div>
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {activeFilterChips.length ? (
+                          <motion.div
+                            key="active-filters"
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{
+                              duration: 0.22,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="overflow-hidden"
+                          >
+                            <div className="flex flex-wrap items-center gap-2 pt-3">
+                              <AnimatePresence initial={false}>
+                                {activeFilterChips.map((chip) => (
+                                  <FilterChip
+                                    key={chip.key}
+                                    label={chip.label}
+                                    onRemove={() =>
+                                      handleFilterChange(chip.key, chip.value)
+                                    }
+                                  />
+                                ))}
+                              </AnimatePresence>
+                              <button
+                                type="button"
+                                onClick={clearAllFilters}
+                                className="inline-flex h-9 items-center gap-1.5 px-2 text-[10px] font-black text-slate-500 transition hover:text-rose-600"
+                              >
+                                <RotateCcw size={13} /> Clear all
+                              </button>
+                            </div>
+                          </motion.div>
+                        ) : null}
+                      </AnimatePresence>
+                    </div>
+
+                    {/* 4. The feed: offers, most purchased (phones and tablets;
+                        desktop has it in the left column), then products. */}
+                    <div className="mt-4">
+                      <CouponStrip />
+
+                      <div className="lg:hidden">
+                        <MostPurchasedPanel
+                          {...purchasePanelProps}
+                          variant="rail"
+                        />
+                      </div>
+
+                      {hasAnyProducts && hasFilteredProducts ? (
+                        <ProductGrid
+                          products={filteredAndSortedProducts}
+                          viewMode={viewMode}
+                        />
+                      ) : hasAnyProducts ? (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="flex min-h-[44vh] flex-col items-center justify-center rounded-[2.25rem] border border-dashed border-slate-300 bg-white/65 p-8 text-center lg:min-h-[320px]"
+                        >
+                          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
+                            <Funnel size={26} />
+                          </span>
+                          <h3 className="mt-5 text-xl font-black tracking-[-0.04em] text-slate-950">
+                            No exact match yet
+                          </h3>
+                          <p className="mt-2 max-w-md text-xs leading-6 text-slate-500">
+                            Widen the budget or remove a filter. Your full
+                            Aquakart collection is one tap away.
+                          </p>
                           <button
                             type="button"
                             onClick={clearAllFilters}
-                            className="inline-flex h-9 items-center gap-1.5 px-2 text-[10px] font-black text-slate-500 transition hover:text-rose-600"
+                            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-emerald-700"
                           >
-                            <RotateCcw size={13} /> Clear all
+                            <RotateCcw size={15} /> Reset filters
                           </button>
+                        </motion.div>
+                      ) : (
+                        <div className="flex min-h-[42vh] items-center justify-center rounded-[2.25rem] border border-dashed border-slate-300 bg-white/65 text-xs font-semibold text-slate-500">
+                          No products are available right now.
                         </div>
-                      </motion.div>
-                    ) : null}
-                  </AnimatePresence>
-
-                  <div className="mb-4 flex items-end justify-between gap-6 px-1 sm:px-2">
-                    <div>
-                      <span className="text-[9px] font-black uppercase tracking-[0.18em] text-emerald-700">
-                        Shop with clarity
-                      </span>
-                      <h2 className="mt-1 text-2xl font-black tracking-[-0.06em] text-slate-950 sm:text-4xl">
-                        {filters.category === "All"
-                          ? "The complete collection"
-                          : filters.category}
-                      </h2>
-                    </div>
-                    <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white/75 px-3 py-2 text-[10px] font-bold text-slate-500 sm:flex">
-                      <BadgeCheck size={14} className="text-emerald-600" />
-                      {filteredAndSortedProducts.length} carefully matched
+                      )}
                     </div>
                   </div>
-
-                  {hasAnyProducts && hasFilteredProducts ? (
-                    <ProductGrid
-                      products={filteredAndSortedProducts}
-                      viewMode={viewMode}
-                    />
-                  ) : hasAnyProducts ? (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="flex min-h-[44vh] flex-col items-center justify-center rounded-[2.25rem] border border-dashed border-slate-300 bg-white/65 p-8 text-center backdrop-blur-xl"
-                    >
-                      <span className="grid h-16 w-16 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
-                        <Funnel size={26} />
-                      </span>
-                      <h3 className="mt-5 text-xl font-black tracking-[-0.04em] text-slate-950">
-                        No exact match yet
-                      </h3>
-                      <p className="mt-2 max-w-md text-xs leading-6 text-slate-500">
-                        Widen the budget or remove a filter. Your full Aquakart
-                        collection is one tap away.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={clearAllFilters}
-                        className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-emerald-700"
-                      >
-                        <RotateCcw size={15} /> Reset filters
-                      </button>
-                    </motion.div>
-                  ) : (
-                    <div className="flex min-h-[42vh] items-center justify-center rounded-[2.25rem] border border-dashed border-slate-300 bg-white/65 text-xs font-semibold text-slate-500">
-                      No products are available right now.
-                    </div>
-                  )}
                 </div>
-              </div>
-            </section>
-          </div>
+              </section>
+            </div>
 
-          <AquaReuseDrawer
-            open={showFilters}
-            close={() => setShowFilters(false)}
-            title="Tune your water solution"
-            description="Every choice updates the collection instantly. Refine only what matters to your home."
-            eyebrow="Smart catalogue"
-            size="lg"
-            footer={drawerFooter}
-          >
-            <ShopFiltersPanel
-              filters={filters}
-              onFilterChange={handleFilterChange}
-              categoryOptions={derivedMeta.categories}
-              subcategoryOptions={derivedMeta.subcategories}
-              brandOptions={derivedMeta.brands}
-              priceRange={{
-                min: derivedMeta.priceRange.min,
-                max: derivedMeta.priceRange.max,
-                value: priceValue,
-              }}
+            <FilterDock
+              open={showFilters}
+              onOpen={() => setShowFilters(true)}
+              onClear={clearAllFilters}
+              activeCount={activeFilterChips.length}
+              resultCount={filteredAndSortedProducts.length}
             />
-          </AquaReuseDrawer>
-        </div>
-      )}
+            <FilterSheet
+              open={showFilters}
+              onClose={() => setShowFilters(false)}
+              onReset={clearAllFilters}
+              resultCount={filteredAndSortedProducts.length}
+            >
+              <ShopFiltersPanel
+                filters={filters}
+                onFilterChange={handleFilterChange}
+                categoryOptions={derivedMeta.categories}
+                subcategoryOptions={derivedMeta.subcategories}
+                brandOptions={derivedMeta.brands}
+                priceRange={{
+                  min: derivedMeta.priceRange.min,
+                  max: derivedMeta.priceRange.max,
+                  value: priceValue,
+                }}
+              />
+            </FilterSheet>
+          </div>
+        )}
+      </MotionConfig>
     </AquaLayout>
   );
 };

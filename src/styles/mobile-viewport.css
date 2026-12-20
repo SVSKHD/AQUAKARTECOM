@@ -22,6 +22,9 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
+  /* clip, where supported: same horizontal clipping, but it doesn't make the
+     shell a scroll container, so position: sticky inside pages keeps working. */
+  overflow-x: clip;
 }
 
 @media (max-width: 767px) {
