@@ -1166,10 +1166,31 @@ const AquaDynamicBlogComponent = ({
               </div>
             ) : error ? null : (
               <>
-                <span className="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-100">
-                  <SparklesIcon className="h-3.5 w-3.5" />
-                  {categoryLabel}
-                </span>
+                {/* The article's catalogue relations, as links into the shop. */}
+                <div className="mb-4 flex flex-wrap gap-2">
+                  {blog?.category?.title ? (
+                    <Link
+                      href={`/category/${encodeURIComponent(blog.category.title)}`}
+                      className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-100 transition hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    >
+                      <SparklesIcon className="h-3.5 w-3.5" />
+                      {categoryLabel}
+                    </Link>
+                  ) : (
+                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-100">
+                      <SparklesIcon className="h-3.5 w-3.5" />
+                      {categoryLabel}
+                    </span>
+                  )}
+                  {blog?.subCategory?.title ? (
+                    <Link
+                      href={`/subcategory/${encodeURIComponent(blog.subCategory.title)}`}
+                      className="inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-600 ring-1 ring-slate-200 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    >
+                      {formatTopicLabel(blog.subCategory.title)}
+                    </Link>
+                  ) : null}
+                </div>
 
                 <h1 className="ak-title lg:text-[2rem]">{blog.title}</h1>
 

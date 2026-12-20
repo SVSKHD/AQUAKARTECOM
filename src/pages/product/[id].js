@@ -1,7 +1,9 @@
-import AquaProductRevamp from "@/pageComponents/products/AquaProductRevamp";
+import ProductPage from "@/pageComponents/catalog/ProductPage";
 import AquaProductSeo from "@/components/Layout/seo/productSeo";
 import ProductServiceOperations from "@/services/products";
 import { productSeo } from "@/utils/catalogSeo";
+import { loadCatalogContext } from "@/services/catalogIndex";
+import { buildProductContent } from "@/utils/catalogPage";
 
 const FALLBACK_IMAGE =
   "https://res.cloudinary.com/aquakartproducts/image/upload/v1695408027/android-chrome-384x384_ijvo24.png";
@@ -55,7 +57,7 @@ const parseStockValue = (stock) => {
   return 0;
 };
 
-function AquaDynamicProduct({ product, related, error }) {
+function AquaDynamicProduct({ product, related, content = null, error }) {
   if (error) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-6 text-center">
@@ -104,9 +106,10 @@ function AquaDynamicProduct({ product, related, error }) {
   return (
     <>
       <AquaProductSeo product={seoPayload} />
-      <AquaProductRevamp
+      <ProductPage
         product={product}
         related={related}
+        content={content}
         stockCount={stockCount}
         fallbackImage={FALLBACK_IMAGE}
       />
@@ -127,7 +130,10 @@ export const getServerSideProps = async ({ params, res }) => {
   );
 
   try {
-    const { product, related } = await resolveProductRoute(id);
+    const [{ product, related }, ctx] = await Promise.all([
+      resolveProductRoute(id),
+      loadCatalogContext(),
+    ]);
 
     if (!product) {
       return { notFound: true };
@@ -137,6 +143,7 @@ export const getServerSideProps = async ({ params, res }) => {
       props: {
         product,
         related,
+        content: buildProductContent({ product, ctx }),
         error: "",
       },
     };

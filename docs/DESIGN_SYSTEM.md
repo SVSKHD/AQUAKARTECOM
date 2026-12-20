@@ -42,6 +42,25 @@ differs.
 - The Aqua home (`/`) keeps its sky backdrop, dark mode and workspace header;
   its light-mode ink, greys, accent and title read the shared tokens.
 
+## Catalogue pages
+
+Category, subcategory and product pages share `src/pageComponents/catalog/`:
+`CollectionPage.jsx` (both collection routes), `ProductPage.jsx`, `ProductGallery.jsx`
+(swipe, full-screen pinch/double-tap/wheel zoom) and `parts.jsx` (breadcrumbs, reveal,
+segmented tabs, FAQ accordion, spec comparison, guide cards, product rail).
+
+Content is derived, never invented:
+
+- `src/utils/catalogContent.js` parses product description HTML into specs
+  (`<li><h4>Label</h4><p>Value</p></li>`), notes (`<strong>Important:</strong>`), sections
+  and installation/maintenance sentences; scores blogs by explicit backend relations
+  (product > relatedProducts > subcategory > category) and ranks them by topic words.
+- `src/utils/catalogPage.js` builds each page's navigation, guides, FAQs, comparison and
+  complementary products on the server.
+- `src/services/catalogIndex.js` caches the list endpoints (5 min) for `getServerSideProps`.
+
+A section whose data is missing (warranty, videos, FAQs) is not rendered.
+
 ## Migration status
 
 Status: Not started → Redesigned → Implemented → Tested → Verified.
