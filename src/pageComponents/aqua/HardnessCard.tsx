@@ -533,11 +533,14 @@ export default function HardnessCard({
   }, []);
   const close = () => {
     setOpen(false);
-    anchorRef.current?.querySelector<HTMLElement>("button")?.focus();
+    anchorRef.current
+      ?.querySelector<HTMLElement>("button")
+      ?.focus({ preventScroll: true });
   };
   useEffect(() => {
     if (!open) return;
-    sheetRef.current?.focus();
+    // Without preventScroll this scrolls .aq-root while the sheet slides in.
+    sheetRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };

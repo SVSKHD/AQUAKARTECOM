@@ -66,6 +66,11 @@ textarea::placeholder {
   flex-direction: column;
   position: relative;
   overflow: hidden;
+  /* clip, not just hidden: a hidden box can still be scrolled by script, and
+     any focus() or scrollIntoView() on something below its edge (a sheet
+     mid-entrance) scrolled the whole app, header included. A clip box cannot
+     scroll at all, so the app shell stays put whatever opens inside it. */
+  overflow: clip;
   font-family: var(--font-jakarta), system-ui, sans-serif;
   color: var(--aq-ink);
   background: linear-gradient(
