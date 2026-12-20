@@ -1,4 +1,4 @@
-import ReusableProductCard from "@/components/cards/ProductCardTwo";
+import StoreProductCard from "@/components/cards/StoreProductCard";
 import { motion } from "framer-motion";
 
 const ProductGrid = ({ products = [], viewMode = "grid" }) => {
@@ -35,7 +35,7 @@ const ProductGrid = ({ products = [], viewMode = "grid" }) => {
       animate="visible"
       className={
         viewMode === "grid"
-          ? "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 2xl:grid-cols-4"
+          ? "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 2xl:grid-cols-4"
           : "mx-auto flex max-w-6xl flex-col gap-5"
       }
     >
@@ -46,11 +46,10 @@ const ProductGrid = ({ products = [], viewMode = "grid" }) => {
           className="min-w-0"
           style={{ contentVisibility: "auto", containIntrinsicSize: "420px" }}
         >
-          <ReusableProductCard
+          <StoreProductCard
             product={product}
-            viewMode={viewMode}
-            variant="standard"
-            imagePriority={index < 4}
+            view={viewMode === "list" ? "list" : "grid"}
+            priority={index < 4}
           />
         </motion.div>
       ))}

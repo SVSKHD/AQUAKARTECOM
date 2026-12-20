@@ -34,7 +34,7 @@ import {
   ChevronRightIcon as ArrowNextIcon,
 } from "@heroicons/react/20/solid";
 import useEmblaCarousel from "embla-carousel-react";
-import ReusableProductCard from "@/components/cards/ProductCardTwo";
+import StoreProductCard from "@/components/cards/StoreProductCard";
 import ProductSwipeDeck from "@/components/cards/ProductSwipeDeck.jsx";
 import Link from "next/link";
 import AquaImage from "@/components/images/AquaImage";
@@ -80,10 +80,10 @@ const ProductCarousel = ({ products }) => {
           {products.map((item, idx) => (
             <div
               key={item?._id || idx}
-              className="flex min-w-0 shrink-0 grow-0 basis-[85%] pl-4 sm:basis-1/2 xl:basis-1/3"
+              className="flex min-w-0 shrink-0 grow-0 basis-[62%] pl-4 sm:basis-1/2 xl:basis-1/3"
             >
               <div className="w-full">
-                <ReusableProductCard product={item} variant="standard" />
+                <StoreProductCard product={item} />
               </div>
             </div>
           ))}
@@ -1166,14 +1166,33 @@ const AquaDynamicBlogComponent = ({
               </div>
             ) : error ? null : (
               <>
-                <span className="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-100">
-                  <SparklesIcon className="h-3.5 w-3.5" />
-                  {categoryLabel}
-                </span>
+                {/* The article's catalogue relations, as links into the shop. */}
+                <div className="mb-4 flex flex-wrap gap-2">
+                  {blog?.category?.title ? (
+                    <Link
+                      href={`/category/${encodeURIComponent(blog.category.title)}`}
+                      className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-100 transition hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    >
+                      <SparklesIcon className="h-3.5 w-3.5" />
+                      {categoryLabel}
+                    </Link>
+                  ) : (
+                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-100">
+                      <SparklesIcon className="h-3.5 w-3.5" />
+                      {categoryLabel}
+                    </span>
+                  )}
+                  {blog?.subCategory?.title ? (
+                    <Link
+                      href={`/subcategory/${encodeURIComponent(blog.subCategory.title)}`}
+                      className="inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-600 ring-1 ring-slate-200 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    >
+                      {formatTopicLabel(blog.subCategory.title)}
+                    </Link>
+                  ) : null}
+                </div>
 
-                <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 xl:text-4xl">
-                  {blog.title}
-                </h1>
+                <h1 className="ak-title lg:text-[2rem]">{blog.title}</h1>
 
                 {/* Author */}
                 <div className="mt-6 flex items-center gap-3 border-y border-slate-200 py-4">
@@ -1921,10 +1940,9 @@ const AquaDynamicBlogComponent = ({
                       </div>
                       <div className="grid gap-4 sm:grid-cols-2">
                         {initialAttached.map((product) => (
-                          <ReusableProductCard
+                          <StoreProductCard
                             key={product._id}
                             product={product}
-                            variant="standard"
                           />
                         ))}
                       </div>

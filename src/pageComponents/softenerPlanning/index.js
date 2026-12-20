@@ -13,7 +13,7 @@ import {
 } from "react-icons/fa";
 import AquaLayout from "@/components/Layout/Layout";
 import AquaAppLoader from "@/components/common/AquaAppLoader";
-import ReusableProductCard from "@/components/cards/ProductCardTwo";
+import StoreProductCard from "@/components/cards/StoreProductCard";
 import AquaEnquireForm from "@/components/common/commonDialogs/enquireForm";
 import { useAuth } from "@/context/AuthContext";
 import ProductServiceOperations from "@/services/products";
@@ -180,7 +180,7 @@ const InstallationGallery = ({ sections = [], loading = false }) => {
 
   if (loading) {
     return (
-      <section className="mt-8 animate-pulse rounded-[1.75rem] border border-white bg-white/90 p-5 shadow-sm sm:p-7">
+      <section className="mt-8 animate-pulse rounded-3xl border border-white bg-white/90 p-5 shadow-sm sm:p-7">
         <div className="h-5 w-44 rounded-full bg-slate-200" />
         <div className="mt-5 aspect-[16/8] rounded-2xl bg-slate-200" />
       </section>
@@ -191,7 +191,7 @@ const InstallationGallery = ({ sections = [], loading = false }) => {
   const active = images[activeIndex] || images[0];
 
   return (
-    <section className="mt-8 overflow-hidden rounded-[1.75rem] border border-white bg-white/92 p-5 shadow-[0_24px_70px_rgba(15,23,42,0.08)] sm:p-7">
+    <section className="mt-8 overflow-hidden rounded-3xl border border-white bg-white/92 p-5 shadow-[0_24px_70px_rgba(15,23,42,0.08)] sm:p-7">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <span className="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-700">
@@ -390,7 +390,7 @@ const AquaSoftenerPlannerComponent = () => {
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700">
                 Aquakart Softener Planner
               </span>
-              <h1 className="mt-2 text-3xl font-black tracking-[-0.055em] text-slate-950 sm:text-5xl">
+              <h1 className="ak-title mt-2">
                 {complete
                   ? "Your best-fit softeners"
                   : displayName
@@ -436,14 +436,11 @@ const AquaSoftenerPlannerComponent = () => {
                 <>
                   <div className="grid gap-6 md:grid-cols-2">
                     {recommendations.map((product, index) => (
-                      <div
-                        key={product._id || product.slug}
-                        className="relative"
-                      >
-                        <span className="absolute left-5 top-5 z-30 rounded-full bg-slate-950 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg">
+                      <div key={product._id || product.slug}>
+                        <p className="mb-2 text-xs font-semibold text-emerald-700">
                           {index === 0 ? "Best match" : "Alternative"}
-                        </span>
-                        <ReusableProductCard product={product} padded />
+                        </p>
+                        <StoreProductCard product={product} />
                       </div>
                     ))}
                   </div>
@@ -503,7 +500,7 @@ const AquaSoftenerPlannerComponent = () => {
             </section>
           ) : (
             <section className="mt-8 grid gap-6 lg:grid-cols-[0.72fr_1.28fr]">
-              <aside className="rounded-[1.75rem] bg-slate-950 p-6 text-white shadow-[0_24px_70px_rgba(15,23,42,0.16)] sm:p-8">
+              <aside className="rounded-3xl bg-slate-950 p-6 text-white shadow-[0_24px_70px_rgba(15,23,42,0.16)] sm:p-8">
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-400 text-slate-950">
                   <QuestionIcon size={19} />
                 </span>
@@ -544,7 +541,7 @@ const AquaSoftenerPlannerComponent = () => {
                 </div>
               </aside>
 
-              <div className="rounded-[1.75rem] border border-white bg-white/90 p-5 shadow-[0_24px_70px_rgba(15,23,42,0.08)] sm:p-8">
+              <div className="rounded-3xl border border-white bg-white/90 p-5 shadow-[0_24px_70px_rgba(15,23,42,0.08)] sm:p-8">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={question.key}

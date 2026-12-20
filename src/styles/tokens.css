@@ -1,0 +1,69 @@
+/* ╔═══════════════════════════════════════════════════════════╗
+   ║  AQUAKART DESIGN TOKENS — the single source of truth.      ║
+   ║  Every storefront page, sheet and shell reads these.       ║
+   ║  Palette rule: neutrals = slate/ink, accent = emerald,     ║
+   ║  status = rose (error) / amber (warning). No indigo,       ║
+   ║  purple or violet, no gradient text. See                   ║
+   ║  docs/DESIGN_SYSTEM.md.                                    ║
+   ╚═══════════════════════════════════════════════════════════╝ */
+:root {
+  /* colour */
+  --ak-canvas: #f6faf9;
+  --ak-canvas-2: #eef6f4;
+  --ak-surface: #ffffff;
+  --ak-surface-2: #f1f6f5;
+  --ak-line: rgba(11, 27, 43, 0.09);
+  --ak-line-strong: rgba(11, 27, 43, 0.16);
+  --ak-ink: #0b1b2b;
+  --ak-ink-2: #475467;
+  --ak-ink-3: #667085;
+  --ak-accent: #047857; /* emerald-700: 5.5:1 on white */
+  --ak-accent-strong: #065f46;
+  --ak-accent-soft: #e6f4ef;
+  --ak-highlight: #a16207; /* ratings, savings emphasis */
+  --ak-danger: #be123c;
+  --ak-warning: #b45309;
+
+  /* type */
+  --ak-font:
+    var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ak-font-display: var(--font-bricolage), var(--ak-font);
+  --ak-title: clamp(1.875rem, 1.35rem + 2.2vw, 2.75rem); /* 30 → 44px */
+  --ak-title-weight: 600;
+  --ak-title-tracking: -0.025em;
+  --ak-section: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); /* 22 → 28px */
+  --ak-lede: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem); /* 15 → 17px */
+  --ak-eyebrow: 0.75rem;
+
+  /* layout */
+  --ak-container: 1280px;
+  --ak-container-read: 768px;
+  --ak-gutter: 1rem;
+  --ak-header-offset: 6rem;
+
+  /* shape + depth */
+  --ak-radius-field: 1rem;
+  --ak-radius-card: 1.5rem;
+  --ak-radius-sheet: 1.75rem;
+  --ak-shadow-1: 0 1px 2px rgba(11, 27, 43, 0.05);
+  --ak-shadow-2: 0 12px 32px -16px rgba(11, 27, 43, 0.18);
+  --ak-shadow-3: 0 24px 60px -24px rgba(11, 27, 43, 0.28);
+
+  /* motion */
+  --ak-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ak-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ak-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ak-dur-press: 140ms;
+  --ak-dur-reveal: 220ms;
+  --ak-dur-panel: 360ms;
+}
+@media (min-width: 640px) {
+  :root {
+    --ak-gutter: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --ak-gutter: 2rem;
+  }
+}

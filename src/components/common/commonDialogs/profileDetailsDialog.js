@@ -136,7 +136,7 @@ const ProfileDetailsDialog = ({
               value={formValues.firstName}
               onChange={handleChange}
               placeholder="First name"
-              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
@@ -155,7 +155,7 @@ const ProfileDetailsDialog = ({
               value={formValues.lastName}
               onChange={handleChange}
               placeholder="Last name"
-              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
@@ -174,7 +174,7 @@ const ProfileDetailsDialog = ({
               value={formValues.email}
               onChange={handleChange}
               placeholder="name@example.com"
-              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
@@ -194,7 +194,7 @@ const ProfileDetailsDialog = ({
               onChange={handleChange}
               maxLength={10}
               placeholder="Primary contact number"
-              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
@@ -214,7 +214,7 @@ const ProfileDetailsDialog = ({
               onChange={handleChange}
               maxLength={10}
               placeholder="Optional backup number"
-              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
@@ -235,18 +235,18 @@ const ProfileDetailsDialog = ({
               birthday
             />
             {dobSummary && (
-              <div className="mt-2 flex flex-wrap items-center gap-2 rounded-xl bg-indigo-50/80 px-3 py-2 text-xs text-indigo-700">
+              <div className="mt-2 flex flex-wrap items-center gap-2 rounded-xl bg-emerald-50/80 px-3 py-2 text-xs text-emerald-700">
                 {dobSummary.ageLabel && (
                   <span className="font-semibold">
                     {dobSummary.ageLabel} young
                   </span>
                 )}
                 {dobSummary.birthdayToday ? (
-                  <span className="inline-flex items-center rounded-full bg-indigo-600 px-2 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-semibold text-white">
                     Happy Birthday! 🎉
                   </span>
                 ) : (
-                  <span className="text-indigo-600">
+                  <span className="text-emerald-700">
                     {dobSummary.daysUntilBirthday} day
                     {dobSummary.daysUntilBirthday !== 1 ? "s" : ""} until your
                     next birthday
@@ -268,7 +268,7 @@ const ProfileDetailsDialog = ({
           </button>
           <button
             type="submit"
-            className="inline-flex items-center justify-center rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-indigo-400"
+            className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-emerald-400"
             disabled={isSubmitting}
           >
             {isSubmitting ? "Saving..." : "Save changes"}

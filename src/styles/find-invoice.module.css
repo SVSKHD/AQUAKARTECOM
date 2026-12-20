@@ -1,8 +1,8 @@
 .page {
-  --ink: #071a25;
-  --muted: #62767d;
+  --ink: var(--ak-ink);
+  --muted: var(--ak-ink-3);
   --line: rgba(183, 211, 204, 0.72);
-  --green: #008b68;
+  --green: var(--ak-accent);
   min-height: 76vh;
   overflow: hidden;
   background:
@@ -95,9 +95,11 @@
 .intro h1 {
   max-width: 500px;
   margin: 13px 0 0;
-  font-size: clamp(34px, 7vw, 50px);
-  letter-spacing: -0.058em;
-  line-height: 0.98;
+  font-family: var(--ak-font-display);
+  font-size: var(--ak-title);
+  font-weight: var(--ak-title-weight);
+  letter-spacing: var(--ak-title-tracking);
+  line-height: 1.08;
 }
 
 .intro > p {
@@ -551,10 +553,6 @@
   .intro,
   .interaction {
     padding: 34px 21px;
-  }
-
-  .intro h1 {
-    font-size: 42px;
   }
 
   .interaction {

@@ -17,6 +17,8 @@ const HINT_MS = 3600;
 const NUDGE_MS = 6500;
 // Phones: show the slider for a moment, then shrink to the round avatar.
 const COMPACT_AFTER_MS = 7000;
+// …or as soon as the page is scrolled this far.
+const SCROLL_COMPACT_PX = 80;
 // Share of the track the knob must pass to open on release.
 const OPEN_AT = 0.6;
 
@@ -66,10 +68,21 @@ const AssistantLauncher = forwardRef(function AssistantLauncher(
     return () => clearInterval(t);
   }, [reduceMotion]);
 
+  // Shrink sooner once the visitor starts reading: the full pill sits over
+  // page content on a phone, the round avatar keeps to the corner.
   useEffect(() => {
     if (!isPhone()) return undefined;
     const t = setTimeout(() => setCompact(true), COMPACT_AFTER_MS);
-    return () => clearTimeout(t);
+    const onScroll = () => {
+      if (window.scrollY < SCROLL_COMPACT_PX) return;
+      setCompact(true);
+      window.removeEventListener("scroll", onScroll);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // An occasional nudge to the right shows that the knob slides.

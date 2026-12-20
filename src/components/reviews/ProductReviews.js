@@ -104,8 +104,7 @@ const ReviewCard = ({
   };
 
   return (
-    <article className="relative overflow-hidden rounded-[1.4rem] border border-white/80 bg-white/82 p-4 shadow-[0_18px_55px_rgba(15,23,42,0.07)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_65px_rgba(15,23,42,0.1)] sm:p-5">
-      <div className="absolute -right-10 -top-12 h-28 w-28 rounded-full bg-emerald-200/30 blur-3xl" />
+    <article className="relative overflow-hidden rounded-3xl border border-white/80 bg-white/82 p-4 shadow-[0_18px_55px_rgba(15,23,42,0.07)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_65px_rgba(15,23,42,0.1)] sm:p-5">
       <div className="relative flex items-start gap-3">
         <div className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-sm font-black text-white shadow-lg shadow-emerald-500/20">
           {displayName?.[0]?.toUpperCase() || <User className="h-4 w-4" />}
@@ -397,8 +396,7 @@ const ProductReviews = ({
 
   return (
     <section>
-      <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(145deg,#020617_0%,#0f172a_62%,#064e3b_145%)] p-5 text-white shadow-[0_26px_80px_rgba(15,23,42,0.2)] sm:p-7">
-        <div className="absolute -right-16 -top-20 h-52 w-52 rounded-full bg-emerald-400/20 blur-3xl" />
+      <div className="relative overflow-hidden rounded-3xl bg-[linear-gradient(145deg,#020617_0%,#0f172a_62%,#064e3b_145%)] p-5 text-white shadow-[0_26px_80px_rgba(15,23,42,0.2)] sm:p-7">
         <div className="relative flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-emerald-300 ring-1 ring-white/10">
             <MessageSquare className="h-5 w-5" />

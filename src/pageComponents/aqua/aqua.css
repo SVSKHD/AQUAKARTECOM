@@ -22,15 +22,18 @@ textarea::placeholder {
 }
 
 .aq-root {
-  --aq-ink: #071a25;
-  --aq-mut: #5f6f78;
+  /* Light mode reads the shared storefront tokens (styles/tokens.css) so the
+     home and the shop use the same ink, text greys and accent. Dark mode
+     keeps its own values below. */
+  --aq-ink: var(--ak-ink);
+  --aq-mut: var(--ak-ink-3);
   --aq-mut2: #8a989f;
-  --aq-body: #3d4f58;
+  --aq-body: var(--ak-ink-2);
   --aq-mint: #e5f8f2;
   --aq-mintrgb: 229, 248, 242;
   --aq-mintbd: #bfe6da;
-  --aq-mintink: #006e53;
-  --aq-mintink2: #064e3d;
+  --aq-mintink: var(--ak-accent);
+  --aq-mintink2: var(--ak-accent-strong);
   --aq-bd: #dfe9e7;
   --aq-tint: #f3f8f7;
   --aq-bg1: #f4fcfe;
@@ -219,9 +222,9 @@ textarea::placeholder {
   cursor: not-allowed;
 }
 .aq-btn-primary {
-  background: #008b68;
+  background: var(--ak-accent);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(0, 139, 104, 0.28);
+  box-shadow: 0 10px 24px rgba(4, 120, 87, 0.28);
 }
 .aq-btn-primary:hover:not(:disabled) {
   background: #00785a;
@@ -237,7 +240,7 @@ textarea::placeholder {
     0 6px 16px rgba(7, 26, 37, 0.16);
 }
 .aq-btn-dark:hover:not(:disabled) {
-  background: #008b68;
+  background: var(--ak-accent);
 }
 .aq-btn-glass {
   border: 1px solid rgba(var(--aq-gl), 0.85);
@@ -1732,8 +1735,8 @@ textarea::placeholder {
 }
 .aq-dock-product-cart[data-on="true"] {
   color: #fff;
-  border-color: #008b68;
-  background: #008b68;
+  border-color: var(--ak-accent);
+  background: var(--ak-accent);
 }
 .aq-dock-product-tick {
   position: absolute;
@@ -1743,10 +1746,10 @@ textarea::placeholder {
   height: 12px;
   border-radius: 50%;
   background: #fff;
-  color: #008b68;
+  color: var(--ak-accent);
   display: grid;
   place-items: center;
-  box-shadow: 0 0 0 1px #008b68;
+  box-shadow: 0 0 0 1px var(--ak-accent);
 }
 .aq-dock-coupon {
   margin-top: 5px;
@@ -2901,7 +2904,7 @@ textarea::placeholder {
   outline-offset: 2px;
 }
 .aq-pf-navtab[aria-selected="true"] svg {
-  color: #008b68;
+  color: var(--ak-accent);
 }
 .aq-pf-navtab .aq-dock-count {
   margin-left: auto;
@@ -3163,7 +3166,7 @@ button.aq-pf-stat:focus-visible {
 }
 .aq-pf-addr-icon {
   flex-shrink: 0;
-  color: #008b68;
+  color: var(--ak-accent);
 }
 .aq-pf-addr-text {
   flex: 1;
@@ -3429,7 +3432,7 @@ button.aq-pf-stat:focus-visible {
   justify-content: center;
   gap: 1px;
   padding: 8px 4px;
-  background: linear-gradient(160deg, #10bfa4, #008b68);
+  background: linear-gradient(160deg, #10bfa4, var(--ak-accent));
   color: #fff;
   text-align: center;
 }
@@ -3549,7 +3552,7 @@ button.aq-pf-stat:focus-visible {
   place-items: center;
   border-radius: 9px;
   background: rgba(16, 191, 164, 0.14);
-  color: #008b68;
+  color: var(--ak-accent);
 }
 .aq-paymethod-text {
   flex: 1;
@@ -3962,7 +3965,7 @@ button.aq-pf-stat:focus-visible {
   cursor: pointer;
 }
 .aq-blogbar-listen[aria-pressed="true"] {
-  background: #008b68;
+  background: var(--ak-accent);
   color: #fff;
 }
 .aq-blogbar-body {
@@ -4246,7 +4249,7 @@ button.aq-pf-stat:focus-visible {
   display: inline-grid;
   place-items: center;
   border-radius: 999px;
-  background: #008b68;
+  background: var(--ak-accent);
   color: #fff;
   font-size: 11px;
   font-weight: 800;
@@ -7098,11 +7101,16 @@ button.aq-pf-buy {
   padding: 0 18px;
   gap: 8px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #12c7a8 0%, #008b68 60%, #00785a 100%);
+  background: linear-gradient(
+    135deg,
+    #12c7a8 0%,
+    var(--ak-accent) 60%,
+    #00785a 100%
+  );
   color: #fff;
   font-size: 14.5px;
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(0, 139, 104, 0.32);
+  box-shadow: 0 8px 22px rgba(4, 120, 87, 0.32);
 }
 .aq-cartbar-next:hover:not(:disabled) {
   filter: brightness(1.06);
@@ -7795,7 +7803,7 @@ button.aq-pf-buy {
 }
 .aq-paytl-step[data-state="active"] .aq-paytl-dot {
   border-color: #10bfa4;
-  color: #008b68;
+  color: var(--ak-accent);
   box-shadow: 0 0 0 4px rgba(16, 191, 164, 0.18);
 }
 .aq-paytl-step[data-state="warn"] .aq-paytl-dot {
@@ -8629,7 +8637,12 @@ button.aq-pf-buy {
   height: 54px;
   border-radius: 16px;
   font-size: 15.5px;
-  background: linear-gradient(135deg, #12c7a8 0%, #008b68 55%, #00785a 100%);
+  background: linear-gradient(
+    135deg,
+    #12c7a8 0%,
+    var(--ak-accent) 55%,
+    #00785a 100%
+  );
 }
 .aq-paybtn:disabled {
   background: #9fcfc2;
@@ -8639,7 +8652,7 @@ button.aq-pf-buy {
 .aq-paybtn[data-ready="true"] {
   box-shadow:
     0 0 0 1px rgba(16, 191, 164, 0.45),
-    0 10px 28px rgba(0, 139, 104, 0.35),
+    0 10px 28px rgba(4, 120, 87, 0.35),
     0 0 26px rgba(16, 191, 164, 0.4);
 }
 /* Ready: a plain white button so the rainbow border is what you see. */
@@ -8724,27 +8737,27 @@ button.aq-pf-buy {
   0%,
   100% {
     box-shadow:
-      0 10px 28px rgba(0, 139, 104, 0.3),
+      0 10px 28px rgba(4, 120, 87, 0.3),
       0 0 22px rgba(255, 59, 48, 0.4);
   }
   20% {
     box-shadow:
-      0 10px 28px rgba(0, 139, 104, 0.3),
+      0 10px 28px rgba(4, 120, 87, 0.3),
       0 0 22px rgba(255, 204, 0, 0.45);
   }
   40% {
     box-shadow:
-      0 10px 28px rgba(0, 139, 104, 0.3),
+      0 10px 28px rgba(4, 120, 87, 0.3),
       0 0 22px rgba(52, 199, 89, 0.45);
   }
   60% {
     box-shadow:
-      0 10px 28px rgba(0, 139, 104, 0.3),
+      0 10px 28px rgba(4, 120, 87, 0.3),
       0 0 22px rgba(10, 132, 255, 0.45);
   }
   80% {
     box-shadow:
-      0 10px 28px rgba(0, 139, 104, 0.3),
+      0 10px 28px rgba(4, 120, 87, 0.3),
       0 0 22px rgba(191, 90, 242, 0.45);
   }
 }
@@ -8771,7 +8784,7 @@ button.aq-pf-buy {
   background-color: rgba(249, 115, 22, 0.1);
 }
 .aq-amt[data-dir="down"] {
-  color: #008b68;
+  color: var(--ak-accent);
   background-color: rgba(16, 191, 164, 0.12);
 }
 .aq-qty-bump {
@@ -8855,7 +8868,12 @@ button.aq-pf-buy {
 }
 /* Updating the price: the Pay button keeps its colour and size, just waits. */
 .aq-paybtn[data-updating="true"]:disabled {
-  background: linear-gradient(135deg, #12c7a8 0%, #008b68 55%, #00785a 100%);
+  background: linear-gradient(
+    135deg,
+    #12c7a8 0%,
+    var(--ak-accent) 55%,
+    #00785a 100%
+  );
   opacity: 0.82;
   cursor: progress;
 }
@@ -9037,7 +9055,7 @@ button.aq-pf-buy {
   height: 28px;
   margin-left: auto;
   border-radius: 50%;
-  background: #008b68;
+  background: var(--ak-accent);
   color: #fff;
 }
 
@@ -9228,7 +9246,7 @@ button.aq-pf-buy {
 .aq-pd-price em {
   font-style: normal;
   font-weight: 700;
-  color: #008b68;
+  color: var(--ak-accent);
 }
 .aq-pd-stock {
   margin-right: auto;
@@ -9299,8 +9317,8 @@ button.aq-pf-buy {
   outline-offset: 2px;
 }
 .aq-pd-cmp[data-on="true"] {
-  border-color: #008b68;
-  background: #008b68;
+  border-color: var(--ak-accent);
+  background: var(--ak-accent);
   color: #fff;
 }
 .aq-pd-row:has(.aq-pd-cmp[data-on="true"]) {
@@ -9336,7 +9354,7 @@ button.aq-pf-buy {
 }
 .aq-pd-tool[data-on="true"] {
   border-color: #10bfa4;
-  background: #008b68;
+  background: var(--ak-accent);
   color: #fff;
 }
 .aq-pd-tool[data-kind="fav"][data-on="true"] {
@@ -9867,9 +9885,9 @@ button.aq-pf-buy {
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: linear-gradient(135deg, #10bfa4, #008b68);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent));
   color: #fff;
-  box-shadow: 0 6px 14px rgba(0, 139, 104, 0.3);
+  box-shadow: 0 6px 14px rgba(4, 120, 87, 0.3);
 }
 .aq-quiz-heading {
   flex: 1;
@@ -9914,7 +9932,7 @@ button.aq-pf-buy {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #10bfa4, #008b68);
+  background: linear-gradient(90deg, #10bfa4, var(--ak-accent));
   transform-origin: 0 50%;
   transform: scaleX(var(--aq-quiz-p));
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -9999,9 +10017,9 @@ button.aq-pf-buy {
 }
 .aq-quiz-opt[aria-pressed="true"] {
   border-color: transparent;
-  background: linear-gradient(135deg, #10bfa4, #008b68);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent));
   color: #fff;
-  box-shadow: 0 4px 12px rgba(0, 139, 104, 0.28);
+  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.28);
 }
 .aq-quiz-text {
   width: 100%;
@@ -10056,13 +10074,13 @@ button.aq-pf-buy {
   padding: 0 16px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #10bfa4, #008b68 70%);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent) 70%);
   color: #fff;
   font: inherit;
   font-size: 13.5px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 8px 18px rgba(0, 139, 104, 0.28);
+  box-shadow: 0 8px 18px rgba(4, 120, 87, 0.28);
   transition:
     transform 0.15s,
     box-shadow 0.2s;
@@ -10613,9 +10631,9 @@ button.aq-pf-buy {
 }
 .aq-stage-compare[data-ready="true"] {
   border-color: transparent;
-  background: linear-gradient(135deg, #10bfa4, #008b68 70%);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent) 70%);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(0, 139, 104, 0.25);
+  box-shadow: 0 8px 20px rgba(4, 120, 87, 0.25);
 }
 /* Section labels in the blog reader's rail style: mint, with a count. */
 .aq-stage-kicker {
@@ -10749,7 +10767,7 @@ button.aq-pf-buy {
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: linear-gradient(135deg, #10bfa4, #008b68);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent));
   color: #fff;
 }
 .aq-stage-starter-text {
@@ -10806,13 +10824,13 @@ button.aq-pf-buy {
   padding: 0 14px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #10bfa4, #008b68);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent));
   color: #fff;
   font: inherit;
   font-size: 12.5px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 8px 18px rgba(0, 139, 104, 0.3);
+  box-shadow: 0 8px 18px rgba(4, 120, 87, 0.3);
   animation: aqQuizRise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .aq-quiz-done {
@@ -10895,7 +10913,7 @@ button.aq-pf-buy {
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: linear-gradient(90deg, #10bfa4, #008b68);
+  background: linear-gradient(90deg, #10bfa4, var(--ak-accent));
   transform-origin: 0 50%;
   transform: scaleX(var(--aq-read));
   transition: transform 0.1s linear;
@@ -11024,7 +11042,7 @@ button.aq-pf-buy {
   padding: 16px 18px;
   border-radius: 20px;
   background:
-    linear-gradient(135deg, rgba(16, 191, 164, 0.1), rgba(0, 139, 104, 0.04)),
+    linear-gradient(135deg, rgba(16, 191, 164, 0.1), rgba(4, 120, 87, 0.04)),
     var(--aq-surf);
   border: 1px solid rgba(16, 191, 164, 0.22);
 }
@@ -11083,7 +11101,7 @@ button.aq-pf-buy {
   bottom: 0.2em;
   width: 4px;
   border-radius: 4px;
-  background: linear-gradient(#10bfa4, #008b68);
+  background: linear-gradient(#10bfa4, var(--ak-accent));
 }
 .aq-blogart-body ul {
   margin: 0 0 18px;
@@ -11143,7 +11161,7 @@ button.aq-pf-buy {
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: linear-gradient(135deg, #10bfa4, #008b68);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent));
 }
 .aq-blogart-ask-text {
   flex: 1;
@@ -11228,7 +11246,7 @@ button.aq-pf-buy {
   background: linear-gradient(
     135deg,
     rgba(16, 191, 164, 0.18),
-    rgba(0, 139, 104, 0.08)
+    rgba(4, 120, 87, 0.08)
   );
   color: var(--aq-mintink);
 }
@@ -11478,17 +11496,17 @@ button.aq-pf-buy {
   place-items: center;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(135deg, #10bfa4, #008b68);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent));
   color: #fff;
   cursor: pointer;
-  box-shadow: 0 6px 14px rgba(0, 139, 104, 0.28);
+  box-shadow: 0 6px 14px rgba(4, 120, 87, 0.28);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 }
 .aq-rail-cart:hover:not(:disabled) {
   transform: scale(1.06);
-  box-shadow: 0 8px 18px rgba(0, 139, 104, 0.36);
+  box-shadow: 0 8px 18px rgba(4, 120, 87, 0.36);
 }
 .aq-rail-cart[data-on] {
   background: var(--aq-mint);
@@ -11954,7 +11972,7 @@ button.aq-pf-buy {
   height: 42px;
   justify-content: center;
   gap: 8px;
-  background: #008b68;
+  background: var(--ak-accent);
   color: #fff;
   font-size: 13.5px;
   font-weight: 600;

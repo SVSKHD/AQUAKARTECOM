@@ -2,16 +2,16 @@
    <body>, outside .page, so it carries its own copy of the pay tokens. */
 
 .root {
-  --aq-ink: #071a25;
-  --aq-mut: #5f6f78;
+  --aq-ink: var(--ak-ink);
+  --aq-mut: var(--ak-ink-3);
   --aq-mut2: #8a989f;
-  --aq-body: #3d4f58;
+  --aq-body: var(--ak-ink-2);
   --aq-mint: #e5f8f2;
   --aq-mintbd: #bfe6da;
-  --aq-mintink: #006e53;
+  --aq-mintink: var(--ak-accent);
   --aq-bd: rgba(7, 26, 37, 0.08);
   --aq-tint: rgba(243, 248, 247, 0.7);
-  --pay-green: #008b68;
+  --pay-green: var(--ak-accent);
   --glass: rgba(255, 255, 255, 0.62);
   --glass-hi: rgba(255, 255, 255, 0.82);
   --glass-bd: rgba(255, 255, 255, 0.75);
@@ -677,7 +677,7 @@
 .primary {
   color: #fff;
   border: 0;
-  background: linear-gradient(135deg, #10bfa4, #008b68);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent));
   box-shadow: 0 10px 22px -12px rgba(0, 139, 104, 0.8);
 }
 .ghost {
@@ -785,7 +785,7 @@
 .chat .me {
   align-self: flex-end;
   color: #fff;
-  background: linear-gradient(135deg, #10bfa4, #008b68);
+  background: linear-gradient(135deg, #10bfa4, var(--ak-accent));
   border-bottom-right-radius: 6px;
 }
 .chat .bot {

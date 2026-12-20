@@ -166,7 +166,7 @@ const AquaLayout = (props) => {
               </p>
               <button
                 onClick={handleRetry}
-                className="px-6 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold rounded-full shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-300 hover:scale-105 active:scale-95"
+                className="px-6 py-2.5 bg-slate-950 text-white font-semibold rounded-full transition-colors duration-200 hover:bg-emerald-800 active:scale-[0.98]"
               >
                 Retry
               </button>

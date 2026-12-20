@@ -22,13 +22,13 @@ export default function AquaPrivacyPolicyComponent() {
       title: "Purpose & Scope",
       description:
         "We collect data to enhance your shopping experience—from browsing to purchase. We aim for transparency in all our interactions so you can shop with confidence.",
-      icon: <EyeSlashIcon className="w-6 h-6 text-emerald-600" />,
+      icon: <EyeSlashIcon className="w-6 h-6 text-emerald-700" />,
     },
     {
       title: "Data Collection",
       description:
         "We collect emails and passwords for authentication, phone numbers for accurate delivery updates, and offer optional saved payment methods for your convenience. This ensures a seamless and personalized experience.",
-      icon: <FingerPrintIcon className="w-6 h-6 text-indigo-600" />,
+      icon: <FingerPrintIcon className="w-6 h-6 text-emerald-700" />,
     },
     {
       title: "Security Measures",
@@ -57,27 +57,22 @@ export default function AquaPrivacyPolicyComponent() {
       title: "Your Rights",
       description:
         "You retain full control over your data. You have the right to access, amend, erase, or withdraw consent for specific data uses at any time.",
-      icon: <ShieldCheckIcon className="w-6 h-6 text-purple-600" />,
+      icon: <ShieldCheckIcon className="w-6 h-6 text-emerald-700" />,
     },
   ];
 
   return (
     <AquaLayout>
       {/* Global Background */}
-      <div className="fixed inset-0 bg-slate-50 z-[-1]">
-        <div className="absolute top-[10%] right-[10%] w-[50%] h-[50%] rounded-full bg-emerald-100/40 blur-[120px]" />
-        <div className="absolute bottom-[10%] left-[10%] w-[50%] h-[50%] rounded-full bg-indigo-100/40 blur-[120px]" />
-      </div>
+      <div className="fixed inset-0 bg-slate-50 z-[-1]"></div>
 
       <div className="relative isolate py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-sm font-medium text-indigo-800 mb-6">
+            <div className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-emerald-800 mb-6">
               <ShieldCheckIcon className="mr-2 h-4 w-4" /> Trusted & Secure
             </div>
-            <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-              Privacy Policy
-            </h1>
+            <h1 className="ak-title">Privacy Policy</h1>
             <p className="mt-6 text-lg leading-8 text-slate-600">
               Your privacy is our priority. We are committed to transparency in
               how we collect, use, and safeguard your data.

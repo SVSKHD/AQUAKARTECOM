@@ -27,14 +27,6 @@ const AquaUserGreet = ({ userName = "there" }) => {
       data-dashboard-greeting
       className="relative overflow-hidden rounded-3xl bg-slate-950 p-6 text-white sm:p-8"
     >
-      <div
-        className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-500/25 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-24 right-32 h-48 w-48 rounded-full bg-sky-500/20 blur-3xl"
-        aria-hidden="true"
-      />
       <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-emerald-300">{greeting}</p>

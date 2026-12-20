@@ -105,4 +105,28 @@ describe("AssistantLauncher (slide to ask)", () => {
     expect(button).toHaveAttribute("data-compact", "true");
     mm.mockRestore();
   });
+
+  it("shrinks to the round avatar on phones as soon as the page scrolls", () => {
+    const mm = vi.spyOn(window, "matchMedia").mockImplementation((q) => ({
+      matches: q.includes("max-width: 639px"),
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    }));
+    const { button } = setup();
+    act(() => {
+      window.scrollY = 40;
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(button).toHaveAttribute("data-compact", "false");
+    act(() => {
+      window.scrollY = 120;
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(button).toHaveAttribute("data-compact", "true");
+    window.scrollY = 0;
+    mm.mockRestore();
+  });
 });

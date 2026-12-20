@@ -44,7 +44,7 @@ const addressesMatch = (addressA, addressB) => {
 };
 
 const AddressHandHint = ({ text }) => (
-  <div className="inline-flex w-full items-center gap-3 rounded-2xl bg-indigo-50/70 px-4 py-3 text-sm font-medium text-indigo-700 shadow-sm ring-1 ring-indigo-100 sm:max-w-md">
+  <div className="inline-flex w-full items-center gap-3 rounded-2xl bg-emerald-50/70 px-4 py-3 text-sm font-medium text-emerald-700 shadow-sm ring-1 ring-emerald-100 sm:max-w-md">
     <span className="text-2xl animate-bounce" role="img" aria-hidden="true">
       👆
     </span>
@@ -185,7 +185,7 @@ const AquaCheckoutComponent = () => {
 
   const stepStyles = {
     complete: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    current: "border-indigo-200 bg-indigo-50 text-indigo-600",
+    current: "border-emerald-200 bg-emerald-50 text-emerald-700",
     upcoming: "border-gray-200 bg-white text-gray-400",
   };
 
@@ -533,7 +533,7 @@ const AquaCheckoutComponent = () => {
             <button
               type="button"
               onClick={openAuthDialog}
-              className="mt-6 inline-flex items-center justify-center rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500"
+              className="mt-6 inline-flex items-center justify-center rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-500"
             >
               <FaSignInAlt className="mr-2 h-4 w-4" />
               Login to continue
@@ -541,25 +541,23 @@ const AquaCheckoutComponent = () => {
           </div>
         </div>
       ) : (
-        <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 selection:bg-emerald-100 text-slate-900 rounded-2xl mobile:m-5">
+        <div className="min-h-screen selection:bg-emerald-100 text-slate-900 rounded-2xl mobile:m-5">
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-8">
               <div>
-                <p className="text-sm font-medium text-indigo-600">
+                <p className="text-sm font-medium text-emerald-700">
                   {totalItems
                     ? `Almost there — ${totalItems} ${totalItems > 1 ? "items" : "item"} in cart`
                     : "Your cart is waiting"}
                 </p>
-                <h1 className="mt-2 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
-                  Checkout
-                </h1>
+                <h1 className="ak-title mt-2">Checkout</h1>
                 <p className="mt-2 max-w-2xl text-sm text-gray-500">
                   Confirm your details, choose an address, and pick a payment
                   method.
                 </p>
               </div>
 
-              <nav className="rounded-[2rem] bg-white/60 backdrop-blur-xl border border-white/50 p-4 shadow-xl">
+              <nav className="rounded-3xl bg-white/60 backdrop-blur-xl border border-white/50 p-4 shadow-xl">
                 <ol className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   {steps.map((step, index) => (
                     <li
@@ -571,7 +569,7 @@ const AquaCheckoutComponent = () => {
                           step.status === "complete"
                             ? "border-emerald-200 bg-emerald-100 text-emerald-700"
                             : step.status === "current"
-                              ? "border-indigo-200 bg-indigo-600 text-white shadow-lg shadow-indigo-200"
+                              ? "border-emerald-200 bg-emerald-600 text-white shadow-lg shadow-emerald-200"
                               : "border-white/40 bg-white/40 text-slate-400"
                         }`}
                       >
@@ -602,7 +600,7 @@ const AquaCheckoutComponent = () => {
 
               <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
                 <div className="space-y-8">
-                  <section className="rounded-[2.5rem] bg-white/60 backdrop-blur-2xl border border-white/50 p-6 shadow-xl transition-all duration-500 hover:shadow-2xl">
+                  <section className="rounded-3xl bg-white/60 backdrop-blur-2xl border border-white/50 p-6 shadow-xl transition-all duration-500 hover:shadow-2xl">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <h2 className="text-xl font-semibold text-gray-900">
@@ -685,7 +683,7 @@ const AquaCheckoutComponent = () => {
                                     {product.title}
                                   </h3>
 
-                                  <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-600">
+                                  <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
                                     <CheckIcon
                                       className="h-4 w-4"
                                       aria-hidden="true"
@@ -748,7 +746,7 @@ const AquaCheckoutComponent = () => {
                         })}
                       </ul>
                     ) : (
-                      <div className="mt-6 rounded-[2rem] border-2 border-dashed border-slate-200 bg-white/30 p-10 text-center backdrop-blur-sm">
+                      <div className="mt-6 rounded-3xl border-2 border-dashed border-slate-200 bg-white/30 p-10 text-center backdrop-blur-sm">
                         <h3 className="text-lg font-semibold text-gray-900">
                           Your cart is empty
                         </h3>
@@ -758,7 +756,7 @@ const AquaCheckoutComponent = () => {
                         <button
                           type="button"
                           onClick={() => router.push("/shop")}
-                          className="mt-4 inline-flex items-center justify-center rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500"
+                          className="mt-4 inline-flex items-center justify-center rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-500"
                         >
                           Browse products
                         </button>
@@ -766,7 +764,7 @@ const AquaCheckoutComponent = () => {
                     )}
                   </section>
 
-                  <section className="rounded-[2.5rem] bg-white/60 backdrop-blur-2xl border border-white/50 p-6 shadow-xl transition-all duration-500 hover:shadow-2xl">
+                  <section className="rounded-3xl bg-white/60 backdrop-blur-2xl border border-white/50 p-6 shadow-xl transition-all duration-500 hover:shadow-2xl">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <h2 className="text-xl font-semibold text-gray-900">
@@ -780,7 +778,7 @@ const AquaCheckoutComponent = () => {
                       <button
                         type="button"
                         onClick={() => setProfileDialogOpen(true)}
-                        className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-600 transition hover:border-indigo-300 hover:bg-indigo-100"
+                        className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-100"
                       >
                         <PencilIcon className="h-4 w-4" aria-hidden="true" />
                         Update details
@@ -798,7 +796,7 @@ const AquaCheckoutComponent = () => {
                         <span
                           className={`mt-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium ${
                             userData?.user?.email
-                              ? "bg-emerald-50 text-emerald-600"
+                              ? "bg-emerald-50 text-emerald-700"
                               : "bg-amber-50 text-amber-600"
                           }`}
                         >
@@ -815,7 +813,7 @@ const AquaCheckoutComponent = () => {
                         <span
                           className={`mt-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium ${
                             userData?.user?.phone
-                              ? "bg-emerald-50 text-emerald-600"
+                              ? "bg-emerald-50 text-emerald-700"
                               : "bg-amber-50 text-amber-600"
                           }`}
                         >
@@ -851,7 +849,7 @@ const AquaCheckoutComponent = () => {
                     )}
                   </section>
 
-                  <section className="rounded-[2.5rem] bg-white/60 backdrop-blur-2xl border border-white/50 p-6 shadow-xl transition-all duration-500 hover:shadow-2xl">
+                  <section className="rounded-3xl bg-white/60 backdrop-blur-2xl border border-white/50 p-6 shadow-xl transition-all duration-500 hover:shadow-2xl">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <h2 className="text-xl font-semibold text-gray-900">
@@ -864,7 +862,7 @@ const AquaCheckoutComponent = () => {
                       <button
                         type="button"
                         onClick={handleAddAddress}
-                        className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-600 transition hover:border-indigo-300 hover:bg-indigo-100"
+                        className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-100"
                       >
                         + Add address
                       </button>
@@ -930,7 +928,7 @@ const AquaCheckoutComponent = () => {
                                   </p>
                                 </div>
                                 {isSelected && (
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-white/80 px-2 py-1 text-xs font-medium text-indigo-600">
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-white/80 px-2 py-1 text-xs font-medium text-emerald-700">
                                     <CheckIcon
                                       className="h-4 w-4"
                                       aria-hidden="true"
@@ -945,7 +943,7 @@ const AquaCheckoutComponent = () => {
                                   onClick={(event) =>
                                     handleEditAddress(event, address)
                                   }
-                                  className="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-500"
+                                  className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-500"
                                 >
                                   <PencilIcon
                                     className="h-4 w-4"
@@ -971,7 +969,7 @@ const AquaCheckoutComponent = () => {
                           );
                         })
                       ) : (
-                        <div className="col-span-full rounded-[2rem] border-2 border-dashed border-slate-200 bg-white/30 p-10 text-center backdrop-blur-sm">
+                        <div className="col-span-full rounded-3xl border-2 border-dashed border-slate-200 bg-white/30 p-10 text-center backdrop-blur-sm">
                           <h3 className="text-lg font-semibold text-gray-900">
                             No address added
                           </h3>
@@ -982,7 +980,7 @@ const AquaCheckoutComponent = () => {
                           <button
                             type="button"
                             onClick={handleAddAddress}
-                            className="mt-4 inline-flex items-center justify-center rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500"
+                            className="mt-4 inline-flex items-center justify-center rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-500"
                           >
                             Add your first address
                           </button>
@@ -993,7 +991,7 @@ const AquaCheckoutComponent = () => {
                 </div>
 
                 <aside className="space-y-6 lg:sticky lg:top-28">
-                  <section className="rounded-[2.5rem] bg-white/70 backdrop-blur-3xl border border-white/60 p-6 shadow-2xl transition-all">
+                  <section className="rounded-3xl bg-white/70 backdrop-blur-3xl border border-white/60 p-6 shadow-2xl transition-all">
                     <h2 className="text-lg font-semibold text-gray-900">
                       Order summary
                     </h2>
@@ -1047,7 +1045,7 @@ const AquaCheckoutComponent = () => {
                           type="button"
                           disabled={Boolean(!couponCode) || isCouponApplying}
                           onClick={handleApplyCoupon}
-                          className="inline-flex items-center justify-center rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500"
+                          className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-500"
                         >
                           Apply
                         </button>
@@ -1058,7 +1056,7 @@ const AquaCheckoutComponent = () => {
                         </p>
                       )}
                       {discount > 0 && !couponError && (
-                        <p className="mt-2 text-xs font-medium text-emerald-600">
+                        <p className="mt-2 text-xs font-medium text-emerald-700">
                           Coupon applied! You saved{" "}
                           {formatCurrencyINR(discount)}.
                         </p>
@@ -1074,8 +1072,8 @@ const AquaCheckoutComponent = () => {
                           title={payNowDisabledReason ?? undefined}
                           className={`inline-flex w-full items-center justify-center rounded-full px-4 py-3 text-sm font-semibold shadow-sm transition ${
                             payNowDisabledReason
-                              ? "cursor-not-allowed bg-indigo-300 text-white"
-                              : "bg-indigo-600 text-white hover:bg-indigo-500"
+                              ? "cursor-not-allowed bg-emerald-300 text-white"
+                              : "bg-emerald-600 text-white hover:bg-emerald-500"
                           }`}
                         >
                           {buttonStatus.gateway ? (
@@ -1124,7 +1122,7 @@ const AquaCheckoutComponent = () => {
                       <button
                         type="button"
                         onClick={() => router.push("/shop")}
-                        className="inline-flex items-center justify-center rounded-full border border-transparent px-4 py-3 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-50"
+                        className="inline-flex items-center justify-center rounded-full border border-transparent px-4 py-3 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50"
                       >
                         Continue shopping
                       </button>
@@ -1142,9 +1140,9 @@ const AquaCheckoutComponent = () => {
                     )}
                   </section>
 
-                  <section className="rounded-3xl border border-indigo-100 bg-white/60 backdrop-blur-md p-5 text-sm text-indigo-900 shadow-lg">
+                  <section className="rounded-3xl border border-emerald-100 bg-white/60 backdrop-blur-md p-5 text-sm text-emerald-900 shadow-lg">
                     <h3 className="text-base font-semibold">Need help?</h3>
-                    <p className="mt-2 text-sm text-indigo-800">
+                    <p className="mt-2 text-sm text-emerald-800">
                       Call or WhatsApp us at{" "}
                       <span className="font-semibold">+91 9014774667</span> for
                       any assistance with your order.

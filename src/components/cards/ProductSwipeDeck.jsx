@@ -349,7 +349,7 @@ export default function ProductSwipeDeck({ products, open, onClose }) {
         aria-modal="true"
         aria-label="Products in this article"
         tabIndex={-1}
-        className="aqua-deck-sheet relative max-h-[100dvh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-slate-50 px-4 pt-3 shadow-2xl outline-none sm:max-w-sm sm:rounded-[28px] sm:p-5"
+        className="aqua-deck-sheet relative max-h-[100dvh] w-full overflow-y-auto overscroll-contain rounded-t-ak-sheet bg-slate-50 px-4 pt-3 shadow-2xl outline-none sm:max-w-sm sm:rounded-ak-sheet sm:p-5"
         style={{
           paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 20px)",
         }}

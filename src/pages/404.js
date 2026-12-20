@@ -18,18 +18,14 @@ const AquaNotFound = () => {
       <AquaSeo seo={seo} />
       <main className="relative min-h-screen w-full overflow-hidden bg-slate-50 selection:bg-emerald-200 selection:text-emerald-900 flex items-center justify-center p-4">
         {/* Dynamic Background */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-emerald-200/20 blur-[120px] animate-pulse" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-indigo-200/20 blur-[120px] animate-pulse delay-1000" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] rounded-full bg-white/40 blur-[100px]" />
-        </div>
+        <div className="absolute inset-0 pointer-events-none"></div>
 
         {/* Content Card */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-lg overflow-hidden rounded-[3rem] border border-white/60 bg-white/40 p-8 text-center shadow-2xl backdrop-blur-2xl ring-1 ring-black/5"
+          className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-white/60 bg-white/40 p-8 text-center shadow-2xl backdrop-blur-2xl ring-1 ring-black/5"
         >
           {/* Logo */}
           <div className="mx-auto mb-8 w-24 rounded-2xl bg-white/50 p-4 shadow-lg ring-1 ring-white/60 backdrop-blur-sm">

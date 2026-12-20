@@ -66,10 +66,8 @@ const AquaFooter = ({ categories = [], subcategories = [] }) => {
       aria-labelledby="footer-heading"
       className="aqua-site-footer-edge relative z-10 px-2 pb-24 pt-10 text-slate-300 sm:pb-2"
     >
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-slate-950 px-6 pb-8 pt-16 sm:px-12 lg:px-16">
+      <div className="relative overflow-hidden rounded-3xl bg-slate-950 px-6 pb-8 pt-16 sm:px-12 lg:px-16">
         {/* Ambient Background Effects */}
-        <div className="absolute top-0 left-1/2 -ml-[40rem] h-[30rem] w-[50rem] rounded-full bg-indigo-900/20 blur-[100px]" />
-        <div className="absolute bottom-0 right-0 -mr-20 h-[30rem] w-[40rem] rounded-full bg-blue-900/10 blur-[80px]" />
 
         {/* Glass Grid Texture */}
         <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-20 brightness-100 contrast-125"></div>
@@ -77,13 +75,9 @@ const AquaFooter = ({ categories = [], subcategories = [] }) => {
         {/* Festival Banner */}
         {festival && (
           <div className="relative z-20 -mt-8 mb-12 flex justify-center animate-fade-in-up">
-            <div
-              className={`relative overflow-hidden rounded-full p-[1px] bg-gradient-to-r ${festival.gradient}`}
-            >
+            <div className="relative overflow-hidden rounded-full p-[1px] bg-white/15">
               <div className="relative rounded-full bg-slate-950/80 backdrop-blur-xl px-6 py-2">
-                <p
-                  className={`text-sm font-bold bg-gradient-to-r ${festival.gradient} bg-clip-text text-transparent flex items-center gap-2`}
-                >
+                <p className="flex items-center gap-2 text-sm font-semibold text-white">
                   <Sparkles className="w-4 h-4 text-yellow-400" />
                   {festival.text}
                 </p>
@@ -110,7 +104,7 @@ const AquaFooter = ({ categories = [], subcategories = [] }) => {
                   <h3 className="text-xl font-bold tracking-tight text-white">
                     Aquakart
                   </h3>
-                  <p className="text-xs font-medium text-indigo-200/60 uppercase tracking-widest">
+                  <p className="text-xs font-medium text-emerald-200/60 uppercase tracking-widest">
                     Premium Water Solutions
                   </p>
                 </div>
@@ -123,11 +117,11 @@ const AquaFooter = ({ categories = [], subcategories = [] }) => {
             </div>
 
             {!userData && (
-              <div className="group relative rounded-[2rem] border border-white/10 bg-white/5 p-2 backdrop-blur-xl transition-all hover:bg-white/10">
-                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 opacity-0 transition-opacity group-hover:opacity-100 rounded-[2rem]" />
+              <div className="group relative rounded-3xl border border-white/10 bg-white/5 p-2 backdrop-blur-xl transition-all hover:bg-white/10">
+                <div className="absolute inset-0 -z-10 bg-emerald-500/10 opacity-0 transition-opacity group-hover:opacity-100 rounded-3xl" />
                 <div className="px-6 py-6">
                   <h4 className="text-lg font-bold text-white flex items-center gap-2">
-                    <Mail className="h-5 w-5 text-indigo-400" /> Stay Updated
+                    <Mail className="h-5 w-5 text-emerald-400" /> Stay Updated
                   </h4>
                   <p className="mt-2 text-sm text-slate-400">
                     Get expert water-care guides and product launches directly
@@ -140,12 +134,12 @@ const AquaFooter = ({ categories = [], subcategories = [] }) => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="Enter your email"
-                        className="w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3.5 pr-32 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500/50 focus:bg-black/40 focus:outline-none focus:ring-0 transition-all"
+                        className="w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3.5 pr-32 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500/50 focus:bg-black/40 focus:outline-none focus:ring-0 transition-all"
                       />
                       <button
                         type="submit"
                         aria-label="join-newsletter"
-                        className="absolute right-1.5 top-1.5 bottom-1.5 rounded-xl bg-indigo-600 px-5 text-sm font-bold text-white transition-all hover:bg-indigo-500 hover:scale-105 active:scale-95"
+                        className="absolute right-1.5 top-1.5 bottom-1.5 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white transition-all hover:bg-emerald-500 hover:scale-105 active:scale-95"
                       >
                         Join
                       </button>
@@ -176,7 +170,7 @@ const AquaFooter = ({ categories = [], subcategories = [] }) => {
                         className="group flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 text-sm font-medium text-slate-300 transition-all hover:bg-white/10 hover:text-white hover:scale-[1.02]"
                       >
                         <span className="truncate">{item.title}</span>
-                        <ArrowRight className="h-3 w-3 opacity-0 -translate-x-2 transition-all group-hover:opacity-100 group-hover:translate-x-0 text-indigo-400" />
+                        <ArrowRight className="h-3 w-3 opacity-0 -translate-x-2 transition-all group-hover:opacity-100 group-hover:translate-x-0 text-emerald-400" />
                       </Link>
                     ))}
               </div>
@@ -239,7 +233,7 @@ const AquaFooter = ({ categories = [], subcategories = [] }) => {
                 target="_blank"
                 aria-label="aquakart instagram"
                 rel="noreferrer"
-                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition-colors"
+                className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition-colors"
               >
                 View Profile <ArrowRight className="w-3 h-3" />
               </a>
@@ -257,7 +251,7 @@ const AquaFooter = ({ categories = [], subcategories = [] }) => {
                     href={item.href}
                     className="group flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-slate-400 transition-colors hover:text-white"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 opacity-0 transition-opacity group-hover:opacity-100" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 opacity-0 transition-opacity group-hover:opacity-100" />
                     {item.name}
                   </Link>
                 ))}

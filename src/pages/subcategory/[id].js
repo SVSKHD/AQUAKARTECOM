@@ -1,11 +1,15 @@
-import AquaDynamicSubCategoryComponent from "@/pageComponents/subcategories/dynamicSubCategory";
+import CollectionPage from "@/pageComponents/catalog/CollectionPage";
 import SubCategoryServiceOperations from "@/services/subcategory";
+import { loadCatalogContext } from "@/services/catalogIndex";
+import { buildCollectionContent } from "@/utils/catalogPage";
 
-const DynamicAquaSubCategory = ({ id, subcategory, related }) => (
-  <AquaDynamicSubCategoryComponent
+const DynamicAquaSubCategory = ({ id, subcategory, related, content }) => (
+  <CollectionPage
+    type="subcategory"
     id={id}
-    initialCategory={subcategory}
-    initialRelated={related}
+    initialCollection={subcategory}
+    initialProducts={related}
+    content={content}
   />
 );
 
@@ -19,15 +23,25 @@ export async function getServerSideProps({ params, res }) {
   );
 
   try {
-    const response = await SubCategoryServiceOperations.SubCategoryByTitle(id);
-    const subcategory = response?.data?.data || null;
+    const [categoryResponse, ctx] = await Promise.all([
+      SubCategoryServiceOperations.SubCategoryByTitle(id),
+      loadCatalogContext(),
+    ]);
+    const subcategory = categoryResponse?.data?.data || null;
     if (!subcategory) return { notFound: true };
+    const related = categoryResponse?.data?.relatedProducts || [];
 
     return {
       props: {
         id,
         subcategory,
-        related: response?.data?.relatedProducts || [],
+        related,
+        content: buildCollectionContent({
+          type: "subcategory",
+          collection: subcategory,
+          products: related,
+          ctx,
+        }),
       },
     };
   } catch (error) {
@@ -44,6 +58,7 @@ export async function getServerSideProps({ params, res }) {
         id,
         subcategory: null,
         related: [],
+        content: null,
       },
     };
   }

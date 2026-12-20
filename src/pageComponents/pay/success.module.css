@@ -202,10 +202,7 @@
   line-height: 1.1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(100deg, #006e53, #10bfa4 50%, #1565c0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--ak-ink);
   animation: rise 0.5s 0.42s both;
 }
 .when {

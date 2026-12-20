@@ -1,7 +1,7 @@
 .page {
-  --invoice-ink: #07111f;
-  --invoice-muted: #64748b;
-  --invoice-green: #05845f;
+  --invoice-ink: var(--ak-ink);
+  --invoice-muted: var(--ak-ink-3);
+  --invoice-green: var(--ak-accent);
   --invoice-mint: #10b981;
   position: relative;
   min-height: 100vh;
@@ -2950,21 +2950,21 @@
 /* ═══════════════ Aqua look ═══════════════
    The invoice in the same language as /aqua and the shop: Jakarta text,
    Bricolage headings, light frosted glass on a lagoon gradient, mint accents
-   and Aqua's green (#008b68) for actions. Colour and type only, so the
+   and Aqua's green (var(--ak-accent)) for actions. Colour and type only, so the
    layouts above and the phone/print rules keep working. Sits before the
    print block so print still wins. */
 .page {
-  --invoice-ink: #071a25;
-  --invoice-muted: #5f6f78;
-  --invoice-green: #006e53;
+  --invoice-ink: var(--ak-ink);
+  --invoice-muted: var(--ak-ink-3);
+  --invoice-green: var(--ak-accent);
   --invoice-mint: #10bfa4;
   --aq-mint: #e5f8f2;
   --aq-mintbd: #bfe6da;
   --aq-bd: #dfe9e7;
   --aq-tint: #f3f8f7;
-  --aq-body: #3d4f58;
+  --aq-body: var(--ak-ink-2);
   --aq-mut2: #8a989f;
-  --aq-go: #008b68;
+  --aq-go: var(--ak-accent);
   font-family: var(--app-font);
   background: linear-gradient(180deg, #f4fcfe 0%, #e9f8f7 42%, #d6f2ee 100%)
     fixed;
@@ -4042,7 +4042,7 @@
 /* Ask AI about this bill. */
 /* Signed out, the panel keeps Aqua's own green. */
 .aiPanel:not([class*="tone_"]) {
-  --tone: var(--aq-go, #008b68);
+  --tone: var(--aq-go, var(--ak-accent));
   --tone-soft: var(--aq-mint, #e5f8f2);
   --tone-line: var(--aq-mintbd, #bfe6da);
 }

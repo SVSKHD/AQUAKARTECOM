@@ -71,19 +71,16 @@ const AquaAbout = ({ storefrontStats = null }) => {
   return (
     <AquaLayout>
       {/* Global Background */}
-      <div className="fixed inset-0 bg-slate-50 z-[-1]">
-        <div className="absolute top-0 left-[20%] w-[50%] h-[50%] rounded-full bg-emerald-100/40 blur-[120px]" />
-        <div className="absolute bottom-0 right-[20%] w-[50%] h-[50%] rounded-full bg-indigo-100/40 blur-[120px]" />
-      </div>
+      <div className="fixed inset-0 bg-slate-50 z-[-1]"></div>
 
       <div className="relative isolate pt-14 pb-24 sm:pb-32">
         {/* Hero Section */}
         <div className="mx-auto max-w-7xl px-6 lg:px-8 py-24 sm:py-32">
           <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">
-            <div className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-sm font-medium text-indigo-800 mb-6">
+            <div className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-emerald-800 mb-6">
               <SparklesIcon className="mr-2 h-4 w-4" /> Our Story
             </div>
-            <h1 className="mt-2 text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
+            <h1 className="ak-title mt-2">
               Revolutionizing Home Water Quality
             </h1>
             <p className="mt-6 text-xl leading-8 text-slate-600 max-w-2xl">
@@ -122,8 +119,8 @@ const AquaAbout = ({ storefrontStats = null }) => {
 
         {/* Vision / Stats Section */}
         <div className="mx-auto mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8">
-          <div className="relative overflow-hidden rounded-[3rem] bg-indigo-900 px-6 py-24 shadow-2xl sm:px-16 md:pt-32 lg:flex lg:gap-x-20 lg:px-24">
-            <div className="absolute top-0 left-0 -ml-24 -mt-24 h-96 w-96 rounded-full bg-indigo-800 blur-3xl opacity-50"></div>
+          <div className="relative overflow-hidden rounded-3xl bg-emerald-900 px-6 py-24 shadow-2xl sm:px-16 md:pt-32 lg:flex lg:gap-x-20 lg:px-24">
+            <div className="absolute top-0 left-0 -ml-24 -mt-24 h-96 w-96 rounded-full bg-emerald-800 blur-3xl opacity-50"></div>
             <div className="absolute bottom-0 right-0 -mr-24 -mb-24 h-96 w-96 rounded-full bg-emerald-800 blur-3xl opacity-50"></div>
 
             <div className="relative z-10 mx-auto max-w-md text-center lg:mx-0 lg:flex-auto lg:py-16 lg:text-left">
@@ -132,9 +129,9 @@ const AquaAbout = ({ storefrontStats = null }) => {
                 <br />
                 Measured in purity.
               </h2>
-              <p className="mt-6 text-lg leading-8 text-indigo-200">
-                We keep these numbers grounded in our actual invoice records,
-                so the milestones you see here grow with the customers we serve.
+              <p className="mt-6 text-lg leading-8 text-emerald-200">
+                We keep these numbers grounded in our actual invoice records, so
+                the milestones you see here grow with the customers we serve.
               </p>
             </div>
 
@@ -144,7 +141,7 @@ const AquaAbout = ({ storefrontStats = null }) => {
                   <p className="text-4xl font-bold text-white">
                     {totalInvoices}
                   </p>
-                  <p className="text-indigo-200 text-sm mt-1">
+                  <p className="text-emerald-200 text-sm mt-1">
                     Invoices Issued
                   </p>
                 </div>
@@ -152,21 +149,17 @@ const AquaAbout = ({ storefrontStats = null }) => {
                   <p className="text-4xl font-bold text-emerald-400">
                     {customersServed}
                   </p>
-                  <p className="text-indigo-200 text-sm mt-1">
+                  <p className="text-emerald-200 text-sm mt-1">
                     Customers Served
                   </p>
                 </div>
                 <div className="flex flex-col justify-center text-center">
                   <p className="text-4xl font-bold text-white">2021</p>
-                  <p className="text-indigo-200 text-sm mt-1">
-                    Serving Since
-                  </p>
+                  <p className="text-emerald-200 text-sm mt-1">Serving Since</p>
                 </div>
                 <div className="flex flex-col justify-center text-center">
-                  <p className="text-2xl font-bold text-emerald-400">
-                    Live
-                  </p>
-                  <p className="text-indigo-200 text-sm mt-1">
+                  <p className="text-2xl font-bold text-emerald-400">Live</p>
+                  <p className="text-emerald-200 text-sm mt-1">
                     Invoice-backed Metrics
                   </p>
                 </div>

@@ -30,7 +30,7 @@ const Gallery = ({ photos, title }) => {
   const current = photos[index] || photos[0];
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[var(--aq-frame)] sm:aspect-[4/5]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[var(--aq-frame)] sm:aspect-[4/5]">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div
             key={current || "fallback"}
@@ -64,7 +64,7 @@ const Gallery = ({ photos, title }) => {
               onClick={() => setIndex(photoIndex)}
               aria-label={`Show photo ${photoIndex + 1}`}
               aria-pressed={photoIndex === index}
-              className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[var(--aq-frame)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--aq-teal)] ${
+              className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[var(--aq-frame)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--aq-teal)] ${
                 photoIndex === index
                   ? "ring-1 ring-[var(--aq-navy)]"
                   : "opacity-70 hover:opacity-100"

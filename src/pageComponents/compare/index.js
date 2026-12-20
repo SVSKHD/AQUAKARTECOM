@@ -76,91 +76,100 @@ const AquaCompareComponent = () => {
   return (
     <AquaLayout>
       <main className="min-h-screen bg-[#f7f9f8] text-slate-950">
-        <section className="relative overflow-hidden border-b border-slate-200 bg-slate-950 text-white">
-          <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-28 right-0 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl" />
-
-          <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div className="max-w-3xl">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-black uppercase tracking-[0.16em] text-emerald-200">
-                    <GitCompare className="h-3.5 w-3.5" />
-                    Comparison Studio
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-white/75">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    No login required
-                  </span>
-                </div>
-
-                <h1 className="mt-5 text-4xl font-black tracking-[-0.055em] sm:text-5xl lg:text-6xl">
-                  Compare water solutions
-                  <span className="block text-emerald-300">without the guesswork.</span>
-                </h1>
-                <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
-                  See price, capacity, coverage, warranty and technical details
-                  side by side. Build your shortlist first. Sign in only if you
-                  decide you want to continue with your Aquakart account.
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-white/70">
-                  {[
-                    "Compare as a guest",
-                    "Stored on this device",
-                    "Remove or swap anytime",
-                  ].map((item) => (
-                    <span key={item} className="inline-flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-300" />
-                      {item}
+        {/* Dark surfaces are contained cards on the page canvas (see
+            docs/DESIGN_SYSTEM.md), not full-bleed bands. */}
+        <div className="mx-auto max-w-7xl px-4 pt-2 sm:px-6 lg:px-8">
+          <section className="relative overflow-hidden rounded-3xl bg-slate-950 text-white">
+            <div className="relative px-5 py-10 sm:px-10 sm:py-14">
+              <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+                <div className="max-w-3xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-black uppercase tracking-[0.16em] text-emerald-200">
+                      <GitCompare className="h-3.5 w-3.5" />
+                      Comparison Studio
                     </span>
-                  ))}
-                </div>
-              </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-white/75">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      No login required
+                    </span>
+                  </div>
 
-              <div className="min-w-[260px] rounded-[1.75rem] border border-white/10 bg-white/5 p-5 backdrop-blur-xl">
-                {authenticated ? (
-                  <>
-                    <div className="flex items-center gap-2 text-emerald-300">
-                      <CheckCircle2 className="h-5 w-5" />
-                      <span className="text-sm font-black">You’re signed in</span>
-                    </div>
-                    <p className="mt-2 text-xs leading-5 text-slate-400">
-                      Compare freely and continue to your account whenever you’re
-                      ready.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <div className="flex items-center gap-2 text-white">
-                      <Sparkles className="h-5 w-5 text-amber-300" />
-                      <span className="text-sm font-black">
-                        Like your shortlist?
+                  <h1 className="ak-title mt-5 text-white">
+                    Compare water solutions
+                    <span className="block text-emerald-300">
+                      without the guesswork.
+                    </span>
+                  </h1>
+                  <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+                    See price, capacity, coverage, warranty and technical
+                    details side by side. Build your shortlist first. Sign in
+                    only if you decide you want to continue with your Aquakart
+                    account.
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-white/70">
+                    {[
+                      "Compare as a guest",
+                      "Stored on this device",
+                      "Remove or swap anytime",
+                    ].map((item) => (
+                      <span
+                        key={item}
+                        className="inline-flex items-center gap-2"
+                      >
+                        <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                        {item}
                       </span>
-                    </div>
-                    <p className="mt-2 text-xs leading-5 text-slate-400">
-                      Login is optional. Use it only when you want to continue
-                      with account features.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={handleOptionalLogin}
-                      disabled={signingIn || authLoading}
-                      className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 text-sm font-black text-slate-950 transition hover:bg-emerald-300 disabled:cursor-wait disabled:opacity-60"
-                    >
-                      <LogIn className="h-4 w-4" />
-                      {signingIn
-                        ? "Signing in…"
-                        : authLoading
-                          ? "Checking account…"
-                          : "Sign in when ready"}
-                    </button>
-                  </>
-                )}
+                    ))}
+                  </div>
+                </div>
+
+                <div className="min-w-[260px] rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl">
+                  {authenticated ? (
+                    <>
+                      <div className="flex items-center gap-2 text-emerald-300">
+                        <CheckCircle2 className="h-5 w-5" />
+                        <span className="text-sm font-black">
+                          You’re signed in
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs leading-5 text-slate-400">
+                        Compare freely and continue to your account whenever
+                        you’re ready.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2 text-white">
+                        <Sparkles className="h-5 w-5 text-amber-300" />
+                        <span className="text-sm font-black">
+                          Like your shortlist?
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs leading-5 text-slate-400">
+                        Login is optional. Use it only when you want to continue
+                        with account features.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={handleOptionalLogin}
+                        disabled={signingIn || authLoading}
+                        className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 text-sm font-black text-slate-950 transition hover:bg-emerald-300 disabled:cursor-wait disabled:opacity-60"
+                      >
+                        <LogIn className="h-4 w-4" />
+                        {signingIn
+                          ? "Signing in…"
+                          : authLoading
+                            ? "Checking account…"
+                            : "Sign in when ready"}
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <div className="sticky top-0 z-30 border-b border-slate-200/80 bg-[#f7f9f8]/95 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">

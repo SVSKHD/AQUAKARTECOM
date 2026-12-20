@@ -465,9 +465,7 @@ const AquaOrderPage = () => {
                       <span>•</span>
                       <span>#{summary?.orderId}</span>
                     </div>
-                    <h1 className="text-3xl font-bold text-slate-900">
-                      Order Details
-                    </h1>
+                    <h1 className="ak-title">Order Details</h1>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-emerald-700">
@@ -612,7 +610,7 @@ const AquaOrderPage = () => {
                       disabled={retrying || switchingToCod}
                       className={`btn-glass inline-flex items-center justify-center gap-2 ${
                         retrying
-                          ? "cursor-wait bg-indigo-300 text-white"
+                          ? "cursor-wait bg-emerald-300 text-white"
                           : "btn-glass-primary"
                       }`}
                     >
