@@ -513,7 +513,10 @@ export default function AquaWorkspace() {
   // the visitor can type straight away.
   const focusComposer = () =>
     setTimeout(
-      () => composerEl.current?.querySelector("textarea")?.focus(),
+      () =>
+        composerEl.current
+          ?.querySelector("textarea")
+          ?.focus({ preventScroll: true }),
       80,
     );
 

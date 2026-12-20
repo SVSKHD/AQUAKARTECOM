@@ -395,7 +395,9 @@ function ChatMenu({
           )
         : at.y;
     setPos({ left, top, ready: true });
-    el.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+    el.querySelector<HTMLElement>("[role=menuitem]")?.focus({
+      preventScroll: true,
+    });
   }, [at]);
 
   useEffect(() => {

@@ -55,3 +55,34 @@ describe("ShopList", () => {
     expect(screen.queryByText(/% off/)).toBeNull();
   });
 });
+
+// Regression: the cart/favourites sheet mounts translated below .aq-root by
+// its entrance animation. A plain focus() there scrolled the whole app up
+// (header off screen) until the animation finished. Focus must not scroll.
+describe("ShopPopover focus", () => {
+  it("moves focus into the sheet without scrolling", async () => {
+    const { default: ShopPopover } = await import("./ShopPopover");
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+    render(
+      <ShopPopover
+        tab="cart"
+        cart={[]}
+        favs={[]}
+        canCheckout={false}
+        canView={false}
+        onTab={() => {}}
+        onClose={() => {}}
+        onQty={() => {}}
+        onRemoveCart={() => {}}
+        onRemoveFav={() => {}}
+        onAddToCart={() => {}}
+        onView={() => {}}
+        onCheckout={() => {}}
+      />,
+    );
+    const dialog = screen.getByRole("dialog", { name: "Cart" });
+    expect(document.activeElement).toBe(dialog);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    focus.mockRestore();
+  });
+});

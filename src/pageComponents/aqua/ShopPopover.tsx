@@ -72,9 +72,12 @@ export default function ShopPopover(p: Props) {
   }, [onClose]);
 
   // Focus moves into the dialog so keyboard and screen-reader users land here.
+  // preventScroll: on mount the sheet is still translated below .aq-root by
+  // its entrance animation, and a plain focus() scrolled the whole app up to
+  // reveal it (the "page jumps when the cart opens" bug).
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    ref.current?.focus();
+    ref.current?.focus({ preventScroll: true });
   }, []);
 
   // Sheet: drag the handle down to close.
