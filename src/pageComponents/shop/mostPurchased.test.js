@@ -65,29 +65,45 @@ const feed = {
 };
 
 describe("most purchased", () => {
-  it("ranks catalogue products by orders, units, then latest invoice", () => {
+  it("ranks catalogue products and services by orders, units, then latest invoice", () => {
     const rows = mostPurchasedRows(feed, products);
     expect(rows.map((r) => [r.rank, r.key])).toEqual([
-      [1, "a"],
-      [2, "b"],
-      [3, "c"],
+      [1, "feed:Plumbing-services"],
+      [2, "a"],
+      [3, "b"],
+      [4, "c"],
     ]);
+    // A service: ranked by its feed name, with no link, photo or price.
     expect(rows[0]).toMatchObject({
+      title: "Plumbing-services",
+      href: null,
+      photo: null,
+      price: null,
+      orders: 9,
+      share: 1,
+    });
+    expect(rows[1]).toMatchObject({
       title: "Softener A",
       href: "/product/softener-a",
       price: 9000,
       orders: 3,
       units: 5,
-      share: 1,
+      share: 3 / 9,
       lastPurchasedAt: "2026-12-16T00:00:00Z",
     });
-    expect(rows[1].price).toBe(4500);
-    expect(rows[2].share).toBeCloseTo(1 / 3);
+    expect(rows[2].price).toBe(4500);
+    expect(rows[3].share).toBeCloseTo(1 / 9);
   });
 
-  it("leaves out feed items with no catalogue product and respects the limit", () => {
+  it("ranks feed names alone when nothing is in the catalogue, and respects the limit", () => {
     expect(mostPurchasedRows(feed, products, 2)).toHaveLength(2);
-    expect(mostPurchasedRows(feed, []).length).toBe(0);
+    // Without the catalogue, only items the feed names can be shown.
+    expect(mostPurchasedRows(feed, []).map((r) => [r.title, r.href])).toEqual([
+      ["Plumbing-services", null],
+    ]);
+    expect(
+      mostPurchasedRows({ trending: [{ productName: "", orders: 4 }] }, []),
+    ).toEqual([]);
     expect(mostPurchasedRows(null, products)).toEqual([]);
   });
 

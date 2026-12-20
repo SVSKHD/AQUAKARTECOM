@@ -17,18 +17,22 @@ const time = (iso) => {
 };
 
 // Ranked "most purchased" rows from the public demand feed: most orders first,
-// then most units, then the most recent invoice. Catalogue products only (the
-// feed also carries services with no product page); photo, price and link come
-// from the catalogue, never from the feed. `share` is orders relative to #1.
+// then most units, then the most recent invoice. Products in the catalogue get
+// their photo, price and link from it (never from the feed); anything else the
+// feed carries, such as a service, is ranked by name with no link or price.
+// `share` is orders relative to #1.
 export const mostPurchasedRows = (feed, products = [], limit = 6) => {
   const rows = (feed?.trending || [])
     .map((item) => {
       const product = matchProduct(item, products);
-      if (!product) return null;
       const view = describeRawProduct(product);
+      const title = view?.title || cleanProductName(item.productName);
+      if (!title) return null;
       return {
-        key: String(product._id || product.id || item.productSlug),
-        title: view?.title || cleanProductName(item.productName),
+        key: product
+          ? String(product._id || product.id)
+          : `feed:${item.productId || item.productSlug || title}`,
+        title,
         href: view?.href || null,
         photo: view?.photo || null,
         price: view?.price || null,
