@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LayoutGroup, motion } from "framer-motion";
 import {
   BadgePercent,
   Check,
@@ -30,12 +31,18 @@ export const budgetPresets = (max) =>
     .filter((value) => value < max)
     .slice(0, 3);
 
+// Secondary refinements: lighter and shorter than the category tabs above
+// them, so the two rows read as "where am I" and "narrow it down".
 const chipClass = (on) =>
-  `inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-xs font-black transition ${
+  `inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[11px] font-black transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 ${
     on
-      ? "border-slate-950 bg-slate-950 text-white"
-      : "border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-800"
+      ? "border-emerald-700 bg-emerald-700 text-white"
+      : "border-slate-200 bg-white/80 text-slate-600 hover:border-emerald-300 hover:text-emerald-800"
   }`;
+
+// Category tabs share one sliding pill, so a change of category visibly
+// travels from the old tab to the new one instead of two chips swapping colour.
+const PILL_SPRING = { type: "spring", stiffness: 380, damping: 34, mass: 0.9 };
 
 // Phones: one swipeable row, faded at the right edge so it reads as "more this
 // way". Tablets and up have room, so the chips wrap and nothing is cut off.
@@ -50,35 +57,49 @@ export const CategoryRail = ({
   value,
   onChange,
 }) => (
-  <div role="group" aria-label="Categories" className={RAIL}>
-    {[
-      { label: "All", count: total },
-      ...categories.map((label) => ({
-        label,
-        count: counts.get(label) || 0,
-      })),
-    ]
-      .filter((c) => c.label === "All" || c.count > 0)
-      .map((c) => {
-        const on = value === c.label;
-        return (
-          <button
-            key={c.label}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onChange(c.label)}
-            className={chipClass(on)}
-          >
-            {c.label === "All" ? "All products" : c.label}
-            <span
-              className={`rounded-full px-1.5 text-[10px] ${on ? "bg-white/20" : "bg-slate-100 text-slate-500"}`}
+  <LayoutGroup id="shop-category-rail">
+    <div role="group" aria-label="Categories" className={RAIL}>
+      {[
+        { label: "All", count: total },
+        ...categories.map((label) => ({
+          label,
+          count: counts.get(label) || 0,
+        })),
+      ]
+        .filter((c) => c.label === "All" || c.count > 0)
+        .map((c) => {
+          const on = value === c.label;
+          return (
+            <button
+              key={c.label}
+              type="button"
+              aria-pressed={on}
+              onClick={() => onChange(c.label)}
+              className={`relative isolate inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-xs font-black transition-[border-color,color,transform] duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 ${
+                on
+                  ? "border-slate-950 text-white"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-800"
+              }`}
             >
-              {c.count}
-            </span>
-          </button>
-        );
-      })}
-  </div>
+              {on ? (
+                <motion.span
+                  layoutId="shop-category-pill"
+                  transition={PILL_SPRING}
+                  aria-hidden="true"
+                  className="absolute inset-[-1px] -z-10 rounded-full bg-slate-950"
+                />
+              ) : null}
+              {c.label === "All" ? "All products" : c.label}
+              <span
+                className={`rounded-full px-1.5 text-[10px] tabular-nums ${on ? "bg-white/20" : "bg-slate-100 text-slate-500"}`}
+              >
+                {c.count}
+              </span>
+            </button>
+          );
+        })}
+    </div>
+  </LayoutGroup>
 );
 
 // The filters people reach for most, as toggles: budget, stock, offers, rating.
@@ -139,7 +160,10 @@ const copyText = async (text) => {
 };
 
 // Active store coupons as ticket cards. Checkout validates whichever code is used.
-export const CouponStrip = ({ load = getActiveCoupons }) => {
+export const CouponStrip = ({
+  load = getActiveCoupons,
+  className = "mb-5",
+}) => {
   const [coupons, setCoupons] = useState([]);
   const [copied, setCopied] = useState("");
   useEffect(() => {
@@ -157,7 +181,7 @@ export const CouponStrip = ({ load = getActiveCoupons }) => {
 
   if (!coupons.length) return null;
   return (
-    <section aria-label="Coupons" className="mb-5">
+    <section aria-label="Coupons" className={className}>
       <div className="mb-2 flex items-center gap-2 px-1">
         <BadgePercent
           size={15}
