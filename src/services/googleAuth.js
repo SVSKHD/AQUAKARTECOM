@@ -8,6 +8,7 @@ import {
   signOut,
 } from "firebase/auth";
 import {
+  getAccountPickerAuth,
   getFirebaseAuth,
   getGoogleProvider,
   isFirebaseConfigured,
@@ -151,6 +152,25 @@ export const loginWithGoogleIdToken = async (googleIdToken) => {
     GoogleAuthProvider.credential(googleIdToken),
   );
   return exchangeGoogleUser(credential.user);
+};
+
+// Opens Google's list of the accounts on this device and returns the chosen one
+// as { email, firebaseIdToken }. The visitor's Aquakart sign-in is untouched.
+export const pickGoogleAccount = async () => {
+  const pickerAuth = getAccountPickerAuth();
+  const { user } = await signInWithPopup(pickerAuth, getGoogleProvider());
+  try {
+    return {
+      email: user.email || "",
+      firebaseIdToken: await withTimeout(
+        user.getIdToken(),
+        FIREBASE_OPERATION_TIMEOUT_MS,
+        "Google verification took too long. Please try again.",
+      ),
+    };
+  } finally {
+    await signOut(pickerAuth).catch(() => {});
+  }
 };
 
 export const loginWithGoogleForInvoice = async () => {

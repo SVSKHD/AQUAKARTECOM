@@ -192,7 +192,41 @@ const shareInvoiceByWhatsApp = async (invoiceId) => {
   return response.data;
 };
 
+const unlockInvoiceWithPhone = async (invoiceId, phone) => {
+  const response = await invoiceRequest({
+    method: "post",
+    url: `${invoiceByIdPath(invoiceId)}/unlock`,
+    data: { phone },
+  });
+  return response.data;
+};
+
+const registerWarrantyEmail = async (invoiceId, email) => {
+  if (!isValidInvoiceEmail(email)) {
+    throw new Error("Enter a valid email address.");
+  }
+  const response = await invoiceRequest({
+    method: "post",
+    url: `${invoiceByIdPath(invoiceId)}/warranty-email`,
+    data: { email: normalizeInvoiceEmail(email) },
+  });
+  return response.data;
+};
+
+// The email comes from the Google token, which the backend verifies.
+const registerWarrantyGoogleAccount = async (invoiceId, firebaseIdToken) => {
+  const response = await invoiceRequest({
+    method: "post",
+    url: `${invoiceByIdPath(invoiceId)}/warranty-email`,
+    data: { firebaseIdToken },
+  });
+  return response.data;
+};
+
 const InvoiceServiceOperations = {
+  unlockInvoiceWithPhone,
+  registerWarrantyGoogleAccount,
+  registerWarrantyEmail,
   lookupInvoices,
   requestInvoiceAccess,
   exchangeInvoiceToken,

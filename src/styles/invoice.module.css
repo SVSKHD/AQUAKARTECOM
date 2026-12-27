@@ -176,6 +176,12 @@
   white-space: nowrap;
 }
 
+.identityNumber > span {
+  overflow: hidden;
+  font-size: min(1em, max(0.62rem, calc(14rem / var(--chars, 1))));
+  text-overflow: ellipsis;
+}
+
 .identityNumber svg {
   flex: none;
   color: #94a3b8;
@@ -185,6 +191,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* A long number gives way first; the buttons keep their size. */
+@media (min-width: 981px) {
+  .commandActions {
+    flex: none;
+    white-space: nowrap;
+  }
 }
 
 /* Chat: the friendliest action, tinted so it reads as "talk to a person". */
@@ -2254,6 +2268,9 @@
 }
 
 .errorPage {
+  --invoice-ink: var(--ak-ink);
+  --invoice-muted: var(--ak-ink-3);
+  --invoice-green: var(--ak-accent);
   position: relative;
   display: grid;
   min-height: 100vh;
@@ -3333,8 +3350,17 @@
   background: var(--aq-mint);
 }
 .serviceAssurance {
-  border-color: var(--aq-mintbd);
+  border: 1px solid var(--aq-mintbd);
+  color: var(--invoice-ink);
   background: var(--aq-mint);
+  box-shadow: none;
+}
+.serviceAssurance svg,
+.serviceAssurance span {
+  color: var(--invoice-green);
+}
+.serviceAssurance p {
+  color: var(--ak-ink-2);
 }
 .invoiceFooter {
   border-top-color: var(--aq-bd);
@@ -3914,9 +3940,11 @@
     border-color 0.2s,
     background 0.2s;
 }
+/* Long numbers shrink to stay on one line; --chars is the number's length. */
 .heroNumber strong {
+  --fit: max(0.95rem, calc(28rem / var(--chars, 1)));
   overflow-wrap: anywhere;
-  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-size: min(clamp(1.25rem, 3vw, 2rem), var(--fit));
   letter-spacing: -0.04em;
   text-align: right;
 }
@@ -4232,7 +4260,8 @@
     font-size: 0.58rem;
   }
   .heroNumber strong {
-    font-size: 1.2rem;
+    --fit: max(0.95rem, calc(25rem / var(--chars, 1)));
+    font-size: min(1.2rem, var(--fit));
   }
   .statusLegend {
     padding: 12px 18px;
@@ -4265,6 +4294,116 @@
   .statusLegend,
   .aiPanel {
     display: none !important;
+  }
+}
+
+/* Phone lock under the quick view. Hint and error share one line, so an error
+   doesn't move the button. */
+.phoneUnlock {
+  margin-top: 12px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--aq-mintbd, #bfe6da);
+  border-radius: 20px;
+  text-align: left;
+  background: #f1fbf6;
+}
+
+.phoneUnlockHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--invoice-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.phoneUnlockHead svg,
+.phoneUnlockField svg {
+  flex: none;
+  color: var(--invoice-green);
+}
+
+.phoneUnlockField {
+  display: flex;
+  margin-top: 10px;
+  padding: 0 14px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #cfdedb;
+  border-radius: 14px;
+  background: white;
+}
+
+.phoneUnlockField:focus-within {
+  border-color: var(--invoice-green);
+  box-shadow: 0 0 0 4px rgba(0, 139, 104, 0.12);
+}
+
+.phoneUnlockField input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  outline: none;
+  color: var(--invoice-ink);
+  background: transparent;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.phoneUnlockField input::placeholder {
+  color: #7b8d94;
+  opacity: 1;
+}
+
+.errorCard .phoneUnlockMessage {
+  display: flex;
+  min-height: 2.6em;
+  margin: 6px 2px;
+  align-items: center;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.errorCard .phoneUnlockError {
+  color: #a33228;
+  font-weight: 700;
+}
+
+.phoneUnlock button {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  color: white;
+  background: var(--aq-go, #008b68);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.phoneUnlock button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phoneUnlockSpinner {
+    animation: phoneUnlockSpin 0.8s linear infinite;
+  }
+}
+
+@keyframes phoneUnlockSpin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -4301,7 +4440,7 @@
   gap: 4px;
   margin-top: 2px;
   color: var(--invoice-ink);
-  font-size: 1rem;
+  font-size: min(1rem, max(0.78rem, calc(17rem / var(--chars, 1))));
   word-break: break-all;
 }
 
