@@ -175,6 +175,8 @@ export const mapInvoiceFromApi = (payload, { unitPrices = false } = {}) => {
     aquakart_invoice: normalizeBoolean(
       inv.aquakart_invoice ?? inv.aquakartInvoice,
     ),
+    // undefined when the source doesn't say (older backend, quotations).
+    warranty_email_registered: inv.warrantyEmailRegistered,
     discount_amount: discountAmount,
     tax_amount: taxAmount,
     total_amount: totalAmount,

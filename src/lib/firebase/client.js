@@ -1,5 +1,11 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import {
+  browserPopupRedirectResolver,
+  getAuth,
+  GoogleAuthProvider,
+  initializeAuth,
+  inMemoryPersistence,
+} from "firebase/auth";
 
 const CONFIG_ENV_KEYS = {
   apiKey: "NEXT_PUBLIC_FIREBASE_API_KEY",
@@ -41,6 +47,22 @@ const getFirebaseApp = () => {
 };
 
 export const getFirebaseAuth = () => getAuth(getFirebaseApp());
+
+// A second, memory-only Firebase session for choosing a Google account without
+// signing the visitor in to Aquakart or switching their current account.
+const PICKER_APP = "google-account-picker";
+let pickerAuth = null;
+export const getAccountPickerAuth = () => {
+  pickerAuth ||= initializeAuth(
+    initializeApp(getFirebaseApp().options, PICKER_APP),
+    {
+      persistence: inMemoryPersistence,
+      popupRedirectResolver: browserPopupRedirectResolver,
+    },
+  );
+  return pickerAuth;
+};
+
 export const getGoogleProvider = () => {
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });

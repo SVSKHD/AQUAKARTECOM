@@ -43,6 +43,7 @@ import {
 } from "@/services/googleAuth";
 import { useAuth } from "@/context/AuthContext";
 import InvoiceServiceOperations from "@/services/invoice";
+import useWarrantyGate from "@/features/invoiceAccess/useWarrantyGate";
 import { openDirectInvoiceAccess } from "@/features/invoiceAccess/directInvoice";
 import {
   clearDownloadAfterLogin,
@@ -62,6 +63,8 @@ import {
   getDocumentStatus,
 } from "@/utils/invoice/documentKind";
 import InvoiceAiPanel from "@/pageComponents/invoice/InvoiceAiPanel";
+import InvoicePhoneUnlock from "@/pageComponents/invoice/InvoicePhoneUnlock";
+import WarrantyEmailDialog from "@/components/invoice/WarrantyEmailDialog";
 import {
   CountUp,
   InvoiceStamp,
@@ -101,8 +104,8 @@ const titleCase = (value) =>
 
 const PREVIEW_PRODUCTS = 3;
 
-// Logged-out quick view shown above "Login to download invoice": number,
-// date, status, items and total. Contact details appear only after login.
+// What the link alone shows: number, date, status, items and total. Contact
+// details appear only once the invoice is unlocked.
 const InvoiceQuickView = ({ preview }) => {
   const asInvoice = {
     paid_status: String(preview.paidStatus || "unpaid").toLowerCase(),
@@ -125,7 +128,10 @@ const InvoiceQuickView = ({ preview }) => {
       <header className={styles.quickViewHeader}>
         <div>
           <span className={styles.quickViewLabel}>{documentName}</span>
-          <strong className={styles.quickViewNumber}>
+          <strong
+            className={styles.quickViewNumber}
+            style={{ "--chars": String(preview.invoiceNo).length }}
+          >
             <Hash size={14} aria-hidden="true" />
             {preview.invoiceNo}
           </strong>
@@ -176,6 +182,7 @@ const InvoiceError = ({ statusCode, onAccessGranted }) => {
   const router = useRouter();
   const { adoptGoogleSession } = useAuth();
   const [preview, setPreview] = useState(null);
+  const [previewLoaded, setPreviewLoaded] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [hasGoogleSession, setHasGoogleSession] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
@@ -188,10 +195,14 @@ const InvoiceError = ({ statusCode, onAccessGranted }) => {
   const routeId = Array.isArray(router.query.id)
     ? router.query.id[0]
     : router.query.id;
+  // The phone on the invoice unlocks it; Google is for invoices without one.
+  const phoneHint = preview?.phoneHint || "";
   const authBusy = checkingSession || signingIn || openingInvoice;
-  const clientAccessMessage = accessError
-    ? "We could not open the invoice just now. Please try again."
-    : "";
+  // A failed Google check doesn't matter when the phone opens the invoice.
+  const clientAccessMessage =
+    accessError && !phoneHint
+      ? "We could not open the invoice just now. Please try again."
+      : "";
 
   const requestDirectAccess = useCallback(
     async (firebaseIdToken) => {
@@ -216,6 +227,8 @@ const InvoiceError = ({ statusCode, onAccessGranted }) => {
         await onAccessGranted?.();
         return true;
       } catch (error) {
+        // Signed in, but not as this invoice's customer: use the phone.
+        if (error?.response?.data?.code === "PHONE_REQUIRED") return false;
         setAccessError(
           error?.response?.data?.message ||
             error?.message ||
@@ -264,7 +277,7 @@ const InvoiceError = ({ statusCode, onAccessGranted }) => {
     };
   }, [requestDirectAccess, routeId, unauthorized]);
 
-  // Quick view for the sign-in screen; the screen works without it.
+  // Without the quick view the screen falls back to Google sign-in.
   useEffect(() => {
     if (!unauthorized || !routeId) return undefined;
     const controller = new AbortController();
@@ -272,7 +285,10 @@ const InvoiceError = ({ statusCode, onAccessGranted }) => {
       .then((result) => {
         if (!controller.signal.aborted) setPreview(result || null);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (!controller.signal.aborted) setPreviewLoaded(true);
+      });
     return () => controller.abort();
   }, [routeId, unauthorized]);
 
@@ -342,25 +358,39 @@ const InvoiceError = ({ statusCode, onAccessGranted }) => {
         </h1>
         <p>
           {unauthorized
-            ? checkingSession
-              ? "We are checking your existing Google session and will open the invoice automatically."
-              : hasGoogleSession
-                ? "You are signed in. We are securely opening this invoice with your verified email."
-                : preview
-                  ? "Here is a quick look. Log in with Google to see the full invoice and download the PDF."
-                  : "Continue with Google once to securely view and download your invoice."
+            ? !previewLoaded
+              ? "Getting your invoice ready…"
+              : phoneHint
+                ? "Here is a quick look. Enter the full phone number on this invoice to see everything and download the PDF."
+                : checkingSession
+                  ? "We are checking your existing Google session and will open the invoice automatically."
+                  : hasGoogleSession
+                    ? "You are signed in. We are securely opening this invoice with your verified email."
+                    : preview
+                      ? "Here is a quick look. Log in with Google to see the full invoice and download the PDF."
+                      : "Continue with Google once to securely view and download your invoice."
             : notFound
               ? "Check the invoice link and try again. The ID may be incomplete or no longer available."
               : "We could not reach the invoice service. Please wait a moment and try again."}
         </p>
-        {unauthorized && preview ? <InvoiceQuickView preview={preview} /> : null}
+        {unauthorized && preview ? (
+          <InvoiceQuickView preview={preview} />
+        ) : null}
+        {unauthorized && phoneHint ? (
+          <InvoicePhoneUnlock
+            invoiceId={routeId}
+            phoneHint={phoneHint}
+            onUnlocked={onAccessGranted}
+          />
+        ) : null}
         {clientAccessMessage ? (
           <p className={styles.accessError} role="alert">
             {clientAccessMessage}
           </p>
         ) : null}
         <div className={styles.errorActions}>
-          {unauthorized ? (
+          {unauthorized &&
+          (phoneHint || !previewLoaded) ? null : unauthorized ? (
             <button
               type="button"
               className={styles.googleSignInButton}
@@ -895,9 +925,15 @@ const InvoicePage = ({
   const {
     available: assistantAvailable,
     openAssistant,
+    closeAssistant,
     setAssistantContext,
   } = useAssistant();
   const hasInvoice = Boolean(invoice) && statusCode === 200;
+  // Every way into the AI on this page goes through askAssistant.
+  const { askAssistant, dialog: warrantyDialog } = useWarrantyGate(
+    hasInvoice ? invoice : null,
+    { openAssistant, closeAssistant },
+  );
 
   const recommendations = useMemo(
     () => (hasInvoice ? recommendProducts(invoice, catalogue) : []),
@@ -996,13 +1032,13 @@ const InvoicePage = ({
 
   // Opens the drawer on its purchase questions; nothing is sent until the
   // customer taps a question or presses send.
-  const handleAskAssistant = () => openAssistant("");
+  const handleAskAssistant = () => askAssistant("");
   const askAboutPurchased = (product) =>
-    openAssistant(
+    askAssistant(
       `I have a question about my ${shortProductName(product.productName)}: `,
     );
   const askAboutOther = (product) =>
-    openAssistant(otherProductQuestion(product, invoice));
+    askAssistant(otherProductQuestion(product, invoice));
 
   const handleCopy = async () => {
     try {
@@ -1037,6 +1073,11 @@ const InvoicePage = ({
 
   return (
     <div className={styles.page}>
+      <WarrantyEmailDialog
+        key={invoice.id}
+        invoice={invoice}
+        {...warrantyDialog}
+      />
       <Head>
         <title>
           {documentLabel} | Aquakart {documentName}
@@ -1072,7 +1113,9 @@ const InvoicePage = ({
           </span>
           <span className={styles.identityNumber} title={documentLabel}>
             <Hash size={12} aria-hidden="true" />
-            {documentLabel}
+            <span style={{ "--chars": documentLabel.length }}>
+              {documentLabel}
+            </span>
           </span>
         </div>
 
@@ -1159,7 +1202,9 @@ const InvoicePage = ({
                 onClick={handleCopyNumber}
                 title={`Copy ${documentName.toLowerCase()} number`}
               >
-                <strong>{documentLabel}</strong>
+                <strong style={{ "--chars": documentLabel.length }}>
+                  {documentLabel}
+                </strong>
                 <Copy size={14} aria-hidden="true" />
               </button>
               <small>Issued {formatDate(invoice.date)}</small>
@@ -1218,6 +1263,16 @@ const InvoicePage = ({
         </section>
 
         <StatusLegend status={docStatus} documentName={documentName} />
+
+        {assistantAvailable ? (
+          <InvoiceAiPanel
+            invoice={invoice}
+            status={docStatus}
+            amounts={amounts}
+            documentName={documentName}
+            openAssistant={askAssistant}
+          />
+        ) : null}
 
         <div className={styles.invoiceGrid}>
           <section className={styles.productsColumn}>
@@ -1380,16 +1435,6 @@ const InvoicePage = ({
           </aside>
         </div>
 
-        {assistantAvailable ? (
-          <InvoiceAiPanel
-            invoice={invoice}
-            status={docStatus}
-            amounts={amounts}
-            documentName={documentName}
-            openAssistant={openAssistant}
-          />
-        ) : null}
-
         {recommendations.length ? (
           <section
             className={styles.recoSection}
@@ -1411,7 +1456,7 @@ const InvoicePage = ({
                 <button
                   type="button"
                   className={styles.askButton}
-                  onClick={() => openAssistant("", { tab: "products" })}
+                  onClick={() => askAssistant("", { tab: "products" })}
                 >
                   <Sparkles size={13} aria-hidden="true" /> Compare with AI
                 </button>

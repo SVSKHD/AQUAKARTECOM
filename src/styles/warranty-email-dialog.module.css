@@ -1,0 +1,172 @@
+/* Adds to invoice-share-dialog.module.css. Selectors sit under .panel so they
+   win whatever order the two files load in. */
+/* No live blur: a full-screen blur is costly to redraw while this moves. */
+.motion .panel {
+  background: linear-gradient(145deg, #fff, #f2fbf8);
+  backdrop-filter: none;
+}
+
+div.backdrop.backdrop {
+  background: rgba(7, 26, 37, 0.62);
+  backdrop-filter: none;
+}
+
+.motion {
+  width: min(100%, 560px);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel .title {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.panel .description {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.panel .description strong {
+  color: #071a25;
+  overflow-wrap: anywhere;
+}
+
+.panel .field {
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.panel .field:focus-within {
+  border-color: #008b68;
+  box-shadow: 0 0 0 4px rgba(0, 139, 104, 0.12);
+}
+
+.panel .field label {
+  font-size: 11px;
+}
+
+/* The field shows focus itself. */
+.panel .field input:focus-visible {
+  outline: none;
+}
+
+.panel .field input {
+  font-size: 16px;
+}
+
+.panel .button {
+  font-size: 13px;
+}
+
+.panel .button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Hint and error share this space, so an error never moves the buttons. */
+.message {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  margin: 10px 2px 0;
+  color: #60737a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.message + div {
+  margin-top: 8px;
+}
+
+.messageError {
+  color: #a92d23;
+  font-weight: 700;
+}
+
+.seal {
+  color: #008b68;
+}
+
+.sealDone {
+  background: #008b68;
+  color: #fff;
+}
+
+.done {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 22px;
+  padding: 17px;
+  border: 1px solid #bfe4d3;
+  border-radius: 17px;
+  background: #f1fbf6;
+}
+
+.cardItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed #bcdccf;
+  color: #60737a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cardItem strong {
+  color: #071a25;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.cardItem span {
+  max-width: 55%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.emailRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 14px;
+  color: #071a25;
+  font-size: 16px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.emailRow svg {
+  width: 18px;
+  color: #008b68;
+}
+
+.source {
+  margin: 8px 0 0 27px;
+  color: #087a59;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel .field {
+    transition-duration: 1ms;
+  }
+
+  .panel .button:active:not(:disabled) {
+    transform: none;
+  }
+}
