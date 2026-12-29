@@ -63,6 +63,8 @@ import {
   visibleSpecs,
 } from "@/utils/catalogContent";
 import ProductGallery from "./ProductGallery";
+import ProductARSection from "@/components/ar/ProductARSection";
+import { productAr } from "@/utils/productAr";
 import { flyToCart } from "@/pageComponents/showroom/flyToCart";
 import {
   Breadcrumbs,
@@ -374,6 +376,7 @@ const ProductPage = ({
     ? photosOf(product)
     : [fallbackImage].filter(Boolean);
   const inStock = stockCount > 0;
+  const hasAr = Boolean(productAr(product));
   const inCart = actions.inCart(product);
   const saved = actions.isSaved(product);
   const comparing = actions.inCompare(product);
@@ -485,11 +488,25 @@ const ProductPage = ({
           <Breadcrumbs items={crumbs} />
 
           <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
-            <div ref={galleryRef} className="lg:sticky lg:top-28 lg:self-start">
+            <div
+              ref={galleryRef}
+              className={`lg:sticky lg:top-28 lg:self-start ${hasAr ? "lg:row-span-2" : ""}`}
+            >
               <ProductGallery images={images} alt={title} />
             </div>
 
+            {/* Right under the photos on phones; under the buy box on desktop. */}
+            {hasAr ? (
+              <ProductARSection
+                product={product}
+                title={title}
+                image={images[0]}
+                className="lg:col-start-2 lg:row-start-2 lg:self-start"
+              />
+            ) : null}
+
             <motion.div
+              className={hasAr ? "lg:col-start-2 lg:row-start-1" : undefined}
               initial={reduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE }}

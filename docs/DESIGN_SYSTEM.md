@@ -61,6 +61,27 @@ Content is derived, never invented:
 
 A section whose data is missing (warranty, videos, FAQs) is not rendered.
 
+## 3D and AR on product pages
+
+`src/components/ar/` + `src/utils/productAr.js`. Any product works without code
+changes: the section appears when the API sends `product.ar` (staff approved the
+model and switched it on in the CRM) and is absent otherwise.
+
+- `ProductARSection`: server-rendered card "Will it fit in your space?" with the
+  published size. Under the photos on phones, under the buy box on desktop.
+- `ProductARViewer`: loaded on tap only (`@google/model-viewer` and three.js,
+  about 300 KB gzipped, plus the model). Never import it statically.
+- iPhone: the button opens AR Quick Look straight from the tap. Android: WebXR,
+  then Scene Viewer. Desktop and unsupported phones: 3D view with an explanation.
+- Scale is fixed everywhere. Placement comes from `product.ar.placement`, never
+  from the category.
+- `ar` on `<model-viewer>` must be `{true}`. React sets it as a property, where
+  an empty string means off.
+- `Permissions-Policy: camera=()` stays. This app never opens the camera itself:
+  WebXR needs `xr-spatial-tracking` (allowed for our own origin by default), and
+  Scene Viewer and Quick Look are separate apps. Confirm on real phones.
+- Never promise that plumbing or installation will fit.
+
 ## Migration status
 
 Status: Not started → Redesigned → Implemented → Tested → Verified.
