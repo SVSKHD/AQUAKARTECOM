@@ -25,6 +25,7 @@
     "!(*.{js,jsx,mjs,cjs,ts,tsx})": "prettier --write --ignore-unknown"
   },
   "dependencies": {
+    "@google/model-viewer": "^4.4.0",
     "@headlessui/react": "^2.2.10",
     "@heroicons/react": "^2.2.0",
     "axios": "^1.19.0",
@@ -44,7 +45,8 @@
     "redux": "^5.0.1",
     "redux-persist": "^6.0.0",
     "sonner": "^2.0.8",
-    "swiper": "^14.0.7"
+    "swiper": "^14.0.7",
+    "three": "^0.183.2"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.4.6",
