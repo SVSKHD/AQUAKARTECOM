@@ -16,7 +16,7 @@ Versions below are declared ranges from `package.json`, not a guarantee of insta
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Framework            | Next.js ^16.3.6; React / React DOM ^19.3.0                                                                             |
 | Language             | JavaScript / JSX and TypeScript ^5.9.3; strict TS, JS checking disabled                                                |
-| Routing              | Primarily Pages Router; App Router for `/` (the Aqua home) and `/payment-return`. `/aqua` permanently redirects to `/` |
+| Routing              | Primarily Pages Router; App Router for `/` (the Aqua home) and `/payment-return`. `/aqua` permanently redirects to `/`; reel links `/r/<code>` go to `/shop` with campaign tags (`src/utils/reelLinks.mjs`), kept for enquiries by `src/utils/campaignTag.js` |
 | State                | Redux ^5, React Redux ^9, Redux Persist ^6; React context                                                              |
 | Styling / UI         | Tailwind CSS ^4, CSS modules, global CSS, Headless UI, Framer Motion, Sonner                                           |
 | HTTP / auth          | Axios ^1; Firebase ^12 Google authentication plus backend sessions                                                     |
