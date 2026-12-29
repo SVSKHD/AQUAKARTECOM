@@ -4,7 +4,7 @@ import { reelRedirects } from "./reelLinks.mjs";
 
 const visit = (path) => window.history.replaceState({}, "", path);
 const TAG =
-  "utm_source=threads&utm_medium=reel&utm_campaign=reels&utm_content=0102a";
+  "utm_source=threads&utm_medium=reel&utm_campaign=aquakart-20270102a";
 
 describe("campaign tag", () => {
   beforeEach(() => {
@@ -45,14 +45,40 @@ describe("campaign tag", () => {
 });
 
 describe("reel links", () => {
-  it("go to the shop, are temporary, and end with the untagged fallback", () => {
+  const target = (path, referer = "") => {
     for (const rule of reelRedirects) {
+      const [pattern, group] = rule.source.split(":code");
+      const hit = path.match(new RegExp(`^${pattern}${group}$`));
+      if (!hit) continue;
+      if (rule.has && !new RegExp(`^${rule.has[0].value}$`).test(referer))
+        continue;
       expect(rule.permanent).toBe(false);
-      expect(rule.destination).toMatch(
-        /^\/shop\?utm_source=\w+&utm_medium=reel&utm_campaign=reels&utm_content=:code$/,
-      );
+      return rule.destination.replace(":code", hit[1]);
     }
-    expect(reelRedirects.at(-1).has).toBeUndefined();
-    expect(reelRedirects.filter((rule) => rule.has)).toHaveLength(2);
+    return null;
+  };
+  const shop = (source) =>
+    `/shop?utm_source=${source}&utm_medium=reel&utm_campaign=aquakart-20270102a`;
+
+  it("give each platform its own source and the reel its own campaign", () => {
+    expect(target("/r/i/270102a")).toBe(shop("instagram"));
+    expect(target("/r/t/270102a")).toBe(shop("threads"));
+    expect(target("/r/y/270102a")).toBe(shop("youtube"));
+  });
+
+  it("fall back to the referrer, then to a neutral source", () => {
+    expect(target("/r/270102a", "https://l.threads.com/")).toBe(
+      shop("threads"),
+    );
+    expect(target("/r/270102a", "https://l.instagram.com/")).toBe(
+      shop("instagram"),
+    );
+    expect(target("/r/270102a")).toBe(shop("reel_link"));
+  });
+
+  it("ignore codes without a year and unknown platforms", () => {
+    expect(target("/r/0102a")).toBeNull();
+    expect(target("/r/i/270102d")).toBeNull();
+    expect(target("/r/x/270102a")).toBeNull();
   });
 });
