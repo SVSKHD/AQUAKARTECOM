@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 import bundleAnalyzer from "@next/bundle-analyzer";
+import { reelRedirects } from "./src/utils/reelLinks.mjs";
 
 const mode = process.env.MODE || "prod";
 if (!["dev", "prod"].includes(mode)) {
@@ -125,6 +126,7 @@ const nextConfig = {
 
   async redirects() {
     return [
+      ...reelRedirects,
       // Aqua is the home page now; keep old /aqua links and bookmarks working.
       { source: "/aqua", destination: "/", permanent: true },
       // Older blog posts link to /products and /categories/<title>, which never

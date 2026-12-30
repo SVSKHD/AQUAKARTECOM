@@ -1,4 +1,5 @@
 import axios from "axios";
+import { withCampaign } from "@/utils/campaignTag";
 
 const BASE = String(process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
 
@@ -7,7 +8,7 @@ const pageContext = () => {
     return { page_url: "", page_path: "", referrer: "" };
   }
   return {
-    page_url: window.location.href,
+    page_url: withCampaign(window.location.href),
     page_path: window.location.pathname,
     referrer: document.referrer || "",
   };

@@ -20,6 +20,7 @@ import {
 import AquaAppLoader from "@/components/common/AquaAppLoader";
 import { AuthProvider } from "@/context/AuthContext";
 import { startAnalyticsVisit } from "@/services/analyticsTracker";
+import { rememberCampaign } from "@/utils/campaignTag";
 
 const robotoMono = Roboto_Mono({
   subsets: ["latin"],
@@ -86,6 +87,8 @@ export default function App({ Component, pageProps }) {
   const analyticsStopRef = useRef(null);
   // The landing path starts the first visit; later ones come from route events.
   const initialPathRef = useRef(router.asPath);
+
+  useEffect(() => rememberCampaign(), []);
 
   useEffect(() => {
     const beginVisit = (url) => {
